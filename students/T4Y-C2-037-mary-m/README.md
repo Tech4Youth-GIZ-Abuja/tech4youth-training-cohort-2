@@ -3,10 +3,10 @@
 👋 Hi, I'm Mary.
 
 **Why I joined Tech4Youth:**
-<!-- Write one sentence here -->
+<!--  I want to move from just using technology to building it.As a young woman in Abuja, I see many problems around me - small businesses struggling to grow, students struggling to learn, and women who have great ideas but no tools to bring them to life. I believe AI is the tool that can change that.
 
 **What I want to build with AI:**
-<!-- Write one sentence here -->
+<!-- A simple App where market women can use it to communicate with there customers and for school assistance to help students in school check their timetable, assignments and learn with AI and help teachers mark small quizzes automatically -->
 
 ## My work
 | Week | Lab | Homework |
