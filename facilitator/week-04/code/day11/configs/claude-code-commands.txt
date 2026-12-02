@@ -1,0 +1,8 @@
+# Claude Code (paid plan). Run these in your week-04-mcp folder with the venv ON.
+# Local (stdio) server, saved for this project only:
+claude mcp add --transport stdio mama-put-kitchen -- python kitchen_server.py
+# Remote (Streamable HTTP) server, while  python kitchen_server.py --http  is running:
+claude mcp add --transport http mama-put-kitchen-remote http://127.0.0.1:8000/mcp
+# Check:
+claude mcp list
+# Inside Claude Code, type  /mcp  to see the status.

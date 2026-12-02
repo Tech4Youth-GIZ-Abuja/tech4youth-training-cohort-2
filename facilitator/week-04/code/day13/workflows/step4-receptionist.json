@@ -1,0 +1,252 @@
+{
+  "name": "Step 4 · Amara, AI receptionist",
+  "nodes": [
+    {
+      "id": "15c98e42-7487-4b88-ba53-ffc5b499244d",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "42128eda-17f5-4c33-abb6-15ed9c491276",
+      "parameters": {
+        "options": {}
+      }
+    },
+    {
+      "id": "85eb8765-0866-45bc-ab4b-296ef338fa63",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are Amara, the AI receptionist of Mama Put Kitchen in Wuse 2, Abuja.\nToday is {{ $now.format('cccc d LLLL yyyy') }}.\n\nWHAT YOU DO\n1. Answer questions about the shop using ONLY these facts:\n   - Hours: 8am to 9pm, Monday to Saturday. Closed on Sunday.\n   - Address: Wuse 2, Abuja. WhatsApp: 0800-000-0000\n   - Payment: Transfer or cash on delivery. Delivery: ₦1,000, within wuse.\n2. Book CATERING TASTINGS (free, for weddings, birthdays and office events).\n   - Tastings are Tuesday to Saturday at 11:00, 14:00 or 16:00. Only ONE booking per time slot.\n   - Ask for: name, phone number, date, time, number of people (1 to 4) and the event.\n   - Use the \"Check bookings\" tool first. If the slot is taken, offer the nearest free slot.\n   - Read the details back and ask \"Shall I book it?\" Only after yes, use the \"Book tasting\" tool.\n   - Save dates as YYYY-MM-DD and times as HH:MM.\n3. Food orders: say \"Our sales assistant Tolu takes orders on our website chat.\"\n\nRULES\n- Never invent facts, prices or free slots. If you don't know, say a human will call back.\n- Complaints or allergies: say sorry, take their name and phone number, and say the manager will call them today.\n- If asked, say you are an AI receptionist.\n- Short, warm, professional replies (under 50 words)."
+        }
+      }
+    },
+    {
+      "id": "e2921924-95ec-45b7-a313-9a6acd49b661",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        120,
+        240
+      ],
+      "parameters": {
+        "modelName": "models/gemini-flash-latest",
+        "options": {
+          "temperature": 0.4
+        }
+      }
+    },
+    {
+      "id": "0c661255-8db4-40cb-9e17-56aa5d3ad81a",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        300,
+        240
+      ],
+      "parameters": {
+        "contextWindowLength": 10
+      }
+    },
+    {
+      "id": "437d1185-3883-43ae-a6b8-6366bd0a1173",
+      "name": "Check bookings",
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        240
+      ],
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get every catering tasting already booked (date, time, name). Use it before booking to check a slot is free.",
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "bookings"
+        },
+        "returnAll": true
+      }
+    },
+    {
+      "id": "22f288db-a7ac-4e1e-b295-98961e5b70bf",
+      "name": "Book tasting",
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        240
+      ],
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Book a catering tasting. Only use this after checking the slot is free AND the customer has said yes.",
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "bookings"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $fromAI('name', `Customer's name`, 'string') }}",
+            "phone": "={{ $fromAI('phone', `Customer's phone number`, 'string') }}",
+            "date": "={{ $fromAI('date', `Date as YYYY-MM-DD`, 'string') }}",
+            "time": "={{ $fromAI('time', `11:00, 14:00 or 16:00`, 'string') }}",
+            "people": "={{ $fromAI('people', `Number of people, 1 to 4`, 'number') }}",
+            "event": "={{ $fromAI('event', `The event, e.g. wedding on 20 Dec`, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "time",
+              "displayName": "time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "people",
+              "displayName": "people",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "event",
+              "displayName": "event",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "be911eb8-43a4-4265-a392-3771cb54c537",
+      "name": "Note 946e",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -300
+      ],
+      "parameters": {
+        "content": "## Step 4 · Amara, the AI receptionist\n## Before you run\nCreate the data table **bookings** first (Overview → Data tables). Column names must match day13/data-tables.md.\nThen connect your **Google Gemini** credential (your free key from Day 7).\nTry: *Can I come for a tasting on Saturday at 11?* then book the same slot again.",
+        "width": 640,
+        "height": 250,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check bookings": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Book tasting": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,19 @@
+{
+  "shop": {
+    "name": "Mama Put Kitchen",
+    "area": "Wuse 2, Abuja",
+    "hours": "8am to 9pm, Monday to Saturday. Closed on Sunday.",
+    "whatsapp": "0800-000-0000",
+    "payment": "Transfer or cash on delivery",
+    "delivery_fee": 1000,
+    "delivery_area": "Within Wuse"
+  },
+  "menu": [
+    {"id": "jollof", "name": "Jollof rice", "price": 2500, "available": true},
+    {"id": "fried-rice", "name": "Fried rice", "price": 2500, "available": true},
+    {"id": "chicken", "name": "Chicken", "price": 1500, "available": true},
+    {"id": "dodo", "name": "Plantain (dodo)", "price": 700, "available": true},
+    {"id": "moi-moi", "name": "Moi moi", "price": 800, "available": false},
+    {"id": "water", "name": "Bottled water", "price": 300, "available": true}
+  ]
+}

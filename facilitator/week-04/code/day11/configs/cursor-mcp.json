@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mama-put-kitchen": {
+      "command": "C:\\Users\\YOU\\Desktop\\week-04-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\Users\\YOU\\Desktop\\week-04-mcp\\kitchen_server.py"]
+    },
+    "mama-put-kitchen-remote": {
+      "url": "http://127.0.0.1:8000/mcp"
+    }
+  }
+}
