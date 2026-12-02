@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mama-put-kitchen": {
+      "command": "/Users/YOU/Desktop/week-04-mcp/.venv/bin/python",
+      "args": ["/Users/YOU/Desktop/week-04-mcp/kitchen_server.py"]
+    }
+  }
+}

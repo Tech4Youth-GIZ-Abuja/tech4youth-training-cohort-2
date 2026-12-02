@@ -1,0 +1,159 @@
+:root {
+  --ink: #272727;
+  --yellow: #ffe17c;
+  --surface: #f3f3f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: #fff;
+  padding-bottom: 88px;
+}
+
+header {
+  background: var(--ink);
+  color: #fff;
+  padding: 28px 20px 24px;
+}
+
+header h1 {
+  margin: 4px 0 8px;
+  color: var(--yellow);
+  font-size: 2rem;
+}
+
+.area {
+  margin: 0;
+  color: var(--yellow);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+header p:last-child {
+  margin: 0;
+}
+
+main {
+  padding: 8px 16px 24px;
+}
+
+h2 {
+  margin: 20px 0 12px;
+}
+
+#menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.dish {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "name price"
+    "qty qty";
+  gap: 8px 12px;
+  align-items: center;
+}
+
+.dish h3 {
+  grid-area: name;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.price {
+  grid-area: price;
+  background: var(--ink);
+  color: var(--yellow);
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+
+.qty {
+  grid-area: qty;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qty button:disabled {
+  background: #ddd;
+  color: #777;
+  cursor: not-allowed;
+}
+
+.count {
+  min-width: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sold-out {
+  opacity: 0.55;
+}
+
+.total-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 72px;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.total-bar p {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+#total {
+  color: var(--yellow);
+  font-size: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  #menu {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,6 @@
+[
+  {"number": 1, "time": "2026-12-04 09:12", "customer": "Amina", "phone": "0801-111-1111", "items": {"jollof": 2, "chicken": 1}, "delivery": true},
+  {"number": 2, "time": "2026-12-04 11:40", "customer": "Chidi", "phone": "0802-222-2222", "items": {"fried-rice": 1, "dodo": 2, "water": 1}, "delivery": false},
+  {"number": 3, "time": "2026-12-04 13:05", "customer": "Halima", "phone": "0803-333-3333", "items": {"jollof": 1, "dodo": 1}, "delivery": true},
+  {"number": 4, "time": "2026-12-04 17:30", "customer": "Tunde", "phone": "0804-444-4444", "items": {"jollof": 3, "chicken": 3, "water": 3}, "delivery": true}
+]
