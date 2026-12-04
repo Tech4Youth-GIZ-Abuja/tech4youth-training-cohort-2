@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usman AI - Your Personal Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+</head>
+<body>
+
+    <div class="chat-container">
+
+        <header class="chat-header">
+    <h1>Usman AI</h1>
+    <p>Your Personal AI Assistant</p>
+    <span class="status">● Online</span>
+
+    <button id="new-chat-btn" class="new-chat-btn">
+        + New Chat
+    </button>
+</header>
+<<div class="history-container">
+    <label for="chat-history">Previous Conversations:</label>
+
+    <select id="chat-history">
+        <option value="">Select a conversation</option>
+    </select>
+
+    <button id="rename-chat-btn" type="button">Rename</button>
+    <button id="export-chat-btn" type="button">Export</button>
+    <button id="delete-chat-btn" type="button">Delete</button>
+</div>
+
+        <main id="chat-box" class="chat-box">
+            <div class="message bot-message">
+                Hello! Welcome to Usman AI.
+                I'm here to answer your questions.
+                How can I help you today?
+            </div>
+        </main>
+
+        <form id="chat-form" class="chat-form">
+            <input
+                type="text"
+                id="user-input"
+                placeholder="Ask Usman AI anything..."
+                autocomplete="off"
+                required
+            >
+            <button type="submit">Send</button>
+        </form>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
