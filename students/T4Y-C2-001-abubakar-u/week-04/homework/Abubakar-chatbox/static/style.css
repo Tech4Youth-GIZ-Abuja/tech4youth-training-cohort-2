@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f1f3f6;
+}
+
+.chat-container {
+    max-width: 750px;
+    margin: 30px auto;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+header h2 {
+    margin-bottom: 5px;
+    color: #222;
+}
+
+header p {
+    color: #666;
+}
+
+button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #087f5b;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Memory Manager */
+
+.memory-controls {
+    margin-bottom: 15px;
+    text-align: right;
+}
+
+#memory-button {
+    background: #495057;
+}
+
+#memory-panel {
+    display: none;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f8f9fa;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+#memory-panel h3 {
+    margin-top: 0;
+}
+
+#memory-list {
+    margin-bottom: 15px;
+}
+
+.memory-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.memory-item span {
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.memory-item button {
+    background: #dc3545;
+    flex-shrink: 0;
+}
+
+#clear-memory-button {
+    background: #dc3545;
+    margin-right: 5px;
+}
+
+#close-memory-button {
+    background: #6c757d;
+}
+
+/* Chat area */
+
+#chat-box {
+    height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fafafa;
+    margin-bottom: 15px;
+}
+
+.bot-message,
+.user-message {
+    max-width: 85%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.bot-message {
+    background: #e9ecef;
+    color: #222;
+    margin-right: auto;
+}
+
+.user-message {
+    background: #087f5b;
+    color: white;
+    margin-left: auto;
+}
+
+/* File upload */
+
+.file-area {
+    margin-bottom: 15px;
+}
+
+.file-area input {
+    max-width: 100%;
+}
+
+#upload-button {
+    background: #1971c2;
+}
+
+#upload-status {
+    font-size: 13px;
+    color: #555;
+}
+
+/* Message input */
+
+.input-area {
+    display: flex;
+    gap: 10px;
+}
+
+#message {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+#send-button {
+    background: #087f5b;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    body {
+        padding: 8px;
+    }
+
+    .chat-container {
+        margin: 10px auto;
+        padding: 12px;
+    }
+
+    #chat-box {
+        height: 350px;
+    }
+
+    .input-area {
+        flex-direction: column;
+    }
+
+    #send-button {
+        width: 100%;
+    }
+
+    .memory-item {
+        align-items: flex-start;
+    }
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abubakar Chatbot</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="chat-container">
+
+        <header>
+            <h2>Abubakar Chatbot</h2>
+            <p>Your personal AI assistant</p>
+        </header>
+
+        <div class="memory-controls">
+            <button id="memory-button" type="button">
+                Manage Memory
+            </button>
+        </div>
+
+        <div id="memory-panel" style="display: none;">
+            <h3>Saved Memories</h3>
+
+            <div id="memory-list">
+                Loading memories...
+            </div>
+
+            <button id="clear-memory-button" type="button">
+                Clear All Memories
+            </button>
+
+            <button id="close-memory-button" type="button">
+                Close
+            </button>
+        </div>
+
+        <div id="chat-box">
+            <div class="bot-message">
+                Hello! Welcome to Abubakar Chatbot. How can I help you today?
+            </div>
+        </div>
+
+        <div class="file-area">
+            <input
+                type="file"
+                id="file-input"
+                accept=".pdf,.docx,.txt"
+            >
+
+            <button id="upload-button" type="button">
+                Upload File
+            </button>
+
+            <p id="upload-status"></p>
+        </div>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="message"
+                placeholder="Type your message..."
+            >
+
+            <button id="send-button">Send</button>
+        </div>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
