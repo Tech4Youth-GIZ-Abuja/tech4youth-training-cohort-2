@@ -91,3 +91,7 @@ Your pull request updates automatically.
 | **main** | The official version that holds everyone's accepted work |
 
 Need help? Ask in class, or write a comment on your pull request.
+## About me
+
+Hi, I'm  Ayer Terhemen Bernard. I'm learning how to prompt Claude and I'm starting to learn Python.
+This repo holds the prompts I build in my prompting course.

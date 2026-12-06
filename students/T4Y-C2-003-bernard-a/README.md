@@ -2,6 +2,13 @@
 
 👋 Hi, I'm Bernard.
 
+## About Me
+
+- **Name:** Bernard Ayer Terhemen
+- **Skills:** Prompting AI tools and learning Python programming
+- **Interests:** AI, automation, and building practical tools
+- **Goals:** Use Python to automate everyday tasks, starting with a script that organizes and renames files
+
 **Why I joined Tech4Youth:**
 <!-- Write one sentence here -->
 
