@@ -3,10 +3,10 @@
 👋 Hi, I'm Osita.
 
 **Why I joined Tech4Youth:**
-<!-- Write one sentence here -->
+I joined Tech4Youth because i want to better my Ai skills and be Job ready
 
 **What I want to build with AI:**
-<!-- Write one sentence here -->
+i will like to build a full school automating system
 
 ## My work
 | Week | Lab | Homework |
