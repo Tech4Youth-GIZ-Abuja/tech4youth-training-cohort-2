@@ -3,10 +3,17 @@
 👋 Hi, I'm Osita.
 
 **Why I joined Tech4Youth:**
+git statusHEAD
 I joined Tech4Youth because i want to better my Ai skills and be Job ready
 
 **What I want to build with AI:**
 i will like to build a full school automating system
+=======
+I joined Tech4Youth because i love AI and i will love to acquire AI skills to improve myself and be job ready.
+
+**What I want to build with AI:**
+i will like to build a school system solution that links all teaching staff, non teaching staff, admins, and students to communicate easily and get necessary information for smooth running of the school 
+>>>>>>> origin/week-01/T4Y-C2-021
 
 ## My work
 | Week | Lab | Homework |
