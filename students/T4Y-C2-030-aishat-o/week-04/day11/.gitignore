@@ -1,5 +1,6 @@
 # Secrets: never commit these
 .env
+orders.json
 # Virtual environment and Python cache
 .venv/
 __pycache__/

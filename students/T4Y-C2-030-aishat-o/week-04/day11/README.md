@@ -42,3 +42,7 @@ Stop the server with Ctrl+C when finished.
 The local server entry is in `configs/antigravity-local.json`, and an Antigravity user-level MCP configuration was created. Restart Antigravity to load it, then check **Customizations → Installed → MCP Servers** for `mama-put-kitchen`. The connection still needs to be confirmed in the app.
 
 Review each tool call before approving it. `place_order` writes confirmed orders to `orders.json`.
+
+## Example order for homework
+
+`orders.example.json` contains a redacted sample order for learning and demonstration. Real orders are saved in `orders.json`, which is ignored by Git so customer names and phone numbers are not uploaded.
