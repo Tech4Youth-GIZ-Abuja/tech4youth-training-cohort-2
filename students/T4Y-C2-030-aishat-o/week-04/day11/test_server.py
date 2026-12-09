@@ -35,6 +35,10 @@ async def main():
             print('\n▶ calculate_order({"pizza": 1})   # should give a friendly error')
             show(await client.call_tool("calculate_order", {"items": {"pizza": 1}}))
 
+        if "suggest_meal" in names:
+            print("\n▶ suggest_meal(budget=3000)")
+            show(await client.call_tool("suggest_meal", {"budget": 3000}))
+
         resources = (await client.list_resources()).resources
         if resources:
             print(f"\n📄 Resources: {', '.join(str(r.uri) for r in resources)}")

@@ -54,6 +54,25 @@ def get_menu() -> str:
 
 
 @mcp.tool()
+def suggest_meal(budget: int) -> str:
+    """Suggest available menu items that fit within a customer's budget in naira."""
+    if budget <= 0:
+        raise ToolError("Please enter a budget greater than ₦0.")
+
+    affordable = [
+        item
+        for item in load_menu()["menu"]
+        if item["available"] and item["price"] <= budget
+    ]
+    if not affordable:
+        return f"No available menu items fit within ₦{budget:,}."
+
+    lines = [f"Available items within ₦{budget:,}:"]
+    lines.extend(f"- {item['name']}: ₦{item['price']:,}" for item in affordable)
+    return "\n".join(lines)
+
+
+@mcp.tool()
 def calculate_order(items: dict[str, int], delivery: bool = False) -> str:
     """Work out the total price of an order.
 

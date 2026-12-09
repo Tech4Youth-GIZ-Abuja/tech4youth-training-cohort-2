@@ -4,9 +4,13 @@ This Python MCP server lets an AI app read the Mama Put Kitchen menu, calculate 
 
 ## What the server provides
 
-- Tools: `get_menu`, `calculate_order`, `place_order`, and `list_orders`
+- Tools: `get_menu`, `suggest_meal`, `calculate_order`, `place_order`, and `list_orders`
 - Read-only resource: `kitchen://info`
 - Ready-made prompt: `daily-report`
+
+## MCP explained to a business owner
+
+MCP is a standard way for an AI app to connect to a business's data and services. An MCP server acts like a helper that offers the app approved tools and information. Mama Put Kitchen's server can show the menu, calculate prices, and share shop details. The AI app can use those tools to answer questions using the business's information. The business should review important actions, such as saving an order, before allowing them.
 
 ## Test locally
 
