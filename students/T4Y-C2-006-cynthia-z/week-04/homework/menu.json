@@ -1,0 +1,58 @@
+[
+  {
+    "id": "ankara-midi-dress",
+    "name": "Ankara Midi Dress",
+    "category": "Women",
+    "price": 28000,
+    "featured": true,
+    "description": "Tailored cotton Ankara midi dress with structured sleeves and concealed zip. Available in UK sizes 8–16."
+  },
+  {
+    "id": "floral-organza-dress",
+    "name": "Floral Organza Dress (Ages 2–10)",
+    "category": "Children",
+    "price": 25000,
+    "featured": false,
+    "description": "Soft layered floral organza party dress with cotton lining for comfort. Fits girls aged 2 to 10 years."
+  },
+  {
+    "id": "little-princess-tulle-gown",
+    "name": "Little Princess Tulle Party Gown",
+    "category": "Children",
+    "price": 22000,
+    "featured": false,
+    "description": "Voluminous satin-and-tulle birthday and occasion gown with bow detail. Available for ages 1 to 8 years."
+  },
+  {
+    "id": "adire-boubou-kaftan",
+    "name": "Luxury Adire Silk Boubou",
+    "category": "Women",
+    "price": 35000,
+    "featured": false,
+    "description": "Hand-dyed indigo and gold Adire silk-blend kaftan with relaxed one-size drape."
+  },
+  {
+    "id": "mother-daughter-ankara-set",
+    "name": "Mother & Daughter Ankara Duo Set",
+    "category": "Women",
+    "price": 48000,
+    "featured": false,
+    "description": "Coordinated women's midi dress and matching child's flared dress in vibrant wax print."
+  },
+  {
+    "id": "boys-senator-trad-set",
+    "name": "Boys' Senator Two-Piece Set (Ages 2–10)",
+    "category": "Children",
+    "price": 20000,
+    "featured": false,
+    "description": "Crisp tailored long-sleeve tunic and matching trousers in breathable cashmerette fabric."
+  },
+  {
+    "id": "aso-oke-auto-gele",
+    "name": "Pre-Tied Aso-Oke Auto Gele",
+    "category": "Accessories",
+    "price": 15000,
+    "featured": false,
+    "description": "Ready-to-wear pleated Aso-Oke headtie with adjustable Velcro fastening for effortless styling."
+  }
+]
