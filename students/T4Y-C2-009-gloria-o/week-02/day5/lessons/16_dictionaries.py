@@ -36,3 +36,19 @@ print(f"{student['name']} is {student['age']} and lives in {student['city']}.")
 # 1. Make a dictionary about you: name, city and favourite food. Print each value.
 # 2. Make a dictionary of 3 states and their capitals. Ask the user for a state and print its capital with .get().
 # 3. Add 1 new food to menu, then print the total price of everything on the menu.
+
+me = {"name": "Gloria", "city": "Abuja", "food": "fried rice"}
+print(me["name"], me["city"], me["food"])
+
+
+capitals = {"Lagos": "Ikeja", "Kaduna": "Kaduna", "Rivers": "Port Harcourt"}
+state = input("Which state? ")
+print(capitals.get(state, "I don't know that one yet"))
+
+
+menu = {"Rice": 3000, "chicken": 2000, "Egg": 1000}
+menu["Agidi"] = 700
+total = 0
+for price in menu.values():
+    total += price
+print(total)                      

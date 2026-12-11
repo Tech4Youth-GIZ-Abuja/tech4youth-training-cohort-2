@@ -33,3 +33,16 @@ print("rice,beans,garri".split(","))
 # 1. Ask the user for their name with input(). Print it in capitals and in title case.
 # 2. Make phone = "0803 123 4567". Remove the spaces with replace(). Print how long it is with len().
 # 3. Make an f-string receipt line:  item = "Suya", price = 1500  →  "Suya ........ ₦1500"
+
+name = input("Your name: ")
+print(name.upper())               # OKPARA GLORIA
+print(name.title())               # Okpara Gloria
+
+phone = "0803 123 4567"
+digits = phone.replace(" ", "")
+print(digits)            # 08031234567
+print(len(digits))       # 11
+
+item = "Suya"
+price = 1500
+print(f"{item} ........ ₦{price}")

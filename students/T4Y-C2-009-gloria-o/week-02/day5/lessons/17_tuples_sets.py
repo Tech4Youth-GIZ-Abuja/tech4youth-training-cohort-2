@@ -36,3 +36,16 @@ print(class_a | class_b)          # in EITHER (all names)
 # 1. Make a tuple with your birthday: (day, month, year). Unpack it into 3 variables and print them.
 # 2. Make a list of 6 colours with some repeats. Use set() to print each colour once.
 # 3. Make two sets of foods you and a friend like. Print the foods you BOTH like with &.
+
+birthday = (20, 12, 2006)
+day, month, year = birthday
+print(day, month, year)
+
+
+colours = ["red", "blue", "blue", "green", "red", "yellow"]
+print(set(colours))               
+
+
+mine = {"Chicken", "Fried rice", "Plantain"}
+friend = {"Egg", "Jollof rice", "Turkey"}
+print(mine & friend)              
