@@ -2,20 +2,22 @@
 # The = sign means "store the value on the right in the box on the left".
 # Run it:  python 05_variables.py
 
-name = "Amina"
-age = 22
+name = "Gloria"
+age = 19
+city = "Abuja"
 is_student = True
 
 print(name)
 print(age)
+print(city)
 print(is_student)
 
 # A variable can change. The new value replaces the old one.
 score = 0
 print("Start:", score)
-score = score + 5
+score = score + 1000
 print("After one right answer:", score)
-score = score + 5
+score = score + 1000
 print("After two right answers:", score)
 
 # Good names say what is inside the box:

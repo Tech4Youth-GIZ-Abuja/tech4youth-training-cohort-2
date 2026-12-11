@@ -39,3 +39,12 @@ print(balance)
 # 1. 100 minutes is how many hours and minutes? Use // and %.
 # 2. Is 2026 an even number? Use % 2 (even numbers have remainder 0).
 # 3. A club lets you in if you are 18 or older AND have a ticket. Make age and has_ticket and print the answer.
+
+minutes = 100
+print(minutes // 60, "hour and", minutes % 60, "minutes")    # 1 hour and 40 minutes
+
+print(2026 % 2 == 0)              # True: 2026 is a even number so it will have no reminder
+
+age = 19
+has_ticket = True
+print(age >= 18 and has_ticket)

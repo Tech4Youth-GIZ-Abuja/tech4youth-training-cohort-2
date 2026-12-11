@@ -3,9 +3,10 @@
 # Run it:  python 01_hello.py   (Mac: python3 01_hello.py)
 
 print("Hello, Tech4Youth!")
-print("My name is Amina and I am learning Python.")
+print("My name is Gloria, I live in Abuja, and my dream job is to become a professional AI Engineer.")
+print("I am Learning Python at Tech4Youth")
 print("Python can do maths too:")
-print(2 + 3)
+print(125 + 875)
 
 # ── TRY IT YOURSELF ──
 # 1. Print 3 lines about yourself: your name, your city and your dream job.
