@@ -3,11 +3,9 @@
 👋 Hi, I'm Gift.
 
 **Why I joined Tech4Youth:**
-<!-- Write one sentence here -->
-
+I joined Tech4Youth because I want to develop practical technology skills, expand my knowledge, and understand how technology can be used to solve real-world problems. I see it as an opportunity to learn, connect with like-minded people, gain hands-on experience, and build a strong foundation for future career opportunities in the tech industry.
 **What I want to build with AI:**
-<!-- Write one sentence here -->
-
+I want to build AI-powered solutions that solve everyday problems, make work easier, and improve people's lives. I am particularly interested in creating tools that automate tasks, improve business operations, and make information more accessible. My goal is to develop practical AI solutions that create real value for individuals, businesses, and communities.
 ## My work
 | Week | Lab | Homework |
 |------|-----|----------|
