@@ -1,0 +1,37 @@
+{
+  "ankara_midi": {
+    "name": "Ankara Midi Dress",
+    "category": "dresses",
+    "price": 25000,
+    "sizes": ["S", "M", "L", "XL"],
+    "available": true
+  },
+  "floral_organza": {
+    "name": "Floral Organza Dress",
+    "category": "dresses",
+    "price": 32000,
+    "sizes": ["S", "M", "L"],
+    "available": true
+  },
+  "princess_tulle": {
+    "name": "Little Princess Tulle Party Gown",
+    "category": "kids",
+    "price": 22000,
+    "sizes": ["4Y", "6Y", "8Y"],
+    "available": true
+  },
+  "nude_sandals": {
+    "name": "Nude Block-Heel Strappy Sandals",
+    "category": "shoes",
+    "price": 18000,
+    "sizes": ["38", "39", "40", "41"],
+    "available": true
+  },
+  "gold_clutch": {
+    "name": "Structured Gold Beaded Clutch",
+    "category": "accessories",
+    "price": 15000,
+    "sizes": ["One Size"],
+    "available": false
+  }
+}

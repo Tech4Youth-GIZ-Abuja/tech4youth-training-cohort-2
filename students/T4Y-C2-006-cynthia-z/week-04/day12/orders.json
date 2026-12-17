@@ -1,0 +1,32 @@
+[
+  {
+    "order_id": "ORD-001",
+    "customer": "Amaka",
+    "item": "Ankara Midi Dress",
+    "amount": 12000
+  },
+  {
+    "order_id": "ORD-002",
+    "customer": "Zainab",
+    "item": "Nude Block-Heel Strappy Sandals",
+    "amount": 8500
+  },
+  {
+    "order_id": "ORD-003",
+    "customer": "Titi",
+    "item": "Structured Gold Beaded Clutch",
+    "amount": 5300
+  },
+  {
+    "order_id": "ORD-004",
+    "customer": "Chidinma",
+    "item": "Floral Organza Scarf",
+    "amount": 4000
+  },
+  {
+    "order_id": "ORD-005",
+    "customer": "Ngozi",
+    "item": "Leather Crossbody Bag",
+    "amount": 15000
+  }
+]
