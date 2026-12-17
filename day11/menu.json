@@ -1,0 +1,5 @@
+{
+  "jollof": { "name": "Jollof rice", "price": 2500, "available": true },
+  "chicken": { "name": "Chicken", "price": 1500, "available": true },
+  "moi-moi": { "name": "Moi-moi", "price": 1000, "available": true }
+}
