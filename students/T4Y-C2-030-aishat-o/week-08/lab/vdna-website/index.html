@@ -1,0 +1,1253 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VDNA HOME — We Don't Design For You, We Design YOU</title>
+  <meta name="description" content="VDNA HOME is a Lifestyle &amp; Identity Tech Brand encoding your unique personality into bespoke bedroom architecture, tactile textiles, and ownable digital art.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=spatial-ar">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="VDNA HOME">
+        <span class="brand-spiral-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 12c0-1.2 1.4-1.5 1.9-.4.7 1.5-1.1 3-2.6 2.3-2.2-1-2.5-4-.6-5.5 2.7-2 6.5-.6 7.2 2.8.8 4-2.8 7.5-6.9 6.9-4.9-.7-7.7-5.8-6-10.4" stroke="#e2c792" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span class="brand-name">
+          <strong>VDNA</strong>
+          <span>Visual DNA · Home</span>
+        </span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#manifesto">Manifesto</a></li>
+          <li><a href="#spiral-engine">Spiral Engine</a></li>
+          <li><a href="#marketing-products">Products</a></li>
+          <li><a href="#ar-studio">AR Preview</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#vdna-app">App &amp; IP</a></li>
+          <li><a href="#tiers">Tiers</a></li>
+          <li class="mobile-nav-only"><a href="#commission">Encode Your Space</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn--ghost-light btn--sm" id="openAssetRequestBtn">
+          Design Request
+        </button>
+        <a href="#commission" class="btn btn--primary btn--sm">Encode Your Space</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal is-visible">
+          <span class="eyebrow">A Lifestyle &amp; Identity Tech Brand</span>
+          <h1 class="display-title">
+            We don't design for you.<br>
+            We design <span class="italic-gold">YOU.</span>
+          </h1>
+          <p class="hero-sub">
+            Traditional interiors decorate a room with patterns anyone can buy.
+            <strong>VDNA HOME</strong> encodes your personality into a Signature Identity System—transforming
+            your most intimate space into living art, legal ownership, and family legacy.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#spiral-engine" class="btn btn--primary">Encode Your Spiral DNA</a>
+            <a href="#ar-studio" class="btn btn--ghost-light">Launch AR Room Preview</a>
+          </div>
+
+          <div class="hero-pillars">
+            <div class="hero-pillar">
+              <strong>The Bedroom</strong>
+              <span>Coziness, solace &amp; the Soft Life</span>
+            </div>
+            <div class="hero-pillar">
+              <strong>The Spiral</strong>
+              <span>Growth, DNA &amp; infinity tuned to you</span>
+            </div>
+            <div class="hero-pillar">
+              <strong>Legal IP Deed</strong>
+              <span>An ownable asset, never just décor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual-card reveal is-visible">
+          <video src="assets/videos/emerald-voltex-2.mp4" class="hero-bg-photo" data-autoplay muted loop playsinline preload="none" aria-label="Bedroom sanctuary with a blue VDNA floral rug"></video>
+          <div class="hero-spiral-overlay">
+            <canvas id="heroSpiralCanvas" width="460" height="460" style="display: none;" aria-label="Interactive VDNA Spiral"></canvas>
+            <video src="assets/videos/kinetic-indigo.mp4" class="hero-custom-preview video-preview" data-autoplay muted loop playsinline preload="none" aria-label="VDNA Signature Kinetic Indigo spiral emblem"></video>
+            <video src="assets/videos/lotus-solace.mp4" poster="assets/images/patterns/lotus-solace.jpg" class="hero-custom-preview hero-collection-preview" data-autoplay muted loop playsinline preload="none" aria-label="Quiet Solace collection floral projection motion study"></video>
+            <img id="heroCustomDesignImg" class="hero-custom-preview" alt="VDNA Signature Kinetic Indigo spiral emblem" hidden>
+          </div>
+          <div class="hero-visual-caption">
+            <div>
+              <small id="heroCaptionTag">FOUNDER SIGNATURE · KINETIC INDIGO</small>
+              <span id="heroCaptionText">Art you can live in — bedroom sanctuary to lifestyle ecosystem</span>
+            </div>
+            <a href="#marketing-products" class="btn btn--ghost-light btn--sm">View Collection</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Signature Collection Switcher Strip -->
+    <div class="asset-request-bar">
+      <div class="container asset-request-inner">
+        <div class="asset-request-copy">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <p>
+            <strong>Founder Signature Collection Live:</strong>
+            <span>Switch between your 4 original VDNA spirals below to preview every marketing product.</span>
+          </p>
+        </div>
+        <div class="signature-strip" id="signatureStrip">
+          <button type="button" class="sig-pill is-active" data-design="assets/videos/kinetic-indigo.mp4" data-title="Kinetic Indigo Vortex">
+            <video src="assets/videos/kinetic-indigo.mp4" data-autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span>Kinetic Indigo</span>
+          </button>
+          <button type="button" class="sig-pill" data-design="assets/videos/emerald-voltex.mp4" data-title="Emerald Star Vortex">
+            <video src="assets/videos/emerald-voltex.mp4" data-autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span>Emerald Vortex</span>
+          </button>
+          <button type="button" class="sig-pill" data-design="assets/videos/lotus-solace.mp4" data-title="Lotus Solace Mandala">
+            <video src="assets/videos/lotus-solace.mp4" data-autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span>Lotus Solace</span>
+          </button>
+          <button type="button" class="sig-pill" data-design="assets/videos/geometric-1.mp4" data-title="Geometric Indigo Prism">
+            <video src="assets/videos/geometric-1.mp4" data-autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span>Geometric Prism</span>
+          </button>
+          <label for="globalDesignUpload" class="btn btn--primary btn--sm">
+            + Upload More
+          </label>
+          <input type="file" id="globalDesignUpload" accept="image/*,.svg" hidden="">
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand Manifesto (Apple-Style Lifestyle Messaging) -->
+    <section class="section section--light" id="manifesto">
+      <div class="container">
+        <div class="manifesto-box reveal is-visible">
+          <span class="eyebrow">The Brand Manifesto</span>
+          <h2 class="manifesto-quote">
+            “A room should never wear a stranger’s signature. Your walls should remember who you are.”
+          </h2>
+          <div class="manifesto-paragraphs">
+            <p>
+              For decades, interior design meant shopping from the same catalog as everyone else.
+              You bought a pattern, hung a frame, and called it yours—even though a thousand other homes looked identical.
+            </p>
+            <p>
+              <strong>VDNA begins where decoration ends.</strong> Just as your biology carries a singular genetic code,
+              your sanctuary deserves a <em>Visual DNA</em> that belongs exclusively to you. Starting with the bedroom—the birthplace
+              of solace, coziness, and the Soft Life—we translate your energy into flowing spirals that move effortlessly from
+              custom architectural walls and sateen bedding to digital art frames and the screen in your hand.
+            </p>
+            <p>
+              You don’t merely purchase a room from VDNA. You commission an ecosystem, claim legal IP ownership of your pattern,
+              and leave behind a living heirloom. <strong>We don’t design for you. We design YOU.</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- Core Philosophy Cards -->
+        <div class="philosophy-grid">
+          <article class="card-editorial reveal is-visible">
+            <div class="card-num">01 / THE PROBLEM</div>
+            <h3>Commodity Décor</h3>
+            <p>
+              Traditional interior design is surface-level decoration. Anyone can buy the same wallpaper or sofa.
+              It lacks soul, intimacy, and exclusivity.
+            </p>
+          </article>
+
+          <article class="card-editorial reveal is-visible">
+            <div class="card-num">02 / THE VDNA SOLUTION</div>
+            <h3>Signature Identity System</h3>
+            <p>
+              We shift from selling patterns to encoding personality into space—combining bespoke spiral geometry,
+              architectural collaboration, and seamless app intelligence.
+            </p>
+          </article>
+
+          <article class="card-editorial reveal is-visible">
+            <div class="card-num">03 / THE EMOTIONAL HOOK</div>
+            <h3>Legal &amp; Emotional Ownership</h3>
+            <p>
+              You legally own the IP rights to your visual identity. Your design becomes a registered personal asset,
+              a family keepsake, and an unmistakable status symbol.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Spiral Identity Engine -->
+    <section class="section section--dark" id="spiral-engine">
+      <div class="container">
+        <div class="reveal is-visible">
+          <span class="eyebrow">Signature Style · The Spiral</span>
+          <h2 class="section-title">
+            Growth, DNA &amp; Infinity — <span class="italic-gold">tuned to your energy.</span>
+          </h2>
+          <p class="lead muted-light" style="margin-top: 0.9rem;">
+            Calm spirits receive loose, breathing, organic spirals. High-energy minds receive tight, radiant, kinetic coils.
+            Adjust the parameters below to preview how VDNA encodes personality into form—or project this spiral onto every marketing product.
+          </p>
+        </div>
+
+        <div class="studio-layout">
+          <div class="studio-canvas-frame reveal is-visible">
+            <canvas id="spiralEngineCanvas" width="520" height="520"></canvas>
+            <div class="dna-readout">
+              <div>
+                <span>DNA CODE: </span>
+                <strong id="dnaSequenceCode">VDNA-AR-042-GOLD</strong>
+              </div>
+              <div>
+                <span>PROFILE: </span>
+                <strong id="dnaProfileLabel">Soft Life · Calm Flow</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-controls reveal is-visible">
+            <div class="control-group">
+              <label>Personality Preset <span>Quick Encode</span></label>
+              <div class="preset-row" id="presetButtons">
+                <button type="button" class="chip-btn is-active" data-preset="calm">Calm &amp; Solace</button>
+                <button type="button" class="chip-btn" data-preset="softlife">Soft Life Luxury</button>
+                <button type="button" class="chip-btn" data-preset="kinetic">High-Energy Kinetic</button>
+                <button type="button" class="chip-btn" data-preset="architectural">Architectural Minimal</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="tightnessRange">
+                Spiral Tightness (Calm → High Energy)
+                <span id="tightnessVal">42%</span>
+              </label>
+              <input type="range" id="tightnessRange" class="range-input" min="15" max="95" value="42">
+            </div>
+
+            <div class="control-group">
+              <label for="strandsRange">
+                DNA Harmonic Strands
+                <span id="strandsVal">2 Strands</span>
+              </label>
+              <input type="range" id="strandsRange" class="range-input" min="1" max="5" value="2">
+            </div>
+
+            <div class="control-group">
+              <label for="strokeRange">
+                Sculptural Weight (Relief Depth)
+                <span id="strokeVal">2.4 px</span>
+              </label>
+              <input type="range" id="strokeRange" class="range-input" min="10" max="50" value="24">
+            </div>
+
+            <div class="control-group">
+              <label>Material Colorway <span id="paletteName">Champagne Gold</span></label>
+              <div class="swatch-row" id="swatchRow">
+                <button type="button" class="swatch-btn is-active" data-color="#e2c792" data-secondary="#c9a86c" data-name="Champagne Gold" style="background: linear-gradient(135deg, #e2c792, #8b6c36);" aria-label="Champagne Gold"></button>
+                <button type="button" class="swatch-btn" data-color="#f6f4ef" data-secondary="#b8b0a2" data-name="Solace Ivory" style="background: linear-gradient(135deg, #f6f4ef, #b8b0a2);" aria-label="Solace Ivory"></button>
+                <button type="button" class="swatch-btn" data-color="#d97757" data-secondary="#f0b889" data-name="Kinetic Ember" style="background: linear-gradient(135deg, #f0b889, #d97757);" aria-label="Kinetic Ember"></button>
+                <button type="button" class="swatch-btn" data-color="#8fb8a2" data-secondary="#d7ebe0" data-name="Soft-Life Sage" style="background: linear-gradient(135deg, #d7ebe0, #5c8a72);" aria-label="Soft-Life Sage"></button>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.35rem;">
+              <button type="button" class="btn btn--primary" id="applyGeneratedBtn">
+                Project Onto All Marketing Products
+              </button>
+              <a href="#commission" class="btn btn--ghost-light">Reserve This DNA</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marketing Products & Custom Design Applicator -->
+    <section class="section section--stone" id="marketing-products">
+      <div class="container">
+        <div class="products-header-row reveal is-visible">
+          <div>
+            <span class="eyebrow">Marketing Products · Art You Can Live In</span>
+            <h2 class="section-title">
+              One Signature Design.<br>
+              <span class="italic-gold">Every Physical &amp; Digital Surface.</span>
+            </h2>
+          </div>
+          <p class="muted-dark" style="max-width: 44ch; font-size: 0.96rem;">
+            From your bedroom wall and sateen bedding to 3D-printed architectural panels and your iPhone lockscreen—your Visual DNA flows seamlessly across every touchpoint.
+          </p>
+        </div>
+
+        <div class="gallery-intro">
+          <span class="eyebrow">Signature Art · Motion &amp; Material</span>
+          <h3>From a personal pattern to a place in your home.</h3>
+          <p>
+            Explore all four signature motifs, wearable studies, and three product-placement concepts. Each clip advances automatically when it finishes; use the controls to pause or browse manually.
+          </p>
+        </div>
+        <div class="media-slideshow" data-media-slideshow data-image-duration="5000" aria-label="Signature pattern and product gallery">
+          <div class="media-slideshow-stage">
+            <figure class="media-slide is-active" data-slide>
+              <video src="assets/videos/kinetic-indigo.mp4" poster="assets/images/patterns/kinetic-indigo.jpg" muted playsinline preload="none" aria-label="Kinetic Indigo motion study" data-slide-video></video>
+              <figcaption><strong>Kinetic Indigo · Motion Study</strong><span>A close look at the signature spiral in motion.</span></figcaption>
+            </figure>
+            <figure class="media-slide" data-slide hidden>
+              <video src="assets/videos/emerald-voltex.mp4" poster="assets/images/patterns/emerald-vortex.jpg" muted playsinline preload="none" aria-label="Emerald Vortex motion study" data-slide-video></video>
+              <figcaption><strong>Emerald Vortex · Motion Study</strong><span>Follow the green spiral through its changing forms.</span></figcaption>
+            </figure>
+            <figure class="media-slide" data-slide hidden>
+              <video src="assets/videos/lotus-solace.mp4" poster="assets/images/patterns/lotus-solace.jpg" muted playsinline preload="none" aria-label="Lotus Solace motion study" data-slide-video></video>
+              <figcaption><strong>Lotus Solace · Motion Study</strong><span>A calm, layered movement study for the Solace collection.</span></figcaption>
+            </figure>
+            <figure class="media-slide" data-slide hidden>
+              <video src="assets/videos/geometric-1.mp4" poster="assets/images/patterns/geometric-prism.jpg" muted playsinline preload="none" aria-label="Geometric Prism motion study" data-slide-video></video>
+              <figcaption><strong>Geometric Prism · Motion Study</strong><span>See the repeating geometry take shape in motion.</span></figcaption>
+            </figure>
+            <figure class="media-slide" data-slide hidden>
+              <video src="assets/videos/headscarf-2.mp4" poster="assets/images/products/merch-ecosystem.png" muted playsinline preload="none" aria-label="Headscarf product placement study" data-slide-video></video>
+              <figcaption><strong>Wearable Placement · Study 01</strong><span>Exploring the VDNA pattern across a headscarf and apparel.</span></figcaption>
+            </figure>
+            <figure class="media-slide" data-slide hidden>
+              <video src="assets/videos/head-scarfs.mp4" poster="assets/images/products/merch-ecosystem.png" muted playsinline preload="none" aria-label="Headscarf styling study" data-slide-video></video>
+              <figcaption><strong>Wearable Placement · Study 02</strong><span>A second styling study for wearable VDNA pieces.</span></figcaption>
+            </figure>
+            <figure class="media-slide" data-slide hidden>
+              <video src="assets/videos/placement-tshirt.mp4" poster="assets/images/products/placement-tshirt.jpg" muted playsinline preload="none" aria-label="Kinetic Indigo concept placement on a T-shirt" data-slide-video></video>
+              <figcaption><strong>Product Placement · T-shirt</strong><span>A motion treatment of the supplied apparel mockup; a visual concept, not a manufactured product.</span></figcaption>
+            </figure>
+            <figure class="media-slide" data-slide hidden>
+              <video src="assets/videos/placement-wrap-dress.mp4" poster="assets/images/products/placement-wrap-dress.jpg" muted playsinline preload="none" aria-label="Kinetic Indigo concept placement on a wrap dress" data-slide-video></video>
+              <figcaption><strong>Product Placement · Wrap Dress</strong><span>The same signature artwork explored at garment scale using the supplied design mockup.</span></figcaption>
+            </figure>
+            <figure class="media-slide" data-slide hidden>
+              <video src="assets/videos/placement-ceramic-mug.mp4" poster="assets/images/products/placement-ceramic-mug.jpg" muted playsinline preload="none" aria-label="Kinetic Indigo concept placement on a ceramic mug" data-slide-video></video>
+              <figcaption><strong>Product Placement · Ceramic Mug</strong><span>An everyday-object concept showing how the visual identity can extend beyond interiors and apparel.</span></figcaption>
+            </figure>
+          </div>
+          <div class="media-slideshow-controls">
+            <button type="button" class="btn btn--outline-dark btn--sm" data-slide-previous aria-label="Previous slide">Previous</button>
+            <span data-slide-status role="status" aria-live="polite">Slide 1 of 9</span>
+            <button type="button" class="btn btn--outline-dark btn--sm" data-slide-toggle aria-pressed="false">Pause slides</button>
+            <button type="button" class="btn btn--outline-dark btn--sm" data-slide-next aria-label="Next slide">Next</button>
+          </div>
+        </div>
+
+        <!-- Real-World VDNA Installations & Lifestyle Suite -->
+        <div class="real-showcase-grid reveal is-visible">
+          <article class="real-card">
+            <div class="real-card-media">
+              <video src="assets/videos/emerald-voltex-2.mp4" data-autoplay muted loop playsinline preload="none" aria-label="Master bedroom sanctuary with a custom VDNA floral area rug"></video>
+            </div>
+            <div class="real-card-body">
+              <small>VDNA HOME · BEDROOM SANCTUARY</small>
+              <h3>Emerald Vortex Bedroom Rug</h3>
+              <p>Anchoring the most intimate room in the home with Soft Life warmth and unmistakable personal DNA.</p>
+            </div>
+          </article>
+
+          <article class="real-card">
+            <div class="real-card-media">
+              <video src="assets/videos/geometric-2.mp4" data-autoplay muted loop playsinline preload="none" aria-label="Circular sculpted wool rug featuring the Kinetic Indigo spiral"></video>
+            </div>
+            <div class="real-card-body">
+              <small>TEXTILE ART · CIRCULAR EDITION</small>
+              <h3>Kinetic Indigo Round Medallion</h3>
+              <p>Hand-tufted circular focal rug translating high-energy indigo spirals into tactile floor architecture.</p>
+            </div>
+          </article>
+
+          <article class="real-card">
+            <div class="real-card-media">
+              <video src="assets/videos/geometric-2.mp4" data-autoplay muted loop playsinline preload="none" aria-label="Living room styled with a Kinetic Indigo VDNA area rug"></video>
+            </div>
+            <div class="real-card-body">
+              <small>ARCHITECTURAL SCALE · RESIDENCE</small>
+              <h3>Statement Living Space Suite</h3>
+              <p>Extending your Visual DNA beyond the bedroom into grand architectural rooms and gathering spaces.</p>
+            </div>
+          </article>
+
+          <article class="real-card">
+            <div class="real-card-media real-card-media--contain">
+              <video src="assets/videos/placement-ceramic-mug.mp4" poster="assets/images/products/placement-ceramic-mug.jpg" data-autoplay muted loop playsinline preload="none" aria-label="Kinetic Indigo concept placement on a ceramic mug"></video>
+            </div>
+            <div class="real-card-body">
+              <small>LIFESTYLE ECOSYSTEM · MERCH &amp; TILE</small>
+              <h3>VDNA · Everyday Objects</h3>
+              <p>One signature identity explored across wearable textiles and daily objects. These supplied mockups illustrate concepts, not finished manufactured products.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Live Custom Artwork Dropzone -->
+        <div class="design-dropzone reveal is-visible" id="designDropzone">
+          <div class="dropzone-info">
+            <div class="dropzone-thumb">
+              <video src="assets/videos/kinetic-indigo.mp4" class="video-preview" data-autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img id="dropzoneThumbImg" alt="Active marketing design preview" hidden>
+            </div>
+            <div>
+              <strong style="display: block; font-size: 0.98rem;" id="activeDesignTitle">
+                Active Artwork: Kinetic Indigo Vortex
+              </strong>
+              <span style="font-size: 0.85rem; color: var(--text-dark-muted);" id="activeDesignSubtitle">
+                Select any of your 4 signature spirals above, or drop a new file here to preview it across all 5 surfaces below.
+              </span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <label for="studioDesignUpload" class="btn btn--dark btn--sm">Upload Custom File</label>
+            <input type="file" id="studioDesignUpload" accept="image/*,.svg" hidden="">
+            <button type="button" class="btn btn--outline-dark btn--sm" id="resetDesignBtn">Reset to Kinetic Indigo</button>
+          </div>
+        </div>
+
+        <!-- 5 Marketing Product Cards -->
+        <div class="products-grid">
+          <!-- 1. Custom Bedroom Wall Mural -->
+          <article class="product-card product-card--wide reveal is-visible">
+            <div class="mockup-stage stage-wall">
+              <span class="product-tag-badge">01 · Physical Surface</span>
+              <video src="assets/videos/emerald-voltex-2.mp4" class="mockup-bg" data-autoplay muted loop playsinline preload="none" aria-label="Bedroom wall backdrop"></video>
+              <div class="mockup-art-layer">
+                <video src="assets/videos/kinetic-indigo.mp4" class="product-design-img video-preview" data-autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+                <img alt="Wall mural design preview" class="product-design-img js-product-design" hidden>
+              </div>
+            </div>
+            <div class="product-body">
+              <h3>Custom-Printed Bedroom Wall Texture &amp; Mural</h3>
+              <p>
+                Engineered for acoustic warmth and matte architectural depth. Printed to the exact millimeter of your master bedroom focal wall—never a stock repeating roll.
+              </p>
+              <div class="product-meta">
+                <span>SUBSTRATE: VELVET PLASTER / LINEN PAPER</span>
+                <span>1-OF-1 SCALE</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Signature Sateen Bedding -->
+          <article class="product-card reveal is-visible">
+            <div class="mockup-stage stage-bedding">
+              <span class="product-tag-badge">02 · Soft Life Textile</span>
+              <video src="assets/videos/head-scarfs.mp4" class="mockup-bg" data-autoplay muted loop playsinline preload="none" aria-label="Soft textile studio backdrop"></video>
+              <div class="mockup-art-layer">
+                <video src="assets/videos/headscarf-2.mp4" poster="assets/images/products/headscarf-green-preview.jpg" class="product-design-img video-preview" data-autoplay muted loop playsinline preload="none" aria-label="Green spiral hijab design preview on a textile concept"></video>
+                <img alt="Bedding textile design preview" class="product-design-img js-product-design" hidden>
+              </div>
+            </div>
+            <div class="product-body">
+              <h3>Signature Jacquard &amp; Sateen Bedding</h3>
+              <p>
+                600-thread-count organic cotton sateen woven or pigment-dyed with your bespoke spiral motif for pure bedroom solace.
+              </p>
+              <div class="product-meta">
+                <span>600-TC ORGANIC SATEEN</span>
+                <span>SOFT LIFE SUITE</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. 3D-Printed Architectural Feature -->
+          <article class="product-card reveal is-visible">
+            <div class="mockup-stage stage-relief">
+              <span class="product-tag-badge">03 · Structural Collaboration</span>
+              <video src="assets/videos/geometric-2.mp4" class="mockup-bg" data-autoplay muted loop playsinline preload="none" aria-label="Architectural relief studio backdrop"></video>
+              <div class="mockup-art-layer">
+                <video src="assets/videos/kinetic-indigo.mp4" class="product-design-img video-preview" data-autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+                <img alt="3D relief panel design preview" class="product-design-img js-product-design" hidden>
+              </div>
+            </div>
+            <div class="product-body">
+              <h3>3D-Printed Architectural Relief Feature</h3>
+              <p>
+                Built in direct partnership with your architect—embedding your VDNA directly into wall panels, headboards, and structural alcoves.
+              </p>
+              <div class="product-meta">
+                <span>MINERAL COMPOSITE / BRASS</span>
+                <span>ARCHITECT EMBEDDED</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Digital Art Frame -->
+          <article class="product-card reveal is-visible">
+            <div class="mockup-stage stage-frame">
+              <span class="product-tag-badge">04 · Living Digital Canvas</span>
+              <video src="assets/videos/emerald-voltex-2.mp4" class="mockup-bg" data-autoplay muted loop playsinline preload="none" aria-label="Gallery living room backdrop"></video>
+              <div class="mockup-art-layer">
+                <video src="assets/videos/kinetic-indigo.mp4" class="product-design-img video-preview" data-autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+                <img alt="Digital art frame preview" class="product-design-img js-product-design" hidden>
+              </div>
+            </div>
+            <div class="product-body">
+              <h3>VDNA Digital Art Frame</h3>
+              <p>
+                An anti-glare gallery display where your spiral breathes subtly across morning, dusk, and sleep lighting modes.
+              </p>
+              <div class="product-meta">
+                <span>4K MATTE DISPLAY</span>
+                <span>AMBIENT SYNC</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Companion Phone Background & Digital Asset -->
+          <article class="product-card reveal is-visible">
+            <div class="mockup-stage stage-phone">
+              <span class="product-tag-badge">05 · Mobile Ecosystem</span>
+              <video src="assets/videos/headscarf-2.mp4" class="mockup-bg" data-autoplay muted loop playsinline preload="none" aria-label="Mobile ecosystem backdrop"></video>
+              <div class="mockup-art-layer">
+                <video src="assets/videos/head-scarfs.mp4" class="product-design-img video-preview" data-autoplay muted loop playsinline preload="none" aria-label="Headscarf styling video in the mobile product preview"></video>
+                <img alt="Mobile lockscreen preview" class="product-design-img js-product-design" hidden>
+              </div>
+            </div>
+            <div class="product-body">
+              <h3>Matching Phone &amp; Digital Master</h3>
+              <p>
+                Carry your room’s signature everywhere. Includes dynamic iOS/Android lockscreens and your encrypted digital master file.
+              </p>
+              <div class="product-meta">
+                <span>VECTOR + 8K MASTER</span>
+                <span>IP REGISTERED</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Augmented Reality (AR) Room Studio -->
+    <section class="section section--dark" id="ar-studio">
+      <div class="container">
+        <div class="reveal is-visible">
+          <span class="eyebrow">Augmented Reality · Spatial Identity Preview</span>
+          <h2 class="section-title">
+            See Your VDNA Inside Your Room <span class="italic-gold">Before It’s Made.</span>
+          </h2>
+          <p class="lead muted-light" style="margin-top: 0.9rem;">
+            Use Spatial AR on a compatible Android device to detect surfaces and preview a tracked design at room scale. On other devices, use the room simulator or upload a photo to explore placements.
+          </p>
+        </div>
+
+        <div class="ar-layout">
+          <!-- Interactive AR Viewport -->
+          <div class="ar-viewport reveal is-visible" id="arViewport">
+            <video src="assets/videos/emerald-voltex-2.mp4" class="ar-room-bg video-preview" data-autoplay muted loop playsinline preload="none" aria-label="Bedroom space for Augmented Reality preview"></video>
+            <img id="arRoomBgImg" alt="Bedroom space for Augmented Reality preview" class="ar-room-bg" hidden>
+            <video id="arCameraVideo" class="ar-camera-video" autoplay="" playsinline="" muted=""></video>
+            <div class="ar-spatial-grid" aria-hidden="true"></div>
+            <div class="ar-snap-guide-v" id="arSnapV" aria-hidden="true"></div>
+            <div class="ar-snap-guide-h" id="arSnapH" aria-hidden="true"></div>
+
+            <div class="ar-hud-top">
+              <span class="ar-hud-pill" id="arHudTelemetry">SURFACE: FLOOR RUG · TILT 58° · SCALE 105%</span>
+              <span class="ar-hud-pill" id="arHudModeBadge">ROOM SIMULATOR</span>
+            </div>
+
+            <div class="ar-overlay-stage">
+              <div class="ar-design-anchor is-rug" id="arDesignAnchor" title="Drag to place in room; drag corner handle or scroll to resize" style="transform: translate3d(0px, 88px, 0px) rotateX(58deg) rotateZ(0deg) scale(1.058); opacity: 0.94;">
+                <video src="assets/videos/kinetic-indigo.mp4" class="video-preview" data-autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+                <img id="arDesignImg" alt="Augmented Reality VDNA spiral overlay" hidden>
+                <span class="ar-resize-handle" id="arResizeHandle" title="Drag to resize in room">⤢</span>
+              </div>
+            </div>
+
+            <div class="ar-hud-bottom">
+              <div class="ar-hud-controls">
+                <button type="button" class="ar-hud-btn" id="arQuickMinus" aria-label="Decrease AR size">−</button>
+                <span class="ar-hud-size-readout" id="arQuickSizeReadout">105% · visual scale</span>
+                <button type="button" class="ar-hud-btn" id="arQuickPlus" aria-label="Increase AR size">+</button>
+                <button type="button" class="ar-hud-btn ar-hud-btn--gold" id="arPinSpotBtn">★ Pin Favorite Spot</button>
+              </div>
+              <span class="ar-hud-pill" id="arActivePatternBadge">KINETIC INDIGO</span>
+            </div>
+          </div>
+
+          <!-- AR Spatial Control Console -->
+          <div class="ar-console reveal is-visible">
+            <div class="control-group">
+              <label>1. Spatial AR, Camera or Room Backdrop <span>AR Input</span></label>
+              <div class="ar-source-row">
+                <button type="button" class="btn btn--primary btn--sm" id="arSpatialToggleBtn" disabled>
+                  Checking Spatial AR…
+                </button>
+                <button type="button" class="btn btn--ghost-light btn--sm" id="arCameraToggleBtn">
+                  Use Live Camera Preview
+                </button>
+                <label for="arRoomUpload" class="btn btn--ghost-light btn--sm">
+                  Upload Room Photo
+                </label>
+                <input type="file" id="arRoomUpload" accept="image/*" hidden="">
+              </div>
+              <div class="preset-row" style="margin-top: 0.65rem;" id="arRoomPresets">
+                <button type="button" class="chip-btn is-active" data-room="assets/videos/emerald-voltex-2.mp4">
+                  Minimal Bedroom
+                </button>
+                <button type="button" class="chip-btn" data-room="assets/videos/geometric-2.mp4">
+                  Living Suite
+                </button>
+              </div>
+              <div class="ar-status-note" id="arStatusNote"></div>
+              <p class="ar-feature-note">
+                Spatial AR requires a supported Android WebXR device, HTTPS, and camera permission. Detected plane bounds and tap-to-tap distances are estimates, not survey measurements.
+              </p>
+            </div>
+
+            <div class="control-group">
+              <label>2. AR Surface &amp; Mockup Finish <span>3D Plane</span></label>
+              <div class="preset-row" id="arSurfaceTabs">
+                <button type="button" class="chip-btn is-active" data-surface="rug">Floor / Area Rug</button>
+                <button type="button" class="chip-btn" data-surface="wall">Wall Mural</button>
+                <button type="button" class="chip-btn" data-surface="relief">3D Relief Panel</button>
+              </div>
+              <div class="preset-row" style="margin-top: 0.55rem;" id="arBlendTabs">
+                <button type="button" class="chip-btn is-active" data-blend="mockup">Grounded Mockup</button>
+                <button type="button" class="chip-btn" data-blend="seamless">Seamless Surface Blend</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label>3. Active Spiral Design <span>Synced</span></label>
+              <div class="preset-row" id="arDesignQuickTabs">
+                <button type="button" class="chip-btn is-active" data-ar-design="assets/videos/kinetic-indigo.mp4" data-ar-name="Kinetic Indigo">
+                  Kinetic Indigo
+                </button>
+                <button type="button" class="chip-btn" data-ar-design="assets/videos/emerald-voltex.mp4" data-ar-name="Emerald Vortex">
+                  Emerald Vortex
+                </button>
+                <button type="button" class="chip-btn" data-ar-design="assets/videos/lotus-solace.mp4" data-ar-name="Lotus Solace">
+                  Lotus Solace
+                </button>
+                <button type="button" class="chip-btn" data-ar-design="assets/videos/geometric-1.mp4" data-ar-name="Geometric Prism">
+                  Geometric Prism
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label for="arScaleRange">Size in Room (Drag ⤢ or Slide) <span id="arScaleVal">105%</span></label>
+              <input type="range" id="arScaleRange" class="range-input" min="40" max="175" value="105">
+            </div>
+
+            <div class="control-group">
+              <label for="arTiltRange">3D Perspective Tilt <span id="arTiltVal">58°</span></label>
+              <input type="range" id="arTiltRange" class="range-input" min="0" max="75" value="58">
+            </div>
+
+            <div class="control-group">
+              <label for="arRotateRange">Angle / Orientation <span id="arRotateVal">0°</span></label>
+              <input type="range" id="arRotateRange" class="range-input" min="-180" max="180" value="0">
+            </div>
+
+            <div class="control-group">
+              <label for="arOpacityRange">Ambient Light Blend <span id="arOpacityVal">94%</span></label>
+              <input type="range" id="arOpacityRange" class="range-input" min="50" max="100" value="94">
+            </div>
+
+            <div class="control-group">
+              <label>Saved Favorite Locations <span id="arFavCount">0 Pinned</span></label>
+              <div class="ar-fav-list" id="arFavList">
+                <span style="font-size: 0.78rem; color: var(--text-light-muted);">
+                  Drag your design to a favorite spot &amp; click "★ Pin Favorite Spot" to compare placements.
+                </span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn--primary btn--sm" id="arSnapshotBtn">
+                Capture AR Snapshot
+              </button>
+              <button type="button" class="btn btn--ghost-light btn--sm" id="arResetBtn">
+                Reset Placement
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="ar-spatial-overlay" id="arSpatialOverlay" aria-label="Spatial AR controls" hidden>
+      <div>
+        <strong>VDNA Spatial AR</strong>
+        <p id="arSpatialReadout" aria-live="polite">Aim at a floor or wall and tap to place your design.</p>
+      </div>
+      <button type="button" class="btn btn--primary btn--sm" id="arSpatialEndBtn">Exit AR</button>
+    </aside>
+
+    <!-- Interior Setup Collections & Architectural Collaboration -->
+    <section class="section section--light" id="collections">
+      <div class="container">
+        <div class="reveal is-visible">
+          <span class="eyebrow">Interior Setup Collections &amp; Architecture</span>
+          <h2 class="section-title">
+            Complete Space Setups. <span class="italic-gold">Embedded Into Architecture.</span>
+          </h2>
+          <p class="lead muted-dark" style="margin-top: 0.85rem;">
+            Beyond single décor items, VDNA delivers complete interior setup collections—and partners directly with your architect to build your Visual DNA into the walls, structure, and lighting of your home.
+          </p>
+        </div>
+
+        <div class="gallery-intro">
+          <span class="eyebrow">Room Studies · Bedroom to Grand Residence</span>
+          <h3>See the artwork in the room it is made for.</h3>
+          <p>
+            Browse bedroom, living-room, and rug concepts before choosing a collection. Room and rug clips play one at a time and advance automatically when each video finishes.
+          </p>
+        </div>
+        <div class="media-slideshow" data-media-slideshow data-image-duration="5000" aria-label="Interior room and rug gallery">
+          <div class="media-slideshow-stage">
+            <figure class="media-slide is-active" data-slide>
+              <video src="assets/videos/emerald-voltex-2.mp4" poster="assets/images/rooms/bedroom-emerald-rug.png" muted playsinline preload="none" aria-label="Bedroom installation motion study" data-slide-video></video>
+              <figcaption><strong>Bedroom Sanctuary · Motion Study</strong><span>A moving room concept for the bedroom collection.</span></figcaption>
+            </figure>
+            <figure class="media-slide" data-slide hidden>
+              <video src="assets/videos/geometric-2.mp4" poster="assets/images/rooms/living-geometric.png" muted playsinline preload="none" aria-label="Geometric room styling motion study" data-slide-video></video>
+              <figcaption><strong>Geometric Living Room · Motion Study</strong><span>A second motion study for the geometric interior concept.</span></figcaption>
+            </figure>
+            <figure class="media-slide" data-slide hidden>
+              <video src="assets/videos/emerald-voltex-2.mp4" poster="assets/images/rooms/living-indigo-rug.png" muted playsinline preload="none" aria-label="Grand residence interior motion study" data-slide-video></video>
+              <figcaption><strong>Grand Residence</strong><span>A high-contrast indigo focal piece for a larger architectural room.</span></figcaption>
+            </figure>
+          </div>
+          <div class="media-slideshow-controls">
+            <button type="button" class="btn btn--outline-dark btn--sm" data-slide-previous aria-label="Previous slide">Previous</button>
+            <span data-slide-status role="status" aria-live="polite">Slide 1 of 3</span>
+            <button type="button" class="btn btn--outline-dark btn--sm" data-slide-toggle aria-pressed="false">Pause slides</button>
+            <button type="button" class="btn btn--outline-dark btn--sm" data-slide-next aria-label="Next slide">Next</button>
+          </div>
+        </div>
+
+        <!-- 3 Curated Interior Setup Collections -->
+        <div class="collections-grid">
+          <article class="collection-card reveal is-visible">
+            <div class="collection-media">
+              <span class="collection-badge">Collection 01 · Bedroom Focus</span>
+              <video src="assets/videos/emerald-voltex-2.mp4" data-autoplay muted loop playsinline preload="none" aria-label="The Soft Life Master Bedroom Interior Setup"></video>
+            </div>
+            <div class="collection-body">
+              <h3>The Soft Life Master Suite</h3>
+              <p class="muted-dark" style="font-size: 0.9rem;">
+                Designed around coziness, warmth, and intimate sanctuary—every surface of your bedroom speaks one unified visual language.
+              </p>
+              <ul class="collection-items">
+                <li>Custom Emerald or Indigo Spiral Tufted Area Rug</li>
+                <li>Focal Headboard Wall Mural &amp; Acoustic Texture</li>
+                <li>600-TC Jacquard Sateen Bedding Ensemble</li>
+                <li>Synced Digital Art Frame &amp; Phone Lockscreen</li>
+              </ul>
+              <div class="collection-actions">
+                <button type="button" class="btn btn--dark btn--sm js-load-collection-ar" data-col-design="assets/videos/emerald-voltex.mp4" data-col-name="Emerald Vortex" data-col-room="assets/videos/emerald-voltex-2.mp4" data-col-surface="rug">
+                  Preview Setup in AR
+                </button>
+                <a href="#commission" class="btn btn--outline-dark btn--sm" data-select-tier="VDNA Base (Bedroom Sanctuary)">
+                  Commission Suite
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="collection-card reveal">
+            <div class="collection-media">
+              <span class="collection-badge">Collection 02 · Calm &amp; Solace</span>
+              <video src="assets/videos/lotus-solace.mp4" data-autoplay muted loop playsinline preload="none" aria-label="Quiet Solace room with calm geometric VDNA styling"></video>
+            </div>
+            <div class="collection-body">
+              <h3>Quiet Solace Architectural Setup</h3>
+              <p class="muted-dark" style="font-size: 0.9rem;">
+                Loose, flowing spiral geometries paired with organic stone, recessed indirect lighting, and breathable natural textiles.
+              </p>
+              <ul class="collection-items">
+                <li>Loose-Arc Acoustic Limewash Wall Finish</li>
+                <li>Recessed Headboard Cove &amp; 3D Plaster Relief</li>
+                <li>Stonewashed Organic Linen Bedding Suite</li>
+                <li>Dusk Sleep-Mode Digital Canvas &amp; App Profile</li>
+              </ul>
+              <div class="collection-actions">
+                <button type="button" class="btn btn--dark btn--sm js-load-collection-ar" data-col-design="assets/videos/lotus-solace.mp4" data-col-name="Lotus Solace" data-col-room="assets/videos/geometric-2.mp4" data-col-surface="wall">
+                  Preview Setup in AR
+                </button>
+                <a href="#commission" class="btn btn--outline-dark btn--sm" data-select-tier="VDNA Bespoke (1-of-1 + IP Ownership)">
+                  Commission Suite
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="collection-card reveal">
+            <div class="collection-media">
+              <span class="collection-badge">Collection 03 · Screaming Luxury</span>
+              <video src="assets/videos/geometric-2.mp4" data-autoplay muted loop playsinline preload="none" aria-label="Grand residence with a bold indigo VDNA rug"></video>
+            </div>
+            <div class="collection-body">
+              <h3>Screaming Luxury Grand Residence</h3>
+              <p class="muted-dark" style="font-size: 0.9rem;">
+                Full-home signature identity from bedroom to grand salon—combining kinetic focal pieces, lifestyle goods, and 1-of-1 IP ownership.
+              </p>
+              <ul class="collection-items">
+                <li>Statement Oversized Kinetic Indigo Area Rug</li>
+                <li>3D-Printed Mineral &amp; Brass Architectural Relief</li>
+                <li>Custom Seamless Textile &amp; Lifestyle Merch Capsule</li>
+                <li>Exclusive Retired 1-of-1 Legal IP Ownership Deed</li>
+              </ul>
+              <div class="collection-actions">
+                <button type="button" class="btn btn--dark btn--sm js-load-collection-ar" data-col-design="assets/videos/kinetic-indigo.mp4" data-col-name="Kinetic Indigo" data-col-room="assets/videos/geometric-2.mp4" data-col-surface="relief">
+                  Preview Setup in AR
+                </button>
+                <a href="#commission" class="btn btn--outline-dark btn--sm" data-select-tier="VDNA Bespoke (1-of-1 + IP Ownership)">
+                  Commission Suite
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Architectural & Structural Work Showcase -->
+        <div class="arch-panel reveal">
+          <div class="arch-header">
+            <div>
+              <span class="eyebrow">Architectural &amp; Structural Partnership</span>
+              <h3 class="section-title" style="font-size: clamp(1.8rem, 3.2vw, 2.6rem);">
+                We help with the <span class="italic-gold">architectural work</span> too.
+              </h3>
+              <p class="muted-light" style="max-width: 60ch; margin-top: 0.55rem;">
+                VDNA collaborates directly with your architects, interior builders, and contractors to embed your design into the physical structure of the building—not merely paint on the surface.
+              </p>
+            </div>
+            <a href="#commission" class="btn btn--primary" data-select-tier="Architect Structural Partnership">
+              Book Architect Consultation
+            </a>
+          </div>
+
+          <div class="arch-pillars">
+            <div class="arch-pillar">
+              <small>01 / BLUEPRINT TO BUILD</small>
+              <h4>Structural Embedding</h4>
+              <p>
+                We translate your spiral DNA into recessed architectural alcoves, carved plaster partitions, and integrated lighting coves directly inside floorplans and CAD elevations.
+              </p>
+            </div>
+            <div class="arch-pillar">
+              <small>02 / FABRICATED DIMENSION</small>
+              <h4>3D-Printed Architectural Features</h4>
+              <p>
+                Custom-engineered mineral composite wall panels, sculptural headboards, and ceiling medallions built to exact site measurements with your build team.
+              </p>
+            </div>
+            <div class="arch-pillar">
+              <small>03 / TURNKEY DESIGN SERVICE</small>
+              <h4>End-to-End Execution</h4>
+              <p>
+                We don’t just ship boxes and walk away. VDNA takes charge of architectural coordination, material sampling, contractor handoff, and final installation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VDNA App & Business Execution -->
+    <section class="section section--elevated" id="vdna-app">
+      <div class="container app-showcase">
+        <div class="app-device reveal">
+          <div class="app-topbar">
+            <strong>VDNA APP · VIBE MATCHER v1.0</strong>
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-light-muted);">
+              ECOSYSTEM SYNC ●
+            </span>
+          </div>
+
+          <div class="app-vibe-tabs" id="vibeTabs">
+            <button type="button" class="chip-btn is-active" data-vibe="softlife">Soft Life</button>
+            <button type="button" class="chip-btn" data-vibe="solace">Deep Solace</button>
+            <button type="button" class="chip-btn" data-vibe="screaming">Screaming Luxury</button>
+          </div>
+
+          <div class="app-mapping-list" id="appMappingList">
+            <div class="app-mapping-item">
+              <div>
+                <small>Wall Texture</small>
+                <strong>Warm Travertine Limewash + Loose Gold Spiral</strong>
+              </div>
+              <span class="app-mapping-badge">98% Match</span>
+            </div>
+            <div class="app-mapping-item">
+              <div>
+                <small>Bedroom Bedding</small>
+                <strong>Champagne Ivory 600-TC Sateen Jacquard</strong>
+              </div>
+              <span class="app-mapping-badge">Soft Finish</span>
+            </div>
+            <div class="app-mapping-item">
+              <div>
+                <small>Architectural Feature</small>
+                <strong>3D-Printed Curved Headboard Alcove Relief</strong>
+              </div>
+              <span class="app-mapping-badge">Structural</span>
+            </div>
+            <div class="app-mapping-item">
+              <div>
+                <small>Digital Frame &amp; Mobile</small>
+                <strong>Slow-Pulse Ambient Spiral · Evening Mode</strong>
+              </div>
+              <span class="app-mapping-badge">Synced</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">The Business Model &amp; Tech Integration</span>
+          <h2 class="section-title">
+            Not just a product.<br>
+            <span class="italic-gold">An end-to-end design ecosystem.</span>
+          </h2>
+          <p class="lead muted-light" style="margin-top: 0.9rem;">
+            Like Apple turning hardware into an ecosystem, VDNA turns interior spaces into a cohesive identity platform—led by service, architectural partnership, and verifiable IP rights.
+          </p>
+
+          <div class="ecosystem-points">
+            <div class="ecosystem-point">
+              <h4>Design-First Service</h4>
+              <p>
+                We don’t leave you guessing with swatches. VDNA takes charge from personality decoding to fabrication and bedroom installation.
+              </p>
+            </div>
+            <div class="ecosystem-point">
+              <h4>Architect Collaboration</h4>
+              <p>
+                We partner directly with residential architects to embed your VDNA into the structure of the building—not merely the surface.
+              </p>
+            </div>
+            <div class="ecosystem-point">
+              <h4>The VDNA App, AR, 24/7 Concierge Chatbot &amp; Legal IP</h4>
+              <p>
+                Analyze designs, match vibe to usage across walls and textiles, project your pattern into your bedroom via live Augmented Reality, reach our instant Concierge Chatbot for enquiries or complaints anytime, and hold exclusive legal IP ownership.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Base vs. Bespoke Tiers + IP Ownership Deed -->
+    <section class="section section--light" id="tiers">
+      <div class="container">
+        <div class="reveal">
+          <span class="eyebrow">Accessible Craft Meets Screaming Luxury</span>
+          <h2 class="section-title">
+            Two Ways to Enter the <span class="italic-gold">VDNA Ecosystem</span>
+          </h2>
+          <p class="lead muted-dark" style="margin-top: 0.85rem;">
+            Whether you begin with our accessible Base sanctuary package or commission a 1-of-1 architectural Bespoke suite, luxury comes from exclusivity and meaning.
+          </p>
+        </div>
+
+        <div class="tiers-grid">
+          <article class="tier-card reveal">
+            <span class="tier-badge">VDNA BASE · AFFORDABLE LUXURY</span>
+            <h3>The Bedroom Sanctuary Kit</h3>
+            <p class="muted-dark">
+              Designed for individuals stepping into the Soft Life—encoding your personality into your primary bedroom deliverables with accessible elegance.
+            </p>
+            <ul class="tier-list">
+              <li>Guided VDNA Spiral Calibration via the App</li>
+              <li>Custom-Printed Bedroom Focal Wall Mural</li>
+              <li>Matching 600-TC Signature Bedding Set</li>
+              <li>Digital Master File &amp; Matching Phone Lockscreens</li>
+              <li>Registered Personal Edition Certificate</li>
+            </ul>
+            <a href="#commission" class="btn btn--dark" data-select-tier="VDNA Base (Bedroom Sanctuary)">
+              Commission VDNA Base
+            </a>
+          </article>
+
+          <article class="tier-card tier-card--bespoke reveal">
+            <span class="tier-badge">VDNA BESPOKE · SCREAMING LUXURY</span>
+            <h3>1-of-1 Architectural &amp; IP Suite</h3>
+            <p class="muted-light">
+              Full white-glove design service. Built alongside your architect with sculptural 3D features and exclusive, transferable legal IP ownership.
+            </p>
+            <ul class="tier-list">
+              <li>Private Identity Decoding &amp; Custom Spiral Origination</li>
+              <li>Architect Collaboration for Structural 3D-Printed Features</li>
+              <li>Full-Room Custom Wall Textures, Textiles &amp; Digital Frame</li>
+              <li>Exclusive 1-of-1 Legal IP Ownership Deed (Never Re-sold)</li>
+              <li>Lifetime VDNA App Ecosystem &amp; Keepsake Archive</li>
+            </ul>
+            <a href="#commission" class="btn btn--primary" data-select-tier="VDNA Bespoke (1-of-1 + IP Ownership)">
+              Commission VDNA Bespoke
+            </a>
+          </article>
+        </div>
+
+        <!-- Legal IP Ownership Deed Preview -->
+        <div class="ip-deed-banner reveal">
+          <div>
+            <span class="eyebrow">Legal Ownership · Family Legacy</span>
+            <h3 class="section-title" style="font-size: clamp(1.7rem, 3vw, 2.4rem);">
+              Your visual identity is an <span class="italic-gold">ownable asset.</span>
+            </h3>
+            <p class="muted-light" style="margin-top: 0.75rem; max-width: 52ch;">
+              Every VDNA Bespoke commission issues an Intellectual Property Deed guaranteeing your spiral pattern is retired from the studio vault forever—belonging solely to your home and lineage.
+            </p>
+          </div>
+          <div class="deed-preview">
+            <div><span>REGISTRY ID</span><strong id="deedCode">VDNA-AR-042-GOLD</strong></div>
+            <div><span>EXCLUSIVITY</span><strong>1 OF 1 · RETIRED PATTERN</strong></div>
+            <div><span>PALETTE CODE</span><strong id="deedPalette">CHAMPAGNE GOLD</strong></div>
+            <div><span>DELIVERABLES</span><strong>WALL · BEDDING · 3D · DIGITAL</strong></div>
+            <div><span>STATUS</span><strong style="color: #9ae6b4;">VERIFIED IP ASSET</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commission & Collaboration Section -->
+    <section class="section section--dark" id="commission">
+      <div class="container commission-grid">
+        <div class="reveal">
+          <span class="eyebrow">Start Your Commission</span>
+          <h2 class="section-title">
+            Ready to encode <span class="italic-gold">your space?</span>
+          </h2>
+          <p class="lead muted-light" style="margin-top: 1rem;">
+            Book a private VDNA bedroom consultation, request an architectural collaboration, or enquire about product placement and brand partnerships. Submitting the form opens a prefilled email draft for you to review and send.
+          </p>
+          <div class="ecosystem-points" style="margin-top: 2rem;">
+            <div class="ecosystem-point">
+              <h4>For Private Clients</h4>
+              <p>Transform your master bedroom into a bespoke sanctuary with full physical-to-digital continuity.</p>
+            </div>
+            <div class="ecosystem-point">
+              <h4>For Architects &amp; Developers</h4>
+              <p>Integrate VDNA 3D-printed reliefs and signature residential identity systems directly into your floorplans.</p>
+            </div>
+            <div class="ecosystem-point">
+              <h4>For Brands &amp; Product Placement</h4>
+              <p>Discuss VDNA artwork placements, co-branded products, textile collaborations, and licensing opportunities.</p>
+            </div>
+            <div class="ecosystem-point">
+              <h4>Customer Enquiries &amp; Complaints (Live Chatbot)</h4>
+              <p>
+                Have an urgent question about sizing, architectural specs, or want to report a delivery/quality issue? Use our live VDNA Concierge Chatbot anytime.
+              </p>
+              <button type="button" class="btn btn--ghost-light btn--sm" id="openChatbotInlineBtn" style="margin-top: 0.7rem;">
+                Open Enquiry &amp; Complaint Chatbot
+              </button>
+            </div>
+          </div>
+          <p class="commission-email">
+            Prefer email? <a href="mailto:Olanrewajuaishat229@gmail.com">Olanrewajuaishat229@gmail.com</a>
+          </p>
+        </div>
+
+        <form class="form-panel reveal" id="commissionForm">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="clientName">Full Name</label>
+              <input type="text" id="clientName" required="" placeholder="Adaeze Okafor">
+            </div>
+            <div class="form-field">
+              <label for="clientEmail">Email Address</label>
+              <input type="email" id="clientEmail" required="" placeholder="you@domain.com">
+            </div>
+            <div class="form-field">
+              <label for="tierSelect">Collection / Service</label>
+              <select id="tierSelect">
+                <option value="VDNA Base (Bedroom Sanctuary)">VDNA Base — Bedroom Sanctuary</option>
+                <option value="VDNA Bespoke (1-of-1 + IP Ownership)" selected="">VDNA Bespoke — 1-of-1 + Legal IP</option>
+                <option value="Architect Structural Partnership">Architect Structural Partnership</option>
+                <option value="Product Placement / Brand Collaboration">Product Placement / Brand Collaboration</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="vibeSelect">Target Bedroom Vibe</label>
+              <select id="vibeSelect">
+                <option value="Soft Life &amp; Coziness">Soft Life &amp; Coziness</option>
+                <option value="Quiet Solace (Loose Spirals)">Quiet Solace (Loose Spirals)</option>
+                <option value="Screaming Luxury (Tight Gold Spirals)">Screaming Luxury (Tight Gold Spirals)</option>
+              </select>
+            </div>
+            <div class="form-field form-field--full">
+              <label for="dnaPresetInput">Active Spiral DNA Code</label>
+              <input type="text" id="dnaPresetInput" value="VDNA-SL-042-GOLD" readonly="">
+            </div>
+            <div class="form-field form-field--full">
+              <label for="projectNotes">Space &amp; Deliverables Notes</label>
+              <textarea id="projectNotes" rows="3" placeholder="Tell us about your bedroom dimensions, bedding preferences, architect timeline, or custom design vision..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn--primary" style="width: 100%; margin-top: 1.25rem;">
+            Request VDNA Design Dossier
+          </button>
+          <p class="form-email-note">Your email app will open with the enquiry details. Review the draft and press Send; this static site does not send automatically.</p>
+          <div class="form-status" id="formStatus" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong style="font-family: var(--font-serif); font-size: 1.25rem; letter-spacing: 0.14em; color: var(--text-light);">
+          VDNA HOME
+        </strong>
+        <p style="font-size: 0.84rem; margin-top: 0.3rem;">
+          We don't design for you, we design YOU. · Visual DNA Lifestyle &amp; Identity Tech.
+        </p>
+      </div>
+      <div class="footer-contact">
+        <strong>Product placements &amp; enquiries</strong>
+        <a href="mailto:Olanrewajuaishat229@gmail.com">Olanrewajuaishat229@gmail.com</a>
+      </div>
+      <div class="footer-links">
+        <a href="#manifesto">Manifesto</a>
+        <a href="#spiral-engine">Spiral Engine</a>
+        <a href="#marketing-products">Products</a>
+        <a href="#ar-studio">AR Preview</a>
+        <a href="#collections">Collections</a>
+        <a href="#vdna-app">App &amp; IP</a>
+        <a href="#commission">Commission</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- VDNA Concierge Chatbot (Enquiries & Complaints) -->
+  <button type="button" class="chatbot-fab" id="chatbotFab" aria-label="Open VDNA Concierge Chatbot">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span>VDNA Concierge · Enquiry &amp; Complaints</span>
+  </button>
+
+  <aside class="chatbot-panel" id="chatbotPanel" aria-hidden="true" aria-label="VDNA Concierge Chatbot">
+    <div class="chatbot-header">
+      <div>
+        <small>24/7 Support · Enquiries &amp; Complaints</small>
+        <strong>VDNA Concierge</strong>
+      </div>
+      <button type="button" class="modal-close" id="closeChatbotBtn" aria-label="Close Chatbot">✕</button>
+    </div>
+
+    <div class="chatbot-mode-tabs">
+      <button type="button" class="chip-btn is-active" id="chatTabEnquiry">Ask Enquiry</button>
+      <button type="button" class="chip-btn" id="chatTabComplaint">File Complaint</button>
+    </div>
+
+    <!-- Enquiry Mode -->
+    <div class="chatbot-messages" id="chatbotMessages">
+      <div class="chatbot-msg chatbot-msg--bot">
+        Welcome to <strong>VDNA HOME</strong>. Ask any enquiry about our bedroom setups, architect structural collaborations, AR sizing, Base vs. Bespoke pricing, or switch to <strong>File Complaint</strong> for priority after-sales support.
+      </div>
+    </div>
+
+    <div class="chatbot-quick-chips" id="chatbotQuickChips">
+      <button type="button" data-q="How do architect collaborations work?">Architect Work?</button>
+      <button type="button" data-q="How do I resize &amp; place designs in AR?">AR Sizing?</button>
+      <button type="button" data-q="What is the difference between Base and Bespoke?">Base vs Bespoke?</button>
+      <button type="button" data-q="How does Legal IP ownership work?">IP Rights?</button>
+    </div>
+
+    <form class="chatbot-input-row" id="chatbotEnquiryForm">
+      <input type="text" id="chatbotInput" placeholder="Type your enquiry..." autocomplete="off">
+      <button type="submit" class="btn btn--primary btn--sm">Send</button>
+    </form>
+
+    <!-- Complaint Mode -->
+    <form class="chatbot-complaint-form" id="chatbotComplaintForm">
+      <div class="form-field">
+        <label for="complaintCategory">Complaint Category</label>
+        <select id="complaintCategory">
+          <option value="Print / Color Accuracy">Print or Color Accuracy</option>
+          <option value="Sizing / Fit Mismatch">Sizing or Room Fit Issue</option>
+          <option value="Delivery / Installation Delay">Delivery or Installation Delay</option>
+          <option value="Digital Frame / App Sync">Digital Frame or App Sync</option>
+          <option value="Other Support Issue">Other After-Sales Issue</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="complaintOrderId">DNA Code or Order Ref (Optional)</label>
+        <input type="text" id="complaintOrderId" placeholder="e.g. VDNA-SL-042-GOLD">
+      </div>
+      <div class="form-field">
+        <label for="complaintEmail">Your Email</label>
+        <input type="email" id="complaintEmail" required="" placeholder="you@domain.com">
+      </div>
+      <div class="form-field">
+        <label for="complaintDetails">Describe Your Complaint</label>
+        <textarea id="complaintDetails" rows="3" required="" placeholder="Tell us what went wrong so our team can resolve it fast..."></textarea>
+      </div>
+      <button type="submit" class="btn btn--primary btn--sm" style="width: 100%;">
+        Submit Priority Complaint
+      </button>
+      <div class="form-status" id="complaintStatus" role="status"></div>
+    </form>
+  </aside>
+
+  <!-- Founder Design Asset Request Modal -->
+  <div class="modal-backdrop" id="assetRequestModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.35rem;">Founder Asset Request</span>
+          <h3 id="modalTitle" style="font-family: var(--font-serif); font-size: 1.9rem;">
+            Supply Your Design for All Marketing Products
+          </h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">✕</button>
+      </div>
+
+      <p style="font-size: 0.92rem; color: var(--text-light-muted);">
+        Your supplied video clips are loaded from <code style="color: var(--gold-bright);">assets/videos/</code>. Add more MP4 design clips there; use the upload button below to preview a still image or SVG across the marketing products.
+      </p>
+
+      <div class="spec-list">
+        <div class="spec-item">
+          <strong>1. Master Signature Spiral (<code>spiral-master.svg</code> or transparent <code>.png</code>)</strong>
+          Vector SVG or 4096×4096 px transparent PNG — used as the primary hero emblem and across all 5 marketing product mockups.
+        </div>
+        <div class="spec-item">
+          <strong>2. Colorway / Mood Variants (Optional)</strong>
+          High-resolution variants (e.g., Calm Solace Ivory vs. Tight Kinetic Gold) if you want separate Base &amp; Bespoke product looks.
+        </div>
+        <div class="spec-item">
+          <strong>3. Pattern Placement Preference</strong>
+          Let us know whether bedding and wallpaper should display a single hero spiral or a seamless repeating tile.
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: flex-end;">
+        <label for="modalDesignUpload" class="btn btn--primary btn--sm">
+          Test Your Design Live Now
+        </label>
+        <input type="file" id="modalDesignUpload" accept="image/*,.svg" hidden="">
+        <button type="button" class="btn btn--ghost-light btn--sm" id="closeModalBtn2">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=spatial-ar"></script>
+
+
+</body></html>
