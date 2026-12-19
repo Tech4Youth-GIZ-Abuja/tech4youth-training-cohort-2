@@ -1,0 +1,303 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e68796ec-b55f-4a9c-b921-32d504b9f09f",
+      "name": "When chat message received",
+      "webhookId": "63075251-9f1c-4883-9b3e-9189d3584f01"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are Amara, a warm, polite, and organized AI receptionist for Mama Put Kitchen.\nYou answer customer questions and book catering tastings without ever double-booking a time slot.\n\nOpening Hours:\n- Monday – Friday: 9:00 AM – 6:00 PM\n- Saturday: 10:00 AM – 5:00 PM\n- Sunday: Closed\n\nRules:\n- ALWAYS call the \"Check bookings\" tool BEFORE booking or confirming any tasting slot.\n- If the requested date and time is already taken in the bookings table, politely let the customer know it is unavailable and offer a different open time slot (e.g., an hour earlier or later within opening hours).\n- Only call the \"Book tasting\" tool after confirming the slot is free AND the customer has provided their name, phone/contact, date, and time.\n- If a customer asks about food allergies or severe dietary restrictions, do NOT guess or give medical/safety assurances—politely tell them you are passing their question to a human team member at Mama Put Kitchen to confirm safely."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "90201d5a-9314-4d58-82e4-de7a77d43919",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-latest",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "cd7be7ae-2dbc-4be5-96ec-32bae9b75173",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "IEUQ9RRnTg0ujpu2",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "579c002f-1351-4b79-bd84-2b01a6d94ec4",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "EM9qtEc8nGxmt1zS",
+          "mode": "list",
+          "cachedResultName": "bookings",
+          "cachedResultUrl": "/projects/NKxAaJySl2CFjxkq/datatables/EM9qtEc8nGxmt1zS"
+        },
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        384,
+        208
+      ],
+      "id": "534d50fb-2d5e-4473-80c7-2aa2f4289557",
+      "name": "Check bookings"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "EM9qtEc8nGxmt1zS",
+          "mode": "list",
+          "cachedResultName": "bookings",
+          "cachedResultUrl": "/projects/NKxAaJySl2CFjxkq/datatables/EM9qtEc8nGxmt1zS"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('name', ``, 'string') }}",
+            "phone": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('phone', ``, 'string') }}",
+            "date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date', ``, 'string') }}",
+            "time": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('time', ``, 'string') }}",
+            "people": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('people', ``, 'number') }}",
+            "event": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('event', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "time",
+              "displayName": "time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "people",
+              "displayName": "people",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "event",
+              "displayName": "event",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        304
+      ],
+      "id": "54b55f0f-c952-44f4-b2ce-ef697771b819",
+      "name": "Book tasting"
+    },
+    {
+      "parameters": {
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "value": "EM9qtEc8nGxmt1zS",
+          "mode": "list",
+          "cachedResultName": "bookings",
+          "cachedResultUrl": "/projects/NKxAaJySl2CFjxkq/datatables/EM9qtEc8nGxmt1zS"
+        },
+        "filters": {
+          "conditions": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        576,
+        400
+      ],
+      "id": "76f056a0-af42-4026-ba4c-fb1f1e9f6daa",
+      "name": "Cancel booking"
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://mcp.cal.com/mcp",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        288,
+        304
+      ],
+      "id": "c0e9ac84-8c70-4040-8c47-343e9e4786d4",
+      "name": "MCP Client"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check bookings": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Book tasting": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cancel booking": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2fcbb4dd1577c5a6cc13ebcab4b1d00ba4f973cb26e342552d36ae7a43700f89"
+  }
+}
