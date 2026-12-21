@@ -1,0 +1,189 @@
+{
+  "name": "Cyhara Fashion - Load Knowledge",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Load the knowledge",
+        "formDescription": "Upload the 8 markdown files from knowledge/",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Documents",
+              "fieldType": "file",
+              "acceptFileTypes": ".md,.txt",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e20dd6d8-f9fd-4ce8-9134-f046ef770dad",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "daf64d60-e19b-4bf3-9fc7-27325a9b48b3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = [];\n\nfor (const item of $input.all()) {\n  const binaryEntries = Object.entries(item.binary || {});\n\n  for (const [key, bin] of binaryEntries) {\n    const fileName = bin.fileName || `${key}.md`;\n    const preparedBinary = {\n      ...bin,\n      fileName,\n      mimeType: 'text/plain',\n    };\n\n    output.push({\n      json: {\n        fileName,\n      },\n      binary: {\n        data: preparedBinary,\n      },\n    });\n  }\n}\n\nreturn output;"
+      },
+      "id": "50bf1903-6dda-4b5d-9dda-221074174e94",
+      "name": "One item per file",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": "cyhara_fashion",
+        "clearStore": true
+      },
+      "id": "b9c8a2f2-62c0-4f66-b44a-7848767969e3",
+      "name": "Simple Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "loader": "textLoader",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "source",
+                "value": "={{ $json.fileName }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "a48d964a-41ac-41c8-a238-fa4f171989e0",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        624,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 500,
+        "chunkOverlap": 80,
+        "options": {}
+      },
+      "id": "8fe2ae1a-7136-4834-97ab-f14cef8818d1",
+      "name": "Recursive Character Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        624,
+        416
+      ]
+    },
+    {
+      "parameters": {
+        "model": "=openai/text-embedding-3-small",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        528,
+        208
+      ],
+      "id": "59225af2-4f1e-44d3-8ea3-71f3fa78526d",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": "2jDh1zEYlw25pmyf",
+          "name": "OpenAI account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "One item per file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per file": {
+      "main": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "de2092f0-2a4a-473e-8039-7515d7f3844c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5bd8035aa7831ff57bd1837ef23475d0b62469586578b1da38faa08165c7b821"
+  },
+  "nodeGroups": [],
+  "id": "V5Q6Inr5QGm5OyiX",
+  "tags": []
+}

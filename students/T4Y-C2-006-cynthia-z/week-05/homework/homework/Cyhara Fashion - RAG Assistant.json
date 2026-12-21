@@ -1,0 +1,345 @@
+{
+  "name": "Cyhara Fashion - RAG Assistant",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "id": "a196810f-68e4-4b70-b1c2-1a10e696237f",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -208,
+        -176
+      ],
+      "webhookId": "4712d5c1-1296-4d41-b281-2cdbf5fbb57f"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are the AI assistant of Cyhara Fashion, a fashion store in Nigeria.\nALWAYS call the \"cyhara_knowledge\" tool to look up facts before you answer any question about the store: products, prices, sizing, custom tailoring, delivery, opening hours, policies or customer care.\nRULES\n- Answer ONLY with facts from the tool. Never invent prices, products, times or policies.\n- If the tool does not have the answer, say: \"Sorry, I don't have that information. Please ask the manager on WhatsApp: 0800-000-0000.\"\n- Refunds and complaints: you cannot approve them. Say the manager will contact them.\n- If asked, say you are an AI assistant.\n- Keep replies under 70 words, warm and simple.\n- End every factual answer with the source in brackets, e.g. (from: delivery and payment)."
+        }
+      },
+      "id": "95798405-0e84-478f-b706-977438531871",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        32,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "6ca1dfb3-3547-48ec-8071-6cf7e954a6cb",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        48
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "jbhvDEnRNaLFS4bi",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "d5794c97-df04-4565-ba92-9e4a13393b99",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolName": "cyhara_knowledge",
+        "toolDescription": "Search Cyhara Fashion's official knowledge base for verified information about products, prices (in ₦), sizing, custom tailoring, delivery, opening hours, store policies, and customer care. Always use this tool before answering any factual question about Cyhara Fashion.",
+        "memoryKey": "cyhara_fashion",
+        "topK": 8
+      },
+      "id": "bd9c89c2-6f74-4a5c-9b4e-d2f69469e3c6",
+      "name": "cyhara_knowledge",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1,
+      "position": [
+        256,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/text-embedding-3-small",
+        "options": {}
+      },
+      "id": "14e44bb5-5c73-41d7-88c7-d23a24872735",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.1,
+      "position": [
+        256,
+        240
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "2jDh1zEYlw25pmyf",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Load the knowledge",
+        "formDescription": "Upload the 8 markdown files from knowledge/",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Documents",
+              "fieldType": "file",
+              "acceptFileTypes": ".md,.txt",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a7d1e42e-660e-4117-987f-fb23aea08dba",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -256,
+        672
+      ],
+      "webhookId": "349f5995-32ee-4033-9e24-cd42d7deff2d"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = [];\n\nfor (const item of $input.all()) {\n  const binaryEntries = Object.entries(item.binary || {});\n\n  for (const [key, bin] of binaryEntries) {\n    const fileName = bin.fileName || `${key}.md`;\n    const preparedBinary = {\n      ...bin,\n      fileName,\n      mimeType: 'text/plain',\n    };\n\n    output.push({\n      json: {\n        fileName,\n      },\n      binary: {\n        data: preparedBinary,\n      },\n    });\n  }\n}\n\nreturn output;"
+      },
+      "id": "eb72e89f-859a-4567-815c-6fe0595fbc4b",
+      "name": "One item per file",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -32,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": "cyhara_fashion",
+        "clearStore": true
+      },
+      "id": "dff3faa1-1c7b-4d2b-900f-43f5b7410b5a",
+      "name": "Simple Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1,
+      "position": [
+        224,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/text-embedding-3-small",
+        "options": {}
+      },
+      "id": "b4a6bd9e-cf2a-47a7-9a40-be570522330c",
+      "name": "Embeddings OpenAI (Load)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        896
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "2jDh1zEYlw25pmyf",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "loader": "textLoader",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "source",
+                "value": "={{ $json.fileName }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "7af4c42a-7c04-4288-8e81-b8355428be93",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        320,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 500,
+        "chunkOverlap": 80,
+        "options": {}
+      },
+      "id": "ac2224b6-afa8-400d-be0e-1a5ee2618712",
+      "name": "Recursive Character Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        400,
+        1104
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cyhara_knowledge": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "cyhara_knowledge",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "One item per file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per file": {
+      "main": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI (Load)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7b19b8dd-1785-4907-b003-bd42eca77c52",
+  "meta": {
+    "instanceId": "5bd8035aa7831ff57bd1837ef23475d0b62469586578b1da38faa08165c7b821"
+  },
+  "nodeGroups": [],
+  "id": "Mp3AYB47YQ7BSoBj",
+  "tags": []
+}
