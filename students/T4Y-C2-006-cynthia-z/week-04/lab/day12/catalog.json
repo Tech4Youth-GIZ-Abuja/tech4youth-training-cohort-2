@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Ankara Midi Dress",
+    "category": "Dresses",
+    "price": 12000,
+    "sizes": ["S", "M", "L", "XL"],
+    "in_stock": true
+  },
+  {
+    "name": "Floral Organza Dress",
+    "category": "Dresses",
+    "price": 15000,
+    "sizes": ["S", "M", "L"],
+    "in_stock": true
+  },
+  {
+    "name": "Little Princess Tulle Party Gown",
+    "category": "Dresses",
+    "price": 18000,
+    "sizes": ["S", "M"],
+    "in_stock": false
+  },
+  {
+    "name": "Nude Block-Heel Strappy Sandals",
+    "category": "Footwear",
+    "price": 8500,
+    "sizes": ["38", "39", "40", "41"],
+    "in_stock": true
+  },
+  {
+    "name": "Structured Gold Beaded Clutch",
+    "category": "Accessories",
+    "price": 5300,
+    "sizes": ["One Size"],
+    "in_stock": true
+  },
+  {
+    "name": "Floral Organza Scarf",
+    "category": "Accessories",
+    "price": 4000,
+    "sizes": ["One Size"],
+    "in_stock": true
+  }
+]
