@@ -1,0 +1,4 @@
+- 01-storefront-catalog.md — Cyhara Fashion storefront & NGN pricing: operating hours (7:00 AM–5:00 PM), catalog items, ordering flow
+- 02-customer-care-tolu.md — Tolu customer-care bot: conversation rules, catalog pricing guardrails, Nigerian Pidgin support
+- 03-sizing-and-tailoring.md — AI sizing & outfit API: pose measurements, custom tailoring adjustments, NGN outfit pairings
+- 04-policies-and-fulfillment.md — Fulfillment, payments & alterations: NGN checkout checks, 7:00 AM–5:00 PM WAT dispatch, human escalation
