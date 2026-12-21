@@ -1,6 +1,0 @@
-langchain-core
-langchain-text-splitters
-python-dotenv
-google-genai
-langchain-google-genai
-numpy
