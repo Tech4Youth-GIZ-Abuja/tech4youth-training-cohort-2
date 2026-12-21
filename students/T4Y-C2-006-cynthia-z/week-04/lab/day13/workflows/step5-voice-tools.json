@@ -1,0 +1,224 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "path": "mama-put-menu",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "067e0c49-9e8a-4053-8fb3-51668622118f",
+      "name": "Webhook",
+      "webhookId": "d3b57e5d-f1e2-47de-b238-579e133400eb"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  {\n    json: {\n      restaurant: \"Mama Put Kitchen\",\n      currency: \"NGN\",\n      delivery_fee: 1000,\n      menu: [\n        { item: \"Jollof Rice\", price: 2000, available: true },\n        { item: \"Fried Rice\", price: 2000, available: true },\n        { item: \"Chicken\", price: 2500, available: true },\n        { item: \"Beef\", price: 1500, available: true },\n        { item: \"Plantain\", price: 800, available: true },\n        { item: \"Moi Moi\", price: 700, available: false, note: \"Sold out\" }\n      ]\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2bbc8fbe-e4df-432a-969e-741843a1689e",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "25ccba50-e3f1-4bf2-80ae-719a1d153e49",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mama-put-order",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        176
+      ],
+      "id": "43192e2c-8cb2-4420-a499-9c20a8380634",
+      "name": "Webhook1",
+      "webhookId": "8335c7a2-e4ce-4fed-9247-955875f957ba"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "qECt1DwGkte72uGa",
+          "mode": "list",
+          "cachedResultName": "orders",
+          "cachedResultUrl": "/projects/NKxAaJySl2CFjxkq/datatables/qECt1DwGkte72uGa"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "delivery": false,
+            "customer": "=customer: {{ $json.body.customer }}",
+            "phone": "=phone: {{ $json.body.phone }}",
+            "items": "=items: {{ $json.body.items }}",
+            "total": "=total: {{ $json.body.total }}",
+            "status": "=delivery: {{ $json.body.delivery }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "items",
+              "displayName": "items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "delivery",
+              "displayName": "delivery",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        176
+      ],
+      "id": "c84c0e73-8d55-47ec-9f89-99ef21ffe3c8",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"status\": \"confirmed\", \"message\": \"Order saved successfully\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        176
+      ],
+      "id": "e0b41a47-60b3-4e0b-8c71-13092b414167",
+      "name": "Respond to Webhook1"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook1": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Insert row": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "2fcbb4dd1577c5a6cc13ebcab4b1d00ba4f973cb26e342552d36ae7a43700f89"
+  }
+}
