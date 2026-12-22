@@ -8,7 +8,12 @@ def play_guessing_game(low=1, high=20):
     print(f"I'm thinking of a number between {low} and {high}.")
 
     while True:
-        guess = int(input("Your guess: "))
+        try:
+            guess = int(input("Your guess: "))
+        except ValueError:
+            print("Please enter a valid number, not letters.")
+            continue
+            
         guesses += 1
 
         if guess < secret:
