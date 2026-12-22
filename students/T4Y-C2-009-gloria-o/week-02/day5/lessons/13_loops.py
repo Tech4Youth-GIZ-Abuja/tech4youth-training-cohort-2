@@ -33,3 +33,16 @@ for day in range(1, 31):
 # 1. Print the numbers 1 to 10 with a for loop.
 # 2. Print the 7 times table (7 x 1 = 7 … 7 x 12 = 84).
 # 3. With a while loop, double the number 1 until it is bigger than 1000. Print each step.
+
+for a in range(1, 11):
+    print(a)
+
+
+for i in range(1, 13):
+    print(f"7 x {i} = {7 * i}")
+
+
+number = 1
+while number <= 1000:
+    number *= 2
+    print(number) 

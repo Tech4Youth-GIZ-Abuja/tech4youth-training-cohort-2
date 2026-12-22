@@ -26,3 +26,11 @@ print(bool(0), bool(5), bool(""), bool("hi"))   # 0 and empty text are False
 # 1. Ask for two numbers with input(). Print their sum. (Did you get 55 instead of 10? Use int().)
 # 2. Ask for a temperature in °C. Print it in °F: f = c * 9 / 5 + 32
 # 3. What happens if you type "abc" when the program expects a number? Read the error.
+
+a = int(input("First number: "))
+b = int(input("Second number: "))
+print(a + b)                      
+
+c = float(input("Temperature in °C: "))
+f = c * 9 / 5 + 32
+print(f"{c}°C is {f}°F")   

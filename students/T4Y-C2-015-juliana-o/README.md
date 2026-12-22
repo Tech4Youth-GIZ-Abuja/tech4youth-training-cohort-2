@@ -1,12 +1,12 @@
-# Juliana O. — T4Y-C2-015
+ Juliana O. — T4Y-C2-015
 
 👋 Hi, I'm Juliana.
 
 **Why I joined Tech4Youth:**
-<!-- Write one sentence here -->
+<!-to gain knowledge and skills- Write one sentence here -->
 
 **What I want to build with AI:**
-<!-- Write one sentence here -->
+<!-i want to build an interior space where client can g0 choose their preferred room design. generally making interior design easy for me and my client. Write one sentence here -->
 
 ## My work
 | Week | Lab | Homework |

@@ -1,12 +1,13 @@
 # Samson A. — T4Y-C2-023
 
-👋 Hi, I'm Samson.
+# About Me
+👋 Hi, I'm Samson: IT & Digital Transformation Professional | Applied AI Engineering Practitioner | Digital Growth Strategist
 
 **Why I joined Tech4Youth:**
-<!-- Write one sentence here -->
+<!-- To build a practical expereience and job-ready AI skills to solve real problems and automate business workflow -->
 
 **What I want to build with AI:**
-<!-- Write one sentence here -->
+<!-- After my learning, i would like to build a project around AI agents and automation -->
 
 ## My work
 | Week | Lab | Homework |

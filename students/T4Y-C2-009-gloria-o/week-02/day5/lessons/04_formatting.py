@@ -22,3 +22,9 @@ print(total)
 # 1. Rewrite this messy line as clean code on 4 lines:  a=100;b=250;c=a+b;print(c)
 # 2. Give a, b and c better names that say what they mean (e.g. rice_price).
 # 3. In VS Code, right-click → Format Document. What changed?
+
+rice_price = 100
+beans_price = 250
+
+total = rice_price + beans_price
+print(total)

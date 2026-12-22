@@ -24,3 +24,12 @@ print("abuja" == "Abuja")   # False
 # 1. Make a variable is_raining and set it to True or False. Print it.
 # 2. data_left = 1.2 (GB). Print whether data_left is less than 2.
 # 3. Predict, then check: print(10 > 3), print(3 == 3.0), print("cat" == "Cat")
+
+is_raining = True
+print(is_raining)
+
+data_left = 1.2
+print(data_left < 2)
+print(10 > 3)
+print(3 == 3.0)
+print("cat" == "Cat")

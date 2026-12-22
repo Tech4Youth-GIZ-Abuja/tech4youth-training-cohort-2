@@ -40,3 +40,21 @@ print(f"Total: ₦{total}")
 # 1. Write a function square(n) that returns n * n. Print square(4) and square(9).
 # 2. Write a function is_adult(age) that returns True or False.
 # 3. Write a function naira_to_dollars(naira, rate=1500) that returns the amount in dollars, rounded to 2 decimals.
+
+def square(n):
+    return n * n
+
+print(square(4), square(9))       # 16 81
+
+
+def is_adult(age):
+    return age >= 18
+
+print(is_adult(20), is_adult(15)) # True, False
+
+
+def naira_to_dollars(naira, rate=1500):
+    return round(naira / rate, 2)
+
+print(naira_to_dollars(10000))    
+print(naira_to_dollars(10000, rate=1600))

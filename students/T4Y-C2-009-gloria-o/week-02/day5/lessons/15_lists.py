@@ -33,3 +33,14 @@ print(sorted(prices))      # a sorted copy: [800, 1500, 2500]
 # 1. Make a list of 4 friends. Print the first and the last name.
 # 2. Add one more friend with append(). Print how many friends are in the list now.
 # 3. Make a list of 5 test scores. Print the highest, the lowest and the average (sum ÷ len).
+
+friends = ["Success", "Ogechi", "Ifesi", "Mariam"]
+print(friends[0], friends[-1])
+
+
+friends.append("Christiana")
+print(len(friends))               # 5
+
+
+scores = [80, 75, 34, 100, 68]
+print(max(scores), min(scores), sum(scores) / len(scores))    

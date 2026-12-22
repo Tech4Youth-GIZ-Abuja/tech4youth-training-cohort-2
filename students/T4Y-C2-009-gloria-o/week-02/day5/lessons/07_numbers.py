@@ -26,3 +26,15 @@ print(population)
 # 1. Make variables for the price of one bottle of water (₦300) and how many you buy (12). Print the total.
 # 2. Print 7 / 2. Is the answer an int or a float? Check with type().
 # 3. Your phone has 64.5 GB used of 128 GB. Print the free space, rounded to 1 decimal.
+
+AbottleWater = 300
+Ibought = 12
+total = AbottleWater * Ibought
+
+print(total)
+print(type(7 / 2))
+
+phone = 128
+used = 64.5
+subtract= phone - used
+print(round(subtract, 1))
