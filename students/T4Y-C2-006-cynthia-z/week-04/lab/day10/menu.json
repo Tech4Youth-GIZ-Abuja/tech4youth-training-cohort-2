@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Ankara Midi Dress",
+    "category": "Women",
+    "price": 28000,
+    "description": "Tailored vibrant Ankara midi dress with side pockets."
+  },
+  {
+    "id": 2,
+    "name": "Floral Organza Dress",
+    "category": "Kids",
+    "price": 25000,
+    "description": "Lightweight floral organza party dress for ages 2 to 10."
+  },
+  {
+    "id": 3,
+    "name": "Little Princess Tulle Gown",
+    "category": "Kids",
+    "price": 22000,
+    "description": "Layered soft tulle celebration gown with satin ribbon."
+  }
+]
