@@ -10,10 +10,10 @@
 - **Goals:** Use Python to automate everyday tasks, starting with a script that organizes and renames files
 
 **Why I joined Tech4Youth:**
-<!-- Write one sentence here -->
+<!--to be able to integrate AI into energy transition and environmental sustainability -->
 
 **What I want to build with AI:**
-<!-- Write one sentence here -->
+<!-- I want to build a model that would track energy frame works from fossils to renewables  -->
 
 ## My work
 | Week | Lab | Homework |
