@@ -1,0 +1,17 @@
+{
+  "shop": {
+    "name": "Mama Put Kitchen",
+    "area": "Gwarinpa, Abuja",
+    "delivery_fee": 1000,
+    "delivery_area": "Within Gwarinpa",
+    "data_note": "Training-menu prices used as sample data; not verified as current prices for a Gwarinpa business."
+  },
+  "menu": [
+    { "id": "jollof", "name": "Jollof rice", "price": 2500, "available": true },
+    { "id": "fried-rice", "name": "Fried rice", "price": 2500, "available": true },
+    { "id": "chicken", "name": "Chicken", "price": 1500, "available": true },
+    { "id": "dodo", "name": "Plantain (dodo)", "price": 700, "available": true },
+    { "id": "moi-moi", "name": "Moi moi", "price": 800, "available": false },
+    { "id": "water", "name": "Bottled water", "price": 300, "available": true }
+  ]
+}

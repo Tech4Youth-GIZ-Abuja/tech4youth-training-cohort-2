@@ -1,0 +1,42 @@
+[
+  {
+    "number": 1,
+    "time": "sample morning",
+    "customer": "Sample customer 1",
+    "phone": "[redacted]",
+    "items": { "jollof": 2, "chicken": 1 },
+    "delivery": true
+  },
+  {
+    "number": 2,
+    "time": "sample late morning",
+    "customer": "Sample customer 2",
+    "phone": "[redacted]",
+    "items": { "fried-rice": 1, "dodo": 2, "water": 1 },
+    "delivery": false
+  },
+  {
+    "number": 3,
+    "time": "sample afternoon",
+    "customer": "Sample customer 3",
+    "phone": "[redacted]",
+    "items": { "jollof": 1, "dodo": 1 },
+    "delivery": true
+  },
+  {
+    "number": 4,
+    "time": "sample evening",
+    "customer": "Sample customer 4",
+    "phone": "[redacted]",
+    "items": { "jollof": 3, "chicken": 3, "water": 3 },
+    "delivery": true
+  },
+  {
+    "number": 5,
+    "time": "sample next day",
+    "customer": "Sample customer 5",
+    "phone": "[redacted]",
+    "items": { "jollof": 2, "chicken": 1 },
+    "delivery": true
+  }
+]

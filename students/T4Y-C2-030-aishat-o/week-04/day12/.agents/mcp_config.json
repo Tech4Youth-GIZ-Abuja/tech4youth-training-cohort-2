@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mama-put-kitchen": {
+      "command": "C:\\Users\\USER\\tech4youth-training-cohort-2\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\Users\\USER\\tech4youth-training-cohort-2\\students\\T4Y-C2-030-aishat-o\\week-04\\day11\\kitchen_server.py"]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "number": 1,
+    "time": "redacted",
+    "customer": "Redacted sample",
+    "phone": "[redacted]",
+    "items": {
+      "fried-rice": 2,
+      "chicken": 2,
+      "water": 1
+    },
+    "delivery": true,
+    "summary": "2 x Fried rice = ₦5,000\n2 x Chicken = ₦3,000\n1 x Bottled water = ₦300\nDelivery = ₦1,000\nTOTAL = ₦9,300"
+  }
+]

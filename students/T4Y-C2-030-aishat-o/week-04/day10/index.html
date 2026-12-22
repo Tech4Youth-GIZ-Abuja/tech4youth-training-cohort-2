@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#272727">
+    <meta name="description" content="See the menu and order from Mama Put Kitchen in Wuse 2, Abuja.">
+    <title>Mama Put Kitchen | Wuse 2, Abuja</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#menu">Skip to menu</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#" aria-label="Mama Put Kitchen home">
+          <span class="brand-mark" aria-hidden="true">MP</span>
+          <span>Mama Put <strong>Kitchen</strong></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#menu">Menu</a>
+          <a href="#order">Your order</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="welcome-heading">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">Good food, made with care</p>
+          <h1 id="welcome-heading">Welcome to<br><span>Mama Put Kitchen.</span></h1>
+          <p class="hero-copy">Choose your favourites. We’ll get your order ready.</p>
+          <a class="hero-link" href="#menu">See today’s menu <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-note">
+          <span class="note-dot" aria-hidden="true"></span>
+          <span>Serving <strong id="hero-area"></strong></span>
+        </div>
+      </div>
+    </section>
+
+    <main class="page-content">
+      <div class="content-layout">
+        <section class="menu-section" id="menu" aria-labelledby="menu-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Made for you</p>
+              <h2 id="menu-heading">Today’s menu</h2>
+            </div>
+            <p class="menu-hint">Choose a dish to add it to your order.</p>
+          </div>
+          <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+        </section>
+
+        <aside class="order-card" id="order" aria-labelledby="order-heading">
+          <div class="order-title">
+            <span class="basket-icon" aria-hidden="true">+</span>
+            <div>
+              <p class="eyebrow">Ready when you are</p>
+              <h2 id="order-heading">Your order</h2>
+            </div>
+          </div>
+          <div class="basket-items" id="basket-items" aria-live="polite">
+            <p class="empty-message">Your basket is empty. Add a meal to get started.</p>
+          </div>
+          <label class="delivery-option" for="delivery">
+            <input id="delivery" type="checkbox">
+            <span class="delivery-copy">
+              <strong>Delivery: <span id="delivery-area"></span></strong>
+              <small>We’ll bring it to you</small>
+            </span>
+            <span class="delivery-price" id="delivery-label"></span>
+          </label>
+          <div class="totals" aria-live="polite">
+            <div><span>Subtotal</span><strong id="subtotal">₦0</strong></div>
+            <div><span>Delivery</span><strong id="delivery-total">₦0</strong></div>
+            <div class="grand-total"><span>Total</span><strong id="total">₦0</strong></div>
+          </div>
+          <button class="order-button" id="whatsapp-order" type="button" disabled>
+            Order on WhatsApp <span aria-hidden="true">↗</span>
+          </button>
+          <p class="order-hint" id="order-hint">Add some food first to place your order.</p>
+        </aside>
+      </div>
+
+      <section class="details-section" aria-labelledby="details-heading">
+        <div class="details-heading">
+          <p class="eyebrow">A little more about us</p>
+          <h2 id="details-heading">Come by or say hello</h2>
+        </div>
+        <div class="details-grid">
+          <article class="detail-card">
+            <span class="detail-number" aria-hidden="true">01</span>
+            <h3>Find us</h3>
+            <p id="shop-area"></p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-number" aria-hidden="true">02</span>
+            <h3>Opening hours</h3>
+            <p id="shop-hours"></p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-number" aria-hidden="true">03</span>
+            <h3>Payment</h3>
+            <p id="shop-payment"></p>
+          </article>
+          <article class="detail-card">
+            <span class="detail-number" aria-hidden="true">04</span>
+            <h3>WhatsApp</h3>
+            <p id="shop-whatsapp"></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand footer-brand" href="#">
+          <span class="brand-mark" aria-hidden="true">MP</span>
+          <span>Mama Put <strong>Kitchen</strong></span>
+        </a>
+        <p>Good food brings us together.</p>
+      </div>
+    </footer>
+  </body>
+</html>
