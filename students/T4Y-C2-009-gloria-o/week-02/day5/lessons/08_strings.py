@@ -2,26 +2,24 @@
 # A string is text inside quotes. Python calls the type str.
 # Run it:  python 08_strings.py
 
-first_name = "Chidi"
-city = 'Enugu'
+full_name = "Okpara Gloria"
+city = 'Abuja'
 message = "I'm learning Python"      # use " " when the text contains '
 
-print(first_name)
-print(type(first_name))
+print(full_name)
+print(type(full_name))
 
 # Join strings with +
-full = first_name + " from " + city
+full = full_name + " from " + city + "and" + message
 print(full)
 
 # len() counts the characters (letters, spaces and symbols)
-print(len(first_name))
+print(len(full_name))
 
 # Each character has a position (index). Counting starts at 0!
-print(first_name[0])     # C
-print(first_name[-1])    # i  (negative counts from the end)
+print(full_name[0])     # O
+print(full_name[-1])    # a  (negative counts from the end)
 
-# A number inside quotes is text, not a number
-print("5" + "5")         # 55, not 10
 
 # ── TRY IT YOURSELF ──
 # 1. Make a variable with your full name. Print how many characters it has.

@@ -43,3 +43,28 @@ for n in range(1, 7):
 # 1. Ask for an age. Print "Adult" if it is 18 or more, otherwise print "Young person".
 # 2. Ask for a number. Print whether it is positive, negative or zero (use if / elif / else).
 # 3. Ticket prices: under 5 free, 5 to 17 ₦1000, 18 and over ₦2500. Ask for an age and print the price.
+
+age = int(input("Age: "))
+if age >= 18:
+    print("Adult")
+else:
+    print("Young person")
+
+
+n = float(input("A number: "))
+if n > 0:
+    print("Positive")
+elif n < 0:
+    print("Negative")
+else:
+    print("Zero")
+
+
+age = int(input("Age for the ticket: "))
+if age < 5:
+    price = 0
+elif age <= 17:
+    price = 1000
+else:
+    price = 2500
+print(f"Ticket: ₦{price}")
