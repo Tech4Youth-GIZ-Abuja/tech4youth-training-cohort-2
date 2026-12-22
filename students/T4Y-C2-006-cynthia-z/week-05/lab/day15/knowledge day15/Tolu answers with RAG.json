@@ -1,0 +1,343 @@
+{
+  "name": "Tolu answers with RAG",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "id": "09d57988-f492-4105-b949-3ebe4113b934",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -208,
+        -176
+      ],
+      "webhookId": "5c2347eb-6809-45fa-bee2-8fa142d52ebe"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are Tolu, the AI assistant of Mama Put Kitchen in Wuse 2, Abuja.\nALWAYS use the \"mama_put_knowledge\" tool to look up facts before you answer a question about the shop: menu, prices, allergens, delivery, payment, refunds, catering, opening hours or holidays.\nRULES\n- Answer ONLY with facts from the tool. Never invent prices, dishes, times or policies.\n- If the tool does not have the answer, say: \"Sorry, I don't have that information. Please ask the manager on WhatsApp: 0800-000-0000.\"\n- Allergies: give the facts from the tool, and always add \"For a serious allergy, please speak to our manager, Chidi.\"\n- Refunds and complaints: you cannot approve them. Say the manager (Chidi) will contact them.\n- If asked, say you are an AI assistant.\n- Keep replies under 70 words, warm and simple. Pidgin is fine if the customer uses Pidgin.\n- End every factual answer with the source in brackets, e.g. (from: delivery and payment)."
+        }
+      },
+      "id": "25d41dfd-21eb-407d-9688-8e9335fe3b8b",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        32,
+        -176
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-flash-lite-latest",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "e9b50c55-386b-4f58-b27c-7ec21ddf5834",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        48
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "jbhvDEnRNaLFS4bi",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "88aaed74-7c49-4f09-a1da-3a80f9328bb1",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        80,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolName": "mama_put_knowledge",
+        "toolDescription": "Search Mama Put Kitchen's documents (menu, allergens, delivery, payment, refunds, catering, hours, holidays, FAQ). Use it for every question about the shop.",
+        "memoryKey": "mama_put_kitchen"
+      },
+      "id": "e0d5b05d-440c-4f7c-a5ae-e0bc56c016c3",
+      "name": "mama_put_knowledge",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1,
+      "position": [
+        256,
+        48
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/text-embedding-3-small",
+        "options": {}
+      },
+      "id": "5fc9c826-bf98-4e27-a282-b126d87820cf",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.1,
+      "position": [
+        256,
+        240
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "2jDh1zEYlw25pmyf",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Load the knowledge",
+        "formDescription": "Upload the 8 markdown files from knowledge/",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Documents",
+              "fieldType": "file",
+              "acceptFileTypes": ".md,.txt",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "af5133e1-6469-4131-9ecb-4d583e72aabf",
+      "name": "On form submission",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -256,
+        672
+      ],
+      "webhookId": "2a94eca6-996c-486f-b08c-b16623e190a4"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = [];\n\nfor (const item of $input.all()) {\n  const binaryEntries = Object.entries(item.binary || {});\n\n  for (const [key, bin] of binaryEntries) {\n    const fileName = bin.fileName || `${key}.md`;\n    const preparedBinary = {\n      ...bin,\n      fileName,\n      mimeType: 'text/plain',\n    };\n\n    output.push({\n      json: {\n        fileName,\n      },\n      binary: {\n        data: preparedBinary,\n      },\n    });\n  }\n}\n\nreturn output;"
+      },
+      "id": "df9a43d9-d49f-468f-87e2-36eda1f5aca2",
+      "name": "One item per file",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -32,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "memoryKey": "mama_put_kitchen"
+      },
+      "id": "926312eb-c148-4c22-9019-af964b7fad4b",
+      "name": "Simple Vector Store",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1,
+      "position": [
+        224,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/text-embedding-3-small",
+        "options": {}
+      },
+      "id": "041c375d-1491-4e0a-8df1-710eedc5f201",
+      "name": "Embeddings OpenAI (Load)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        896
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "2jDh1zEYlw25pmyf",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "loader": "textLoader",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "source",
+                "value": "={{ $json.fileName }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "ed57abab-befe-4c7d-b6a5-94395ed248e3",
+      "name": "Default Data Loader",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        320,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 500,
+        "chunkOverlap": 80,
+        "options": {}
+      },
+      "id": "44075d22-bccf-4b49-90d4-1f0c393c1354",
+      "name": "Recursive Character Text Splitter",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        400,
+        1104
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mama_put_knowledge": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "mama_put_knowledge",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "One item per file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per file": {
+      "main": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI (Load)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Simple Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "db2b0ea7-e9f1-4740-b1b3-0b818554a431",
+  "meta": {
+    "instanceId": "5bd8035aa7831ff57bd1837ef23475d0b62469586578b1da38faa08165c7b821"
+  },
+  "nodeGroups": [],
+  "id": "iXCIGTx44aB82Rtt",
+  "tags": []
+}
