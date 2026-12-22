@@ -3,7 +3,7 @@
 **Models Tested:**
 - **Model A:** `gemini-3.5-flash-lite` (Google Gemini)
 - **Model B:** `particle-ai/particle-1:free` (OpenRouter)
-- **Model C:** `<your-second-openrouter-model>:free` (OpenRouter)
+- **Model C:** `~recursive/flint-latest:free` (OpenRouter)
 
 | # | Question | Winner | Why It Won |
 | :--- | :--- | :--- | :--- |
