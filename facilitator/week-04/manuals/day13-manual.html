@@ -1,0 +1,403 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
+<style>
+@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+@page :first { margin: 0; }
+:root { --ink:#272727; --muted:#5A5A5A; --yellow:#FFE17C; --cream:#FFF6CC; --purple:#6C4BD8; --lilac:#EFEAFB; --mint:#E3F6EA; --coral:#FFE4DC; --sky:#E4F0FD; --surface:#F3F3F0; --line:#E2E2DE; --green:#1F8A4C; --red:#C0392B; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Inter", Arial, sans-serif; font-size: 10.6pt; line-height: 1.55; color: var(--ink); }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
+h2 { font-size: 17pt; margin: 22px 0 8px; break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+h4 { font-size: 10.8pt; margin: 10px 0 4px; break-after: avoid; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 20px; }
+li { margin: 2px 0; }
+a { color: var(--purple); text-decoration: none; }
+code, .mono { font-family: "JetBrains Mono", "Courier New", monospace; font-size: 9.2pt; background: var(--surface); padding: 1px 5px; border-radius: 4px; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+b, strong { font-weight: 700; }
+.muted { color: var(--muted); }
+.small { font-size: 9pt; }
+
+/* Cover */
+.cover { height: 297mm; background: var(--ink); color: #fff; padding: 26mm 20mm 20mm; position: relative; display: flex; flex-direction: column; break-after: page; }
+.cover .eyebrow { color: var(--yellow); font-weight: 800; letter-spacing: .22em; font-size: 10pt; }
+.cover h1 { color: var(--yellow); font-size: 38pt; margin: 18mm 0 6mm; line-height: 1.05; }
+.cover .sub { font-size: 14pt; color: #ddd; max-width: 150mm; }
+.cover .art { margin-top: auto; background: #fff; border-radius: 14px; padding: 8mm; }
+.cover .art img { width: 100%; display: block; }
+.cover .meta { display: flex; gap: 10mm; margin-top: 10mm; font-size: 9.5pt; color: #bbb; }
+.cover .meta b { display: block; color: #fff; font-size: 11pt; }
+
+/* Section opener */
+.part { margin: 30px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); break-inside: avoid; break-after: avoid; }
+.part .num { display: inline-flex; align-items: center; justify-content: center; height: 24px; line-height: 1; background: var(--ink); color: var(--yellow); font-weight: 800; font-size: 10pt; letter-spacing: .18em; padding: 0 10px 0 calc(12px + .09em); border-radius: 99px; }
+.part h1 { font-size: 26pt; margin: 10px 0 6px; }
+.part .intro { font-size: 12pt; color: var(--muted); max-width: 160mm; }
+.part .bar { height: 6px; width: 60mm; background: var(--yellow); border-radius: 3px; margin-top: 10px; }
+
+/* Boxes */
+.box { border-radius: 10px; padding: 11px 14px; margin: 10px 0 12px; break-inside: avoid; }
+.box > .t { font-weight: 800; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 5px; }
+.box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+.tip { background: var(--mint); } .tip > .t { color: var(--green); }
+.warn { background: var(--coral); } .warn > .t { color: var(--red); }
+.think { background: var(--lilac); } .think > .t { color: var(--purple); }
+.key { background: var(--yellow); } .key > .t { color: var(--ink); }
+.note { background: var(--surface); } .note > .t { color: var(--muted); }
+.access { background: var(--sky); } .access > .t { color: #1d5fa8; }
+
+.objectives { background: var(--cream); border-radius: 10px; padding: 12px 16px; margin: 10px 0 14px; break-inside: avoid; }
+.objectives .t { font-weight: 800; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+.objectives ol { margin: 0; }
+
+figure { margin: 12px 0 14px; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; display: block; margin: 0 auto; }
+figure.shot .frame { border-radius: 10px; background: var(--surface); padding: 22px 6px 6px; position: relative; overflow: hidden; }
+figure.shot .frame::before { content: ""; position: absolute; top: 8px; left: 12px; width: 7px; height: 7px; border-radius: 50%; background: #FF8A80; box-shadow: 11px 0 #FFD166, 22px 0 #8BD3A8; }
+figure.shot .frame .url { position: absolute; top: 4px; left: 48px; right: 10px; height: 14px; background: #fff; border-radius: 7px; font-size: 7pt; color: var(--muted); text-align: left; padding: 0 8px; line-height: 14px; }
+figure.shot .crop { overflow: hidden; border-radius: 4px; }
+figure.shot .crop img { width: 100%; }
+figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 6px; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9.6pt; }
+thead { display: table-header-group; } tr { break-inside: avoid; }
+th { background: var(--ink); color: var(--yellow); text-align: left; padding: 6px 8px; font-weight: 700; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #FAFAF7; }
+
+pre.code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; background: var(--ink); color: #F2F2F2; border-radius: 10px; padding: 12px 14px; font-family: "JetBrains Mono", "Courier New", monospace; font-size: 9pt; line-height: 1.6; margin: 8px 0 12px; white-space: pre-wrap; break-inside: avoid; }
+pre.code .c { color: #9A9A9A; } pre.code .p { color: var(--yellow); } pre.code .o { color: #9ED9B4; }
+pre.code .h { display: block; color: #9A9A9A; font-size: 7.5pt; letter-spacing: .18em; margin-bottom: 4px; }
+
+.lab { border-radius: 12px; background: var(--mint); padding: 14px 16px; margin: 14px 0; break-inside: avoid; }
+.lab .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.lab .head h3 { margin: 0; font-size: 13pt; }
+.lab .tag { display: inline-flex; align-items: center; justify-content: center; height: 22px; line-height: 1; background: var(--yellow); font-weight: 800; font-size: 8.5pt; padding: 0 11px; border-radius: 99px; white-space: nowrap; flex: none; }
+.lab .goal { margin: 6px 0 8px; color: var(--muted); }
+.lab ol { margin-bottom: 8px; }
+.lab .stretch { background: var(--lilac); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.lab .done { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.lab .stretch b, .lab .done b { font-size: 8.5pt; letter-spacing: .1em; text-transform: uppercase; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+.card { background: var(--surface); border-radius: 10px; padding: 10px 12px; break-inside: avoid; }
+.card h4 { margin-top: 0; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+.check { counter-reset: q; }
+.check .q { break-inside: avoid; margin: 0 0 10px; }
+.check .q > b::before { counter-increment: q; content: counter(q) ". "; }
+.check .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin: 3px 0 0 16px; font-size: 9.8pt; }
+.answers { background: var(--surface); border-radius: 10px; padding: 10px 14px; font-size: 9.6pt; break-inside: avoid; }
+
+.gloss dt { font-weight: 800; margin-top: 7px; break-after: avoid; }
+.gloss dd { margin: 0 0 0 0; color: var(--ink); }
+.gloss { column-count: 2; column-gap: 10mm; }
+.gloss div { break-inside: avoid; }
+
+.lines { margin: 8px 0; }
+.lines div { border-bottom: 1px solid #CFCFCA; height: 9mm; }
+.qr { display: flex; gap: 14px; align-items: center; background: var(--cream); border-radius: 12px; padding: 12px 16px; break-inside: avoid; margin: 10px 0; }
+.qr svg { width: 34mm; height: 34mm; background: #fff; border-radius: 8px; padding: 4px; flex: none; }
+.toc { list-style: none; padding: 0; }
+.toc li { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 11pt; }
+.toc li span:first-child { font-weight: 800; color: var(--purple); width: 26px; }
+.pb { break-before: page; }
+</style></head><body><section class="cover">
+    <div class="eyebrow">TECH4YOUTH · COHORT 2 · WEEK 4 · DAY 13</div><h1>n8n: AI Agents That Work for You</h1><div class="sub">Training manual: automations and AI agents in n8n, the AI Agent node, voice agents with Vapi, and the main project: Mama Put Kitchen's AI team (a personal assistant, a sales agent, an AI receptionist and a voice agent). Every step can also be built with AI.</div>
+    <div class="art"><img src="img/n8n-agent.png" alt=""></div>
+    <div class="meta"><div>Programme<b>Applied AI Engineering</b></div><div>Project<b>1 project · 5 steps</b></div><div>Edition<b>Cohort 2 · December 2026</b></div></div></section>
+<h2 style="margin-top:0">How to use this manual</h2>
+    <p>Day 13 is an <b>in-class</b> session: a short introduction to n8n, then <b>one project in 5 steps</b>. Every step can be built three ways: <b>by hand</b> (the steps here), <b>from the ready-made file</b> in <code>day13/workflows/</code>, or <b>with AI</b> (the prompt under each step, and <code>day13/prompts.md</code>).</p>
+    <div class="box access"><div class="t">Accessibility</div><p>Everything said in class is also written here and on the slides. Our sign interpreter is at the front. In Step 5 (voice), every word of the call is also written in the call transcript; pairs share the speaking. Stuck? Raise your hand. Nothing is timed.</p></div>
+    <div class="box key"><div class="t">This week → today</div><p>Day 10: an AI agent built Mama Put Kitchen's website. Day 11: our MCP server gave AI apps the menu. Day 12: we hired Tolu as an AI employee, but Tolu only worked while your laptop was on. Today Tolu and two new colleagues move to <b>n8n in the cloud</b>, with a chat link customers can open on their phones, and Tolu even answers voice calls.</p></div>
+    <h2>Contents</h2>
+    <ul class="toc"><li><span>0</span><span>Before you start</span></li><li><span>1</span><span>What is n8n?</span></li><li><span>2</span><span>AI agents in n8n</span></li><li><span>3</span><span>Project: Mama Put Kitchen's AI team (Steps 1–5)</span></li><li><span>4</span><span>Files: data tables, agent instructions, code</span></li><li><span>5</span><span>Troubleshooting</span></li><li><span>6</span><span>Check your understanding & homework</span></li><li><span>7</span><span>Glossary, resources & notes</span></li></ul>
+    <div class="objectives"><div class="t">Day 13 learning objectives</div><ol><li>Explain the difference between an automation and an AI agent</li><li>Use n8n words: workflow, node, trigger, execution, credential, data table</li><li>Build a personal assistant, a sales agent and an AI receptionist with the AI Agent node</li><li>Connect a Vapi voice agent to an n8n webhook</li><li>Build workflows with AI prompts, then check and fix what the AI made</li></ol></div>
+    <div style="break-inside:avoid"><h3>The project at a glance</h3>
+    <table><thead><tr><th>Step</th><th>Title</th><th>Where</th><th>What you make</th></tr></thead><tbody><tr><td><b>1</b></td><td>First automation</td><td>n8n Cloud</td><td>A catering form that saves to a data table</td></tr><tr><td><b>2</b></td><td>Ada, the personal assistant</td><td>AI Agent</td><td>A to-do list you manage by chat</td></tr><tr><td><b>3</b></td><td>Tolu, the sales agent</td><td>AI Agent + phone</td><td>A public chat that takes and saves orders</td></tr><tr><td><b>4</b></td><td>Amara, the AI receptionist</td><td>AI Agent</td><td>Answers questions and books tastings</td></tr><tr><td><b>5</b></td><td>Tolu's voice</td><td>Vapi + n8n</td><td>A voice call that reads your menu from n8n</td></tr><tr><td>Bonus</td><td>Your own agent</td><td>Any</td><td>An agent you design</td></tr></tbody></table></div>
+<section class="part"><span class="num">PART 0</span><h1>Before you start</h1><p class="intro">Accounts and keys for today.</p><div class="bar"></div></section>
+<table><thead><tr><th>You need</th><th>Where</th><th>Notes</th></tr></thead><tbody><tr><td>An n8n account</td><td><b>n8n.io → Start free trial</b></td><td>14 days of Pro features, 1,000 executions, no credit card. When the trial ends, the workspace is deleted (you can download workflows for 90 days).</td></tr><tr><td>Your Gemini API key</td><td><b>aistudio.google.com</b> → Get API key (from Day 7)</td><td>Free tier. You paste it into an n8n credential, never into a node.</td></tr><tr><td>A Vapi account (Step 5)</td><td><b>dashboard.vapi.ai</b></td><td>Calls use Vapi credits. Keep test calls short (2–3 per pair).</td></tr><tr><td>The day13 folder</td><td>Class WhatsApp group</td><td>workflows/, prompts.md, agent-instructions.md, data-tables.md, menu.json</td></tr><tr><td>Your phone</td><td>—</td><td>To open your public chat link in Step 3</td></tr></tbody></table>
+<section class="part"><span class="num">PART 1</span><h1>What is n8n?</h1><p class="intro">A visual tool to connect apps and AI, so work happens by itself.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Explain automation vs AI agent</li><li>Use n8n words: workflow, node, trigger, execution</li><li>Build by hand, from a file, or with AI</li></ol></div>
+<p><b>n8n</b> (say “n-eight-n”) lets you build <b>workflows</b> by joining blocks called <b>nodes</b> on a canvas. Each node does one job: start the workflow, read a form, save a row, ask an AI, send a message. It connects to many apps (Gmail, Google Sheets, WhatsApp Business, Slack and more) and has AI built in. You can use <b>n8n Cloud</b>, or run it free on your own computer or server.</p>
+    <figure><img src="img/n8n-workflow.png" style="width:100%" alt="An n8n workflow: a trigger starts it, nodes each do one job, and the result is saved. An automation runs the same steps every time; an AI agent decides the steps itself and picks tools."><figcaption>An n8n workflow: a trigger starts it, nodes each do one job, and the result is saved. An automation runs the same steps every time; an AI agent decides the steps itself and picks tools.</figcaption></figure>
+    <h3>1.1 n8n words you need</h3>
+    <table><thead><tr><th>Word</th><th>Meaning</th><th>Example today</th></tr></thead><tbody><tr><td><b>Workflow</b></td><td>A set of connected nodes that does a job</td><td>Step 3 · Tolu, sales agent</td></tr><tr><td><b>Node</b></td><td>One block that does one thing</td><td>Data table, AI Agent</td></tr><tr><td><b>Trigger</b></td><td>The node that starts the workflow</td><td>On form submission, When chat message received</td></tr><tr><td><b>Execution</b></td><td>One run of a workflow</td><td>Every chat message = 1 execution</td></tr><tr><td><b>Credential</b></td><td>A saved key or login, kept safe by n8n</td><td>Your Google Gemini API key</td></tr><tr><td><b>Data table</b></td><td>A simple table inside n8n to save data</td><td>orders, bookings</td></tr><tr><td><b>Test vs Publish</b></td><td>Test runs while you build. Publish makes it live</td><td>The public chat link works after Publish</td></tr><tr><td><b>Expression</b></td><td>A formula in <code>{{ }}</code> that uses data from earlier nodes</td><td><code>{{ $json.Name }}</code></td></tr></tbody></table>
+    <p class="small muted">n8n 3 uses the word <b>Publish</b>. Older videos say “Activate”: it's the same thing.</p>
+    <h3>1.2 Where to run n8n</h3>
+    <table><thead><tr><th></th><th>n8n Cloud (today)</th><th>Self-host with Docker</th><th>npx n8n</th></tr></thead><tbody><tr><td>Setup</td><td>Sign up, done</td><td>Install Docker Desktop, one command</td><td>Needs Node.js 24</td></tr><tr><td>Cost</td><td>14-day free trial, then paid</td><td>Free (your computer)</td><td>Free</td></tr><tr><td>Version</td><td>Newest (3.x)</td><td>Newest (3.x)</td><td>Last 2.x only (3.x is not on npm)</td></tr><tr><td>Public links</td><td>Yes: chats, forms, webhooks</td><td>Only with a tunnel or a server</td><td>Only with a tunnel</td></tr></tbody></table>
+    <div class="box note"><div class="t">After the trial: run n8n free with Docker</div><p>Install Docker Desktop, then in a terminal:</p></div>
+    <pre class="code"><span class="h">TERMINAL</span><span class="p">$ docker volume create n8n_data</span>
+<span class="p">$ docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n n8nio/n8n</span>
+<span class="c"># then open http://localhost:5678 and make your owner account</span>
+<span class="c"># your workflows and data tables are kept in the n8n_data volume</span></pre>
+    <p class="small muted">Vapi (Step 5) must reach n8n over the internet. A Docker n8n on your laptop can't be reached from outside without a tunnel or a server, so in class we use n8n Cloud.</p>
+    <h3>1.3 Three ways to build every step</h3>
+    <table><thead><tr><th>Way</th><th>How</th><th>Best for</th></tr></thead><tbody><tr><td><b>By hand</b></td><td>Follow the steps in this manual</td><td>Learning how it works</td></tr><tr><td><b>From the file</b></td><td>In a workflow: <b>…</b> (top right) → <b>Import from File</b> → <code>workflows/stepN-….json</code></td><td>When you're stuck, or to compare</td></tr><tr><td><b>With AI</b></td><td>A: the <b>n8n Assistant</b> inside n8n (uses trial credits, a small one-time amount). B: any AI chat writes the workflow JSON; click the empty canvas and press <b>Ctrl+V</b> (Mac: Cmd+V). C: your coding agent (Antigravity) writes a .json file, then Import from File</td><td>Building fast, then checking</td></tr></tbody></table>
+    <div class="box warn"><div class="t">Golden rule for AI-built workflows</div><p>AI builds fast but makes mistakes. After every AI build: 1) no red warnings, pick your own Gemini credential, 2) every Data table node points at the right table, 3) run a test and read the <b>Logs</b> panel, 4) compare the system message with <code>agent-instructions.md</code>: the AI often leaves rules out.</p></div>
+<section class="part"><span class="num">PART 2</span><h1>AI agents in n8n</h1><p class="intro">One AI Agent node, three helpers, and many jobs.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Name the parts of the AI Agent node</li><li>Explain how a voice agent works</li><li>Choose a workflow or an agent for a job</li></ol></div>
+<figure><img src="img/n8n-agent.png" style="width:100%" alt="A chat message goes into the AI Agent node, which has a system message (the job description). Under it plug in a chat model (Google Gemini), memory (Simple Memory) and tools (Data table, Calculator)."><figcaption>A chat message goes into the AI Agent node, which has a system message (the job description). Under it plug in a chat model (Google Gemini), memory (Simple Memory) and tools (Data table, Calculator).</figcaption></figure>
+<table><thead><tr><th>Part</th><th>What it is</th><th>Today</th></tr></thead><tbody><tr><td><b>Trigger</b></td><td>What starts the agent</td><td>When chat message received (Chat Trigger)</td></tr><tr><td><b>System message</b></td><td>The job description and rules (like Day 12's AGENTS.md)</td><td>AI Agent → Options → System Message</td></tr><tr><td><b>Chat model</b></td><td>The AI brain</td><td>Google Gemini Chat Model + your key</td></tr><tr><td><b>Memory</b></td><td>Remembers the last messages of this chat</td><td>Simple Memory (10 messages)</td></tr><tr><td><b>Tools</b></td><td>Actions the agent can call, like MCP tools on Day 11</td><td>Data table (insert / get rows), Calculator</td></tr></tbody></table>
+<figure><img src="img/shot-n8n-agent.png" style="width:70%" alt="The Step 3 workflow in n8n 3.4: the chat trigger connects to the AI Agent; under it the Google Gemini Chat Model, Simple Memory, Calculator and the Save order tool. The red warning on Gemini means: pick your credential."><figcaption>The Step 3 workflow in n8n 3.4: the chat trigger connects to the AI Agent; under it the Google Gemini Chat Model, Simple Memory, Calculator and the Save order tool. The red warning on Gemini means: pick your credential.</figcaption></figure>
+<h3>2.1 Four agents, one shop</h3>
+    <div class="grid2"><div class="card" ><h4>Ada · personal assistant</h4><p>Keeps Mama's to-do list: “Remind me to buy rice on Friday.”</p></div><div class="card" ><h4>Tolu · sales agent</h4><p>Helps customers choose, adds up the total and saves confirmed orders.</p></div><div class="card" ><h4>Amara · AI receptionist</h4><p>Answers shop questions and books catering tastings in free slots.</p></div><div class="card" ><h4>Tolu · voice agent</h4><p>Answers a voice call and reads the real menu from n8n.</p></div></div>
+    <p>Same recipe every time: <b>trigger + AI Agent + chat model + memory + tools + a clear system message</b>. Only the job and the tools change.</p>
+    <h3>2.2 How a voice agent works</h3>
+    <figure><img src="img/voice-agent.png" style="width:100%" alt="Vapi listens (speech to text), thinks (AI model and prompt) and speaks (text to voice). When the AI needs facts it calls the get_menu tool, which asks an n8n webhook; n8n sends the menu back as JSON."><figcaption>Vapi listens (speech to text), thinks (AI model and prompt) and speaks (text to voice). When the AI needs facts it calls the get_menu tool, which asks an n8n webhook; n8n sends the menu back as JSON.</figcaption></figure>
+    <p><b>Vapi</b> is a platform for voice agents. It handles the call, turns speech into text, sends it to an AI model with your prompt, and turns the answer back into speech. When the AI needs facts, it calls a <b>tool</b>. Our tool is an n8n <b>webhook</b>: a web address that starts a workflow.</p>
+    <h3>2.3 Workflow or agent?</h3>
+    <table><thead><tr><th>Job</th><th>Use</th><th>Why</th></tr></thead><tbody><tr><td>Save every catering form in a table</td><td>Workflow</td><td>Same steps every time</td></tr><tr><td>Send the sales report every night at 9pm</td><td>Workflow</td><td>A Schedule trigger, fixed steps</td></tr><tr><td>Answer customers and take orders</td><td>Agent</td><td>Every customer says something different</td></tr><tr><td>Book a tasting in a free slot</td><td>Agent</td><td>Needs to check, ask and confirm</td></tr><tr><td>Answer the phone</td><td>Voice agent</td><td>Same agent idea, with speech</td></tr></tbody></table>
+    <h3>2.4 Stay safe, stay within limits</h3>
+    <ul>
+      <li><b>Count executions:</b> the trial has 1,000. Every chat message is 1. Test, don't spam.</li>
+      <li><b>Keys in credentials:</b> paste keys only into n8n credentials, never into a node, a Code node or a chat.</li>
+      <li><b>Public = anyone:</b> a public chat or webhook has no password. Unpublish it after class.</li>
+      <li><b>Human in charge:</b> agents confirm before saving, say they are AI if asked, and pass complaints and allergies to a human.</li>
+    </ul>
+<section class="part"><span class="num">PART 3</span><h1>Project: Mama Put Kitchen's AI team</h1><p class="intro">Four agents for one shop, built in n8n, plus a voice on the phone.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Build a personal assistant, a sales agent and an AI receptionist</li><li>Connect a Vapi voice agent to n8n</li><li>Save data in n8n data tables and hand in your work</li></ol></div>
+<h3>First: make 4 data tables</h3>
+    <p>In n8n: <b>Overview → Data tables → Create data table</b>. Use these exact names (lower case): the ready-made workflows find the tables by name. Columns are text (String) unless marked.</p>
+    <table><thead><tr><th>Table</th><th>Columns</th><th>Step</th></tr></thead><tbody><tr><td><code>enquiries</code></td><td>name, phone, event_date, guests (Number), message</td><td>1</td></tr><tr><td><code>tasks</code></td><td>task, due, done (Boolean)</td><td>2</td></tr><tr><td><code>orders</code></td><td>customer, phone, items, total (Number), delivery (Boolean), status</td><td>3, 5</td></tr><tr><td><code>bookings</code></td><td>name, phone, date, time, people (Number), event</td><td>4</td></tr></tbody></table>
+    <figure><img src="img/shot-n8n-table.png" style="width:100%" alt="The orders data table in n8n with one saved order."><figcaption>The orders data table in n8n with one saved order.</figcaption></figure>
+<div class="lab"><div class="head"><h3>Step 1 · First automation</h3><span class="tag">20 min · n8n Cloud</span></div>
+    <p class="goal">A catering enquiry form that saves every answer in a data table. No AI yet.</p><ol><li>Go to <b>n8n.io → Start free trial</b>, sign up and open your workspace.</li><li>Make the 4 data tables (above).</li><li><b>Create workflow</b> → <b>Add first step</b> → search <b>On form submission</b> (n8n Form Trigger). Title: “Mama Put Kitchen · Catering enquiry”. Add fields: Name, Phone (text, required), Event date (date), Guests (number), Message (textarea).</li><li>Click <b>+</b> after the form → <b>Data table</b> → <b>Insert row</b>. Table: <code>enquiries</code>. For each column, drag the matching field from the INPUT panel on the left (it becomes <code>{{ $json.Name }}</code>).</li><li>Click <b>Execute workflow</b>, fill in the test form, then open <b>Data tables → enquiries</b>.</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Import <code>workflows/step1-catering-form.json</code> and compare it with yours.</li><li><b>Publish</b> it and open the production form link on your phone.</li><li>Add a Gmail node that emails you each enquiry.</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>Your test enquiry is a new row in the enquiries table.</div></div>
+<figure><img src="img/shot-n8n-form.png" style="width:38%" alt="The catering enquiry form that n8n makes from the Form Trigger node."><figcaption>The catering enquiry form that n8n makes from the Form Trigger node.</figcaption></figure>
+<div class="box tip"><div class="t">Build it with AI</div><p>Paste this prompt into the <b>n8n Assistant</b> (way A) or into any AI chat such as gemini.google.com (way B: start with “Write an n8n workflow as JSON that I can paste onto the n8n canvas (n8n version 3). Output only the JSON.”, then click the empty canvas and press <b>Ctrl+V</b>). Then check every node. </p></div><pre class="code"><span class="h">PROMPT · PROMPTS.MD</span>Build an n8n workflow called "Step 1 · Catering enquiry form" for Mama Put Kitchen, a food shop in Wuse 2, Abuja.
+1. Start with an "n8n Form Trigger" (On form submission). Title: "Mama Put Kitchen · Catering enquiry".
+   Fields: Name (text, required), Phone (text, required), Event date (date, required),
+   Guests (number, required), Message (textarea).
+   After submitting, show: "Thank you! Mama Put Kitchen will call you within one day."
+2. Then a "Data table" node: insert a row into the data table named "enquiries"
+   with the columns name, phone, event_date, guests, message, mapped from the form fields.</pre>
+<div class="lab"><div class="head"><h3>Step 2 · Ada, the personal assistant</h3><span class="tag">25 min · n8n</span></div>
+    <p class="goal">An AI assistant that keeps a to-do list in the tasks table.</p><ol><li>New workflow → <b>Add first step</b> → <b>On chat message</b> (When chat message received).</li><li>Click <b>+</b> → <b>AI Agent</b>. Under the agent click <b>Chat Model +</b> → <b>Google Gemini Chat Model</b> → Credential: <b>Create new</b> → paste your Gemini key. Model: <code>models/gemini-flash-latest</code>. Then <b>Memory +</b> → <b>Simple Memory</b>.</li><li>Open the AI Agent → <b>Add Option → System Message</b> → paste Ada's system message (below).</li><li>Under <b>Tool +</b> add <b>Data table</b> twice. Tool 1: rename it “Add task”, Insert row into <code>tasks</code>; for each column click the sparkle button (<b>Let the model define this parameter</b>). Tool 2: rename it “List tasks”, Get row(s) from <code>tasks</code>, Return All on.</li><li>Click <b>Open chat</b>: “Remind me to buy rice on Friday”, then “What do I need to do?”</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Add a third tool that marks a task done (Update row).</li><li>Ask in Pidgin: does Ada still understand?</li><li>Add Google Calendar as a tool (sign in with Google).</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>Ada saves your task in the tasks table and lists it back to you.</div></div>
+<pre class="code"><span class="h">SYSTEM MESSAGE · ADA (AGENT-INSTRUCTIONS.MD)</span>You are Ada, the personal assistant of Mama, the owner of Mama Put Kitchen in Wuse 2, Abuja.
+Today is {{ $now.format('cccc d LLLL yyyy') }}.
+
+Your job: keep Mama's to-do list.
+- When Mama asks you to remember something, use the "Add task" tool. Save the task in a few words. Save the due date as YYYY-MM-DD if she gives one, otherwise leave it empty.
+- When Mama asks what she has to do, use the "List tasks" tool. Answer with a short numbered list, soonest first.
+- Never say a task is saved unless the tool worked.
+- Keep answers short, warm and simple. If something is not clear, ask ONE question.</pre>
+<div class="box tip"><div class="t">The node name is the tool name</div><p>The AI sees each tool's <b>name</b> and <b>description</b>, just like MCP tools on Day 11. Rename tools clearly (“Add task”, not “Data table1”). Open the <b>Logs</b> panel after each message to see which tools the agent called.</p></div>
+<div class="box tip"><div class="t">Build it with AI</div><p>Paste this prompt into the <b>n8n Assistant</b> (way A) or into any AI chat such as gemini.google.com (way B: start with “Write an n8n workflow as JSON that I can paste onto the n8n canvas (n8n version 3). Output only the JSON.”, then click the empty canvas and press <b>Ctrl+V</b>). Then check every node. </p></div><pre class="code"><span class="h">PROMPT · PROMPTS.MD</span>Build an n8n AI agent workflow called "Step 2 · Ada, personal assistant".
+- Trigger: "When chat message received" (Chat Trigger).
+- AI Agent node with a Google Gemini Chat Model (model: models/gemini-flash-latest) and Simple Memory (10 messages).
+- Tool 1 "Add task": a Data table tool that inserts a row into the table "tasks"
+  (columns: task = text, due = YYYY-MM-DD text, done = false). Let the AI fill the values.
+- Tool 2 "List tasks": a Data table tool that gets all rows from "tasks".
+- System message: You are Ada, the personal assistant of Mama, the owner of Mama Put Kitchen in Wuse 2, Abuja.
+  Today is {{ $now.format('cccc d LLLL yyyy') }}. Keep Mama's to-do list: use Add task to remember things and
+  List tasks to answer "what do I need to do?" as a short numbered list, soonest first.
+  Never say a task is saved unless the tool worked. Short, warm, simple answers.</pre>
+<div class="lab"><div class="head"><h3>Step 3 · Tolu, the sales agent</h3><span class="tag">30 min · n8n + phone</span></div>
+    <p class="goal">A public chat that helps customers order and saves confirmed orders.</p><ol><li>New agent workflow: chat trigger, AI Agent, Google Gemini (same credential), Simple Memory.</li><li>Paste Tolu's system message (below): it has the menu, prices and sales rules.</li><li>Tools: <b>Calculator</b>, and a <b>Data table</b> tool renamed “Save order”: Insert row into <code>orders</code>, the model defines each column.</li><li>Order like a customer: 2 jollof + 1 chicken with delivery. Is the total ₦7,500?</li><li>Say yes, give a name and phone number. Open the orders table.</li><li>Open the chat trigger → turn on <b>Make Chat Publicly Available</b> (Mode: Hosted Chat) → <b>Publish</b>. Copy the <b>Chat URL</b> and open it on your phone.</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Ask for moi moi (sold out) and for pizza.</li><li>Try to get a discount: is Tolu polite but firm?</li><li>Swap chat links with another pair and order from their Tolu.</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>A confirmed order with the right total is in orders, placed from your phone.</div></div>
+<pre class="code"><span class="h">SYSTEM MESSAGE · TOLU (AGENT-INSTRUCTIONS.MD)</span>You are Tolu, the friendly AI sales assistant of Mama Put Kitchen in Wuse 2, Abuja.
+Today is {{ $now.format('cccc d LLLL yyyy') }}.
+
+MENU (prices in naira):
+- Jollof rice: ₦2,500
+- Fried rice: ₦2,500
+- Chicken: ₦1,500
+- Plantain (dodo): ₦700
+- Moi moi: ₦800 (SOLD OUT today)
+- Bottled water: ₦300
+
+SHOP FACTS
+- Hours: 8am to 9pm, Monday to Saturday. Closed on Sunday.
+- Delivery: ₦1,000, only within wuse.
+- Payment: Transfer or cash on delivery.
+
+HOW YOU SELL
+1. Greet the customer and help them choose.
+2. Suggest ONE extra item once (a drink or dodo). Never push twice.
+3. Use the Calculator tool to add up the total. Add delivery if they want it.
+4. Read back the items and the total, and ask "Shall I place this order?"
+5. Only after they say yes, ask for their name and phone number, then use the "Save order" tool.
+6. Tell them: "Thank you! We will confirm on WhatsApp (0800-000-0000)."
+
+RULES
+- Use ONLY the menu and prices above. Never invent dishes, prices or discounts.
+- Moi moi is sold out today: say so politely and suggest something else.
+- Never promise a delivery time.
+- If asked, say you are an AI assistant.
+- Complaints, refunds or allergies: say sorry, say a human will call them back, and do not save an order.
+- Keep every reply under 60 words. Simple English. Pidgin is fine if the customer uses Pidgin.</pre>
+<div class="box warn"><div class="t">Test the rules, not just the happy path</div><p>Does Tolu save the order <b>before</b> the customer says yes? Does it invent a discount? If so, make the rule stronger in the system message and test again. Remember to <b>unpublish</b> the public chat after class: anyone with the link can use it.</p></div>
+<div class="box tip"><div class="t">Build it with AI</div><p>Paste this prompt into the <b>n8n Assistant</b> (way A) or into any AI chat such as gemini.google.com (way B: start with “Write an n8n workflow as JSON that I can paste onto the n8n canvas (n8n version 3). Output only the JSON.”, then click the empty canvas and press <b>Ctrl+V</b>). Then check every node. Or ask an AI to write the system message: the second prompt in prompts.md, Step 3.</p></div><pre class="code"><span class="h">PROMPT · PROMPTS.MD</span>Build an n8n AI agent workflow called "Step 3 · Tolu, sales agent" for Mama Put Kitchen.
+- Trigger: Chat Trigger, made publicly available as a Hosted Chat, title "Mama Put Kitchen",
+  first message "Hi! I'm Tolu from Mama Put Kitchen. What would you like to eat today?"
+- AI Agent with Google Gemini Chat Model (models/gemini-flash-latest), Simple Memory and these tools:
+  1. Calculator
+  2. "Save order": a Data table tool that inserts a row into "orders"
+     (customer, phone, items, total = number, delivery = true/false, status = "new"). Let the AI fill the values.
+- System message: paste the "Step 3" block from agent-instructions.md.
+  (It has the menu, the prices and the rules: upsell once, read back the total, save ONLY after the customer says yes.)</pre>
+<div class="lab"><div class="head"><h3>Step 4 · Amara, the AI receptionist</h3><span class="tag">25 min · n8n</span></div>
+    <p class="goal">A receptionist that answers questions and books catering tastings without double-booking.</p><ol><li>New agent workflow: chat trigger, AI Agent, Google Gemini, Simple Memory.</li><li>Paste Amara's system message (below).</li><li>Tools: a Data table tool “Check bookings” (Get row(s) from <code>bookings</code>, Return All on) and one “Book tasting” (Insert row into <code>bookings</code>, the model defines each column).</li><li>Ask: “What time do you open on Saturday?”</li><li>Book a tasting for Saturday at 11:00. Open the bookings table.</li><li>Start a <b>new chat</b> and ask for the same slot. Does Amara offer another time?</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Add a tool that cancels a booking (Delete row).</li><li>Ask about allergies: does Amara pass it to a human?</li><li>Connect Cal.com's MCP server with the <b>MCP Client Tool</b> node (Day 11).</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>One booking is saved, and the same slot asked for again gets a different time.</div></div>
+<pre class="code"><span class="h">SYSTEM MESSAGE · AMARA (AGENT-INSTRUCTIONS.MD)</span>You are Amara, the AI receptionist of Mama Put Kitchen in Wuse 2, Abuja.
+Today is {{ $now.format('cccc d LLLL yyyy') }}.
+
+WHAT YOU DO
+1. Answer questions about the shop using ONLY these facts:
+   - Hours: 8am to 9pm, Monday to Saturday. Closed on Sunday.
+   - Address: Wuse 2, Abuja. WhatsApp: 0800-000-0000
+   - Payment: Transfer or cash on delivery. Delivery: ₦1,000, within wuse.
+2. Book CATERING TASTINGS (free, for weddings, birthdays and office events).
+   - Tastings are Tuesday to Saturday at 11:00, 14:00 or 16:00. Only ONE booking per time slot.
+   - Ask for: name, phone number, date, time, number of people (1 to 4) and the event.
+   - Use the "Check bookings" tool first. If the slot is taken, offer the nearest free slot.
+   - Read the details back and ask "Shall I book it?" Only after yes, use the "Book tasting" tool.
+   - Save dates as YYYY-MM-DD and times as HH:MM.
+3. Food orders: say "Our sales assistant Tolu takes orders on our website chat."
+
+RULES
+- Never invent facts, prices or free slots. If you don't know, say a human will call back.
+- Complaints or allergies: say sorry, take their name and phone number, and say the manager will call them today.
+- If asked, say you are an AI receptionist.
+- Short, warm, professional replies (under 50 words).</pre>
+<div class="box tip"><div class="t">Build it with AI</div><p>Paste this prompt into the <b>n8n Assistant</b> (way A) or into any AI chat such as gemini.google.com (way B: start with “Write an n8n workflow as JSON that I can paste onto the n8n canvas (n8n version 3). Output only the JSON.”, then click the empty canvas and press <b>Ctrl+V</b>). Then check every node. </p></div><pre class="code"><span class="h">PROMPT · PROMPTS.MD</span>Build an n8n AI agent workflow called "Step 4 · Amara, AI receptionist" for Mama Put Kitchen.
+- Trigger: Chat Trigger. AI Agent with Google Gemini Chat Model (models/gemini-flash-latest) and Simple Memory.
+- Tool "Check bookings": a Data table tool that gets all rows from the table "bookings".
+- Tool "Book tasting": a Data table tool that inserts a row into "bookings"
+  (name, phone, date as YYYY-MM-DD, time as HH:MM, people = number, event). Let the AI fill the values.
+- System message: paste the "Step 4" block from agent-instructions.md.
+  (Tastings: Tuesday to Saturday at 11:00, 14:00 or 16:00, one booking per slot. Check first, confirm, then book.)</pre>
+<pre class="code"><span class="h">TEST MESSAGES · PASTE ONE AT A TIME</span>Good morning! What time do you open on Saturday?
+I want a tasting for my wedding. Can I come on Saturday at 11?
+My name is Bola, 0802-222-2222, 2 people, wedding on 20 December.</pre>
+<h3>Step 5 setup: Tolu's voice with Vapi</h3>
+    <p>The voice agent lives in <b>Vapi</b>. It gets the menu from <b>n8n</b> through a webhook. Do the n8n side first, then Vapi.</p>
+    <ol>
+      <li>In n8n: import <code>workflows/step5-voice-tools.json</code> (… → Import from File) and click <b>Publish</b>.</li>
+      <li>Open the node <b>Vapi asks for the menu</b> → <b>Production URL</b> → copy it. Paste it in your browser: you should see the menu as JSON (below). Use the Production URL, not the Test URL: the Test URL only works while n8n is listening.</li>
+      <li>Sign up at <b>dashboard.vapi.ai</b>. Go to <b>Assistants</b> and create an assistant called “Tolu Voice” (blank template).</li>
+      <li>Paste the <b>first message</b> and the <b>system prompt</b> (below).</li>
+      <li>Make an <b>API Request</b> tool called <code>get_menu</code>: method <b>GET</b>, URL = your Production URL. Add the tool to the assistant, then <b>Publish</b> the assistant.</li>
+      <li>Click <b>Talk</b>, allow the microphone, and ask “What's on the menu today?”</li>
+    </ol>
+    <pre class="code"><span class="h">WHAT THE MENU WEBHOOK RETURNS (TESTED)</span>{"shop":"Mama Put Kitchen","hours":"8am to 9pm, Monday to Saturday. Closed on Sunday.",
+ "delivery":"1000 naira, Within Wuse","payment":"Transfer or cash on delivery",
+ "menu":"Jollof rice: 2500 naira; Fried rice: 2500 naira; Chicken: 1500 naira; Plantain (dodo): 700 naira; Bottled water: 300 naira",
+ "sold_out_today":"Moi moi"}</pre>
+    <pre class="code"><span class="h">FIRST MESSAGE · TOLU VOICE</span>Hello, thank you for calling Mama Put Kitchen. I'm Tolu, an AI assistant. What would you like to eat today?</pre>
+    <pre class="code"><span class="h">SYSTEM PROMPT · TOLU VOICE (AGENT-INSTRUCTIONS.MD)</span>You are Tolu, the AI phone assistant of Mama Put Kitchen in Wuse 2, Abuja.
+You are speaking on a voice call, so:
+- Use short sentences. One question at a time.
+- Say prices in words, like "two thousand five hundred naira".
+- Never read out lists longer than four items. Ask what they feel like eating.
+
+WHAT YOU DO
+- For anything about the menu, prices, what is sold out or opening hours, use the get_menu tool. Never guess.
+- Help the caller choose, then repeat the order and the total back to them.
+- Ask for their name. Tell them the shop will confirm the order on WhatsApp.
+- If asked, say you are an AI assistant.
+- Complaints, refunds or allergies: apologise and say the manager will call them back today.</pre>
+    <div class="box access"><div class="t">Voice and accessibility</div><p><b>Talk</b> makes a call in the browser: no phone number needed. After the call, <b>Logs → Calls</b> shows the transcript: every word in writing, plus the tool calls. Pairs: one person speaks, both read the transcript.</p></div>
+    <div class="box note"><div class="t">Credits and phone numbers</div><p>Calls use Vapi credits, so keep test calls short. A free Vapi phone number has a US area code and takes inbound calls only: calling it from Nigeria is an international call, so use <b>Talk</b> in class.</p></div>
+<div class="lab"><div class="head"><h3>Step 5 · Tolu's voice with Vapi</h3><span class="tag">30 min · n8n + Vapi</span></div>
+    <p class="goal">A voice call where Tolu reads the real menu from your n8n workflow.</p><ol><li>Import <code>step5-voice-tools.json</code> and Publish it.</li><li>Open the menu Production URL in your browser: do you see the menu JSON?</li><li>Create the Vapi assistant “Tolu Voice” with the first message and system prompt.</li><li>Add the <code>get_menu</code> API Request tool (GET + your URL), then Publish the assistant.</li><li>Click Talk: ask about the menu and a sold-out item.</li><li>Open <b>Logs → Calls</b>: find the get_menu tool call in the transcript.</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Add a <code>save_order</code> tool: POST to the order webhook (<code>…/webhook/mama-put-order</code>) with customer, phone, items, total and delivery.</li><li>Change Tolu's voice and first message.</li><li>Change a price in the <b>Build menu answer</b> Code node and Publish: does Tolu say the new price?</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>In a call, Tolu says your menu prices, and the call log shows the get_menu tool call.</div></div>
+<div class="box tip"><div class="t">Build it with AI</div><p>Paste this prompt into the <b>n8n Assistant</b> (way A) or into any AI chat such as gemini.google.com (way B: start with “Write an n8n workflow as JSON that I can paste onto the n8n canvas (n8n version 3). Output only the JSON.”, then click the empty canvas and press <b>Ctrl+V</b>). Then check every node. The n8n side of Step 5 also has a prompt: the first one in prompts.md, Step 5.</p></div><pre class="code"><span class="h">PROMPT · PROMPTS.MD</span>Write a system prompt for a VOICE phone assistant called Tolu for Mama Put Kitchen, a food shop in Wuse 2, Abuja.
+It speaks on calls, so: short sentences, one question at a time, prices in words ("two thousand five hundred naira"),
+never read more than 4 items. It must call the get_menu tool for any menu, price or opening-hours question.
+It repeats the order and total, asks for the caller's name and says the shop will confirm on WhatsApp.
+It says it is an AI if asked. Complaints and allergies: apologise, the manager will call back today.
+Also write a friendly first message under 25 words.</pre>
+<h3>Bonus: design your own agent</h3>
+    <div class="grid3"><div class="card" ><h4>Night report</h4><p>A Schedule trigger at 9pm: count today's orders and write a summary.</p></div><div class="card" ><h4>Follow-up</h4><p>An agent that writes a thank-you message for every new order.</p></div><div class="card" ><h4>Stock keeper</h4><p>A stock table and an agent that warns when rice is running low.</p></div></div>
+    <p><b>Recipe:</b> 1) workflow or agent? 2) which trigger? 3) which tables and tools? 4) write the system message with rules, 5) test with 3 real messages. Build it with a prompt from <code>prompts.md</code>, then check every node.</p>
+<section class="part"><span class="num">PART 4</span><h1>Files: data tables, agent instructions, code</h1><p class="intro">From the day13 starter folder. Workflows tested on n8n 3.4.1 on 2 December 2026.</p><div class="bar"></div></section>
+<h3>Starter folder</h3>
+    <table><thead><tr><th>File</th><th>Use</th></tr></thead><tbody><tr><td><code>workflows/step1-catering-form.json</code></td><td>Step 1 · Form → data table</td></tr><tr><td><code>workflows/step2-personal-assistant.json</code></td><td>Step 2 · Ada</td></tr><tr><td><code>workflows/step3-sales-agent.json</code></td><td>Step 3 · Tolu (public chat)</td></tr><tr><td><code>workflows/step4-receptionist.json</code></td><td>Step 4 · Amara</td></tr><tr><td><code>workflows/step5-voice-tools.json</code></td><td>Step 5 · webhooks for Vapi (menu + order)</td></tr><tr><td><code>agent-instructions.md</code></td><td>Every system message, to copy by hand</td></tr><tr><td><code>prompts.md</code></td><td>Build-with-AI prompts for every step</td></tr><tr><td><code>data-tables.md</code></td><td>The 4 tables and their columns</td></tr><tr><td><code>menu.json</code></td><td>Same menu as all week</td></tr></tbody></table>
+    <p>After importing a workflow: pick your Gemini credential in the chat model node. The Data table nodes find your tables by name.</p>
+<pre class="code"><span class="h">STEP 5 · CODE NODE “BUILD MENU ANSWER”</span>// The same menu as menu.json. Change prices here.
+const shop = {
+  "name": "Mama Put Kitchen",
+  "area": "Wuse 2, Abuja",
+  "hours": "8am to 9pm, Monday to Saturday. Closed on Sunday.",
+  "whatsapp": "0800-000-0000",
+  "payment": "Transfer or cash on delivery",
+  "delivery_fee": 1000,
+  "delivery_area": "Within Wuse"
+};
+const menu = [
+  {
+    "name": "Jollof rice",
+    "price": 2500,
+    "available": true
+  },
+  {
+    "name": "Fried rice",
+    "price": 2500,
+    "available": true
+  },
+  {
+    "name": "Chicken",
+    "price": 1500,
+    "available": true
+  },
+  {
+    "name": "Plantain (dodo)",
+    "price": 700,
+    "available": true
+  },
+  {
+    "name": "Moi moi",
+    "price": 800,
+    "available": false
+  },
+  {
+    "name": "Bottled water",
+    "price": 300,
+    "available": true
+  }
+];
+
+const available = menu.filter(i =&gt; i.available).map(i =&gt; `${i.name}: ${i.price} naira`);
+const soldOut = menu.filter(i =&gt; !i.available).map(i =&gt; i.name);
+
+return [{ json: {
+  shop: shop.name,
+  hours: shop.hours,
+  delivery: `${shop.delivery_fee} naira, ${shop.delivery_area}`,
+  payment: shop.payment,
+  menu: available.join('; '),
+  sold_out_today: soldOut.length ? soldOut.join(', ') : 'nothing',
+} }];</pre>
+<pre class="code"><span class="h">PROMPT · EXPLAIN A WORKFLOW</span>Explain this n8n workflow to a beginner. Go node by node, one sentence each, then tell me what to test.
+[paste JSON]</pre>
+<pre class="code"><span class="h">PROMPT · FIX AN ERROR</span>My n8n workflow shows this error in the "[node name]" node: [paste error].
+The node is set up like this: [describe or paste JSON]. What does the error mean and how do I fix it? Step by step, simple words.</pre>
+<pre class="code"><span class="h">PROMPT · IMPROVE AN AGENT</span>Here is my AI agent's system message: [paste]. In my test, the agent [what it did wrong].
+Rewrite the system message so it [what it should do]. Keep everything else the same.</pre>
+<section class="part"><span class="num">PART 5</span><h1>Troubleshooting</h1><p class="intro">The most common problems today, and the fix.</p><div class="bar"></div></section>
+<table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td>The Gemini node has a red warning</td><td>Pick (or create) your <b>Google Gemini</b> credential and paste your key from aistudio.google.com.</td></tr><tr><td>“The resource you are requesting could not be found” / model error</td><td>Check the model name: <code>models/gemini-flash-latest</code>. Pick another Flash model from the list if it changed.</td></tr><tr><td>Error 429 / quota exceeded</td><td>The free Gemini tier has a per-minute limit. Wait a minute, send fewer messages.</td></tr><tr><td>Data table node: table not found</td><td>The table name must match exactly (lower case): enquiries, tasks, orders, bookings. Or pick it from the list.</td></tr><tr><td>The agent says it saved, but the table is empty</td><td>Open the Logs: did it call the tool? Make the rule stronger: “Never say saved unless the tool worked.” Check every column uses the sparkle (model defines).</td></tr><tr><td>Wrong total</td><td>Check the agent used the Calculator (Logs). Add “Use the Calculator tool for every total” to the system message.</td></tr><tr><td>Pasting AI JSON on the canvas does nothing</td><td>The AI wrote invalid JSON or added text around it. Ask: “Output only valid n8n workflow JSON.” Click the empty canvas first.</td></tr><tr><td>The public chat link says not found</td><td>Turn on Make Chat Publicly Available and click <b>Publish</b>.</td></tr><tr><td>Vapi says the tool failed / 404</td><td>Use the <b>Production URL</b> and Publish the n8n workflow. Open the URL in your browser to test it.</td></tr><tr><td>Vapi gets no menu data</td><td>The webhook must respond with the <b>Respond to Webhook</b> node and JSON (the ready-made file does this).</td></tr><tr><td>“You have reached your execution limit”</td><td>The trial has 1,000 executions. Unpublish public chats; test with fewer messages.</td></tr></tbody></table>
+<section class="part"><span class="num">PART 6</span><h1>Check your understanding & homework</h1><p class="intro">Ten quick questions, then the homework.</p><div class="bar"></div></section>
+<div class="check"><div class="q"><b>n8n is…</b><div class="opts"><span>A. A visual tool to connect apps and AI into workflows</span><span>B. A phone brand</span><span>C. A programming language</span><span>D. A video app</span></div></div><div class="q"><b>What starts a workflow?</b><div class="opts"><span>A. A trigger</span><span>B. A credential</span><span>C. A sticky note</span><span>D. The Logs panel</span></div></div><div class="q"><b>Saving every form in a table, the same way every time, is best as…</b><div class="opts"><span>A. An automation (workflow)</span><span>B. An AI agent</span><span>C. A voice call</span><span>D. A spreadsheet formula</span></div></div><div class="q"><b>Which three helpers plug into the AI Agent node?</b><div class="opts"><span>A. Chat model, memory, tools</span><span>B. Mouse, keyboard, screen</span><span>C. Form, email, PDF</span><span>D. Host, client, server</span></div></div><div class="q"><b>Where does the agent's job description go?</b><div class="opts"><span>A. The system message (Options)</span><span>B. The node name</span><span>C. The credential</span><span>D. The data table</span></div></div><div class="q"><b>Every message in an n8n chat uses…</b><div class="opts"><span>A. One execution</span><span>B. Nothing</span><span>C. One gigabyte</span><span>D. One credential</span></div></div><div class="q"><b>A Test URL works…</b><div class="opts"><span>A. Only while n8n is listening (Execute)</span><span>B. Forever</span><span>C. Only on Sunday</span><span>D. Only on phones</span></div></div><div class="q"><b>Vapi does three things in a call:</b><div class="opts"><span>A. Listen, think, speak</span><span>B. Print, scan, fax</span><span>C. Buy, sell, pay</span><span>D. Draw, paint, save</span></div></div><div class="q"><b>How does Tolu's voice get the real menu?</b><div class="opts"><span>A. It calls a tool: an n8n webhook</span><span>B. It guesses</span><span>C. It reads your mind</span><span>D. From the phone's contacts</span></div></div><div class="q"><b>You built a step with AI. What next?</b><div class="opts"><span>A. Open every node, pick your credential and tables, test and read the Logs</span><span>B. Nothing, AI is always right</span><span>C. Delete it</span><span>D. Publish it without testing</span></div></div></div>
+<div class="answers"><b>Answer key: </b><b>1</b> A · <b>2</b> A · <b>3</b> A · <b>4</b> A · <b>5</b> A · <b>6</b> A · <b>7</b> A · <b>8</b> A · <b>9</b> A · <b>10</b> A</div>
+<h3>Homework</h3>
+    <table><thead><tr><th>#</th><th>Task</th><th>Hand in</th></tr></thead><tbody><tr><td>1</td><td>Finish Steps 1–5. Download each workflow (<b>…</b> → <b>Download</b>) and take screenshots of the chats, tables and the Vapi call log</td><td>Your week-04 PR, folder week-04/day13</td></tr><tr><td>2</td><td><b>Agent for a real business:</b> an assistant, sales or receptionist agent for a business near you, with 1 data table, at least 2 tools and clear rules</td><td>week-04/homework/ (scored /10)</td></tr><tr><td>3</td><td><b>Build one with AI:</b> build any step with a prompt from prompts.md, then write 3 things the AI got wrong and how you fixed them</td><td>week-04/day13/README.md</td></tr><tr><td>4</td><td>Explain it: automation vs AI agent in 5 sentences, for a business owner</td><td>week-04/day13/README.md</td></tr></tbody></table>
+    <div class="box key"><div class="t">Before your trial ends</div><p>Your n8n trial lasts 14 days. Download every workflow before it ends. Exported workflows contain credential <i>names</i>, not your keys, but check you never typed a key into a node. Unpublish public chats and webhooks today.</p></div>
+    <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h35v35H0z"/><path stroke="#272727" d="M1 1.5h7m1 0h1m2 0h1m1 0h1m2 0h4m1 0h1m1 0h1m2 0h7M1 2.5h1m5 0h1m1 0h4m1 0h1m2 0h3m2 0h1m1 0h1m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h2m1 0h2m4 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h3m3 0h4m1 0h2m5 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m3 0h1m2 0h2m4 0h3m2 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h6m3 0h3m1 0h1m3 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m1 0h1m1 0h1m2 0h4m1 0h1M1 9.5h1m1 0h2m1 0h3m3 0h1m2 0h1m1 0h6m4 0h1m2 0h1m1 0h2M1 10.5h2m1 0h3m2 0h2m1 0h2m3 0h1m2 0h2m1 0h2m2 0h2m1 0h2m1 0h1M1 11.5h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m2 0h2m1 0h10m1 0h2M1 12.5h3m10 0h3m6 0h1m1 0h1m1 0h2m1 0h1m1 0h1M5 13.5h4m3 0h2m4 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1M2 14.5h2m4 0h1m5 0h1m2 0h2m1 0h1m4 0h1m2 0h1m1 0h3M1 15.5h1m1 0h2m1 0h2m1 0h3m4 0h2m2 0h4m1 0h1m1 0h1m3 0h1M3 16.5h4m1 0h2m2 0h4m1 0h1m2 0h4m2 0h2m1 0h3M1 17.5h4m1 0h2m2 0h1m1 0h1m1 0h3m2 0h2m1 0h3m1 0h2m1 0h3M2 18.5h2m1 0h1m4 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h1M2 19.5h6m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h4m1 0h2M1 20.5h2m1 0h2m2 0h1m4 0h3m1 0h3m4 0h1m1 0h1m2 0h1M1 21.5h2m3 0h2m1 0h2m1 0h2m1 0h1m1 0h6m1 0h1m5 0h2m1 0h1M1 22.5h1m1 0h2m1 0h1m1 0h4m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1M3 23.5h1m3 0h2m1 0h4m1 0h1m1 0h3m2 0h1m1 0h4m1 0h1m2 0h2M2 24.5h1m2 0h1m4 0h1m1 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m1 0h2M1 25.5h1m2 0h1m2 0h1m4 0h2m2 0h3m1 0h1m2 0h7m3 0h1M9 26.5h1m1 0h3m2 0h2m2 0h1m4 0h1m3 0h2M1 27.5h7m1 0h1m1 0h1m8 0h1m3 0h2m1 0h1m1 0h1M1 28.5h1m5 0h1m1 0h5m1 0h1m4 0h6m3 0h4M1 29.5h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h1m3 0h9m1 0h1M1 30.5h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h2m1 0h1m2 0h1m3 0h1m1 0h1m1 0h1m2 0h1M1 31.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m5 0h6m1 0h2M1 32.5h1m5 0h1m2 0h1m1 0h2m4 0h3m2 0h3m1 0h3m3 0h1M1 33.5h7m1 0h3m1 0h2m3 0h5m1 0h1m1 0h2m1 0h3"/></svg>
+<div><b>Day 13 Quiz</b><br>Scan or open <b>t4y-discovery-quest.clintjeez.workers.dev/?s=day13</b>. Play the Warm-up at the start of class and the rest at the end. Nothing is timed.</div></div>
+<section class="part"><span class="num">PART 7</span><h1>Glossary, resources & notes</h1><p class="intro">Words from today, and where to learn more.</p><div class="bar"></div></section>
+<dl class="gloss"><div><dt>n8n</dt><dd>A visual tool to build workflows that connect apps and AI.</dd></div><div><dt>Workflow</dt><dd>Connected nodes that do a job together.</dd></div><div><dt>Node</dt><dd>One block in a workflow that does one thing.</dd></div><div><dt>Trigger</dt><dd>The node that starts a workflow: a form, a chat message, a schedule, a webhook.</dd></div><div><dt>Execution</dt><dd>One run of a workflow.</dd></div><div><dt>Credential</dt><dd>A key or login saved safely in n8n.</dd></div><div><dt>Data table</dt><dd>A simple table inside n8n to save data between runs.</dd></div><div><dt>AI Agent node</dt><dd>The n8n node that uses a chat model, memory and tools to do a job.</dd></div><div><dt>System message</dt><dd>The agent's job description and rules.</dd></div><div><dt>Webhook</dt><dd>A web address that starts a workflow when something calls it.</dd></div><div><dt>Publish</dt><dd>Make a workflow live, so its chat, form or webhook works for everyone.</dd></div><div><dt>Vapi</dt><dd>A platform for voice agents: listen, think, speak.</dd></div><div><dt>Transcript</dt><dd>The written words of a call.</dd></div><div><dt>n8n Assistant</dt><dd>The AI inside n8n that can build and fix workflows from a chat.</dd></div></dl>
+<h3>Resources</h3>
+    <table><thead><tr><th>Link</th><th>What it is</th></tr></thead><tbody><tr><td><a href="https://docs.n8n.io">docs.n8n.io</a></td><td>Official n8n documentation</td></tr><tr><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">AI Agent node</a></td><td>n8n docs</td></tr><tr><td><a href="https://docs.n8n.io/data/data-tables/">Data tables</a></td><td>n8n docs</td></tr><tr><td><a href="https://docs.n8n.io/build/manage-workflows/export-and-import/">Export and import workflows</a></td><td>n8n docs</td></tr><tr><td><a href="https://docs.vapi.ai">docs.vapi.ai</a></td><td>Official Vapi documentation</td></tr><tr><td><a href="https://docs.vapi.ai/tools/integrations/n8n">Vapi + n8n</a></td><td>Official integration guide</td></tr><tr><td><a href="https://www.youtube.com/watch?v=e3OV3LnrS7o">n8n course by Nate Herk</a></td><td>YouTube (free)</td></tr><tr><td><a href="https://www.youtube.com/@nateherk">youtube.com/@nateherk</a></td><td>More n8n agent builds (free)</td></tr></tbody></table>
+    <h3>My notes</h3><div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></body></html>

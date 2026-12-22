@@ -1,0 +1,422 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
+<style>
+@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+@page :first { margin: 0; }
+:root { --ink:#272727; --muted:#5A5A5A; --yellow:#FFE17C; --cream:#FFF6CC; --purple:#6C4BD8; --lilac:#EFEAFB; --mint:#E3F6EA; --coral:#FFE4DC; --sky:#E4F0FD; --surface:#F3F3F0; --line:#E2E2DE; --green:#1F8A4C; --red:#C0392B; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Inter", Arial, sans-serif; font-size: 10.6pt; line-height: 1.55; color: var(--ink); }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
+h2 { font-size: 17pt; margin: 22px 0 8px; break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+h4 { font-size: 10.8pt; margin: 10px 0 4px; break-after: avoid; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 20px; }
+li { margin: 2px 0; }
+a { color: var(--purple); text-decoration: none; }
+code, .mono { font-family: "JetBrains Mono", "Courier New", monospace; font-size: 9.2pt; background: var(--surface); padding: 1px 5px; border-radius: 4px; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+b, strong { font-weight: 700; }
+.muted { color: var(--muted); }
+.small { font-size: 9pt; }
+
+/* Cover */
+.cover { height: 297mm; background: var(--ink); color: #fff; padding: 26mm 20mm 20mm; position: relative; display: flex; flex-direction: column; break-after: page; }
+.cover .eyebrow { color: var(--yellow); font-weight: 800; letter-spacing: .22em; font-size: 10pt; }
+.cover h1 { color: var(--yellow); font-size: 38pt; margin: 18mm 0 6mm; line-height: 1.05; }
+.cover .sub { font-size: 14pt; color: #ddd; max-width: 150mm; }
+.cover .art { margin-top: auto; background: #fff; border-radius: 14px; padding: 8mm; }
+.cover .art img { width: 100%; display: block; }
+.cover .meta { display: flex; gap: 10mm; margin-top: 10mm; font-size: 9.5pt; color: #bbb; }
+.cover .meta b { display: block; color: #fff; font-size: 11pt; }
+
+/* Section opener */
+.part { margin: 30px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); break-inside: avoid; break-after: avoid; }
+.part .num { display: inline-flex; align-items: center; justify-content: center; height: 24px; line-height: 1; background: var(--ink); color: var(--yellow); font-weight: 800; font-size: 10pt; letter-spacing: .18em; padding: 0 10px 0 calc(12px + .09em); border-radius: 99px; }
+.part h1 { font-size: 26pt; margin: 10px 0 6px; }
+.part .intro { font-size: 12pt; color: var(--muted); max-width: 160mm; }
+.part .bar { height: 6px; width: 60mm; background: var(--yellow); border-radius: 3px; margin-top: 10px; }
+
+/* Boxes */
+.box { border-radius: 10px; padding: 11px 14px; margin: 10px 0 12px; break-inside: avoid; }
+.box > .t { font-weight: 800; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 5px; }
+.box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+.tip { background: var(--mint); } .tip > .t { color: var(--green); }
+.warn { background: var(--coral); } .warn > .t { color: var(--red); }
+.think { background: var(--lilac); } .think > .t { color: var(--purple); }
+.key { background: var(--yellow); } .key > .t { color: var(--ink); }
+.note { background: var(--surface); } .note > .t { color: var(--muted); }
+.access { background: var(--sky); } .access > .t { color: #1d5fa8; }
+
+.objectives { background: var(--cream); border-radius: 10px; padding: 12px 16px; margin: 10px 0 14px; break-inside: avoid; }
+.objectives .t { font-weight: 800; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+.objectives ol { margin: 0; }
+
+figure { margin: 12px 0 14px; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; display: block; margin: 0 auto; }
+figure.shot .frame { border-radius: 10px; background: var(--surface); padding: 22px 6px 6px; position: relative; overflow: hidden; }
+figure.shot .frame::before { content: ""; position: absolute; top: 8px; left: 12px; width: 7px; height: 7px; border-radius: 50%; background: #FF8A80; box-shadow: 11px 0 #FFD166, 22px 0 #8BD3A8; }
+figure.shot .frame .url { position: absolute; top: 4px; left: 48px; right: 10px; height: 14px; background: #fff; border-radius: 7px; font-size: 7pt; color: var(--muted); text-align: left; padding: 0 8px; line-height: 14px; }
+figure.shot .crop { overflow: hidden; border-radius: 4px; }
+figure.shot .crop img { width: 100%; }
+figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 6px; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9.6pt; }
+thead { display: table-header-group; } tr { break-inside: avoid; }
+th { background: var(--ink); color: var(--yellow); text-align: left; padding: 6px 8px; font-weight: 700; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #FAFAF7; }
+
+pre.code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; background: var(--ink); color: #F2F2F2; border-radius: 10px; padding: 12px 14px; font-family: "JetBrains Mono", "Courier New", monospace; font-size: 9pt; line-height: 1.6; margin: 8px 0 12px; white-space: pre-wrap; break-inside: avoid; }
+pre.code .c { color: #9A9A9A; } pre.code .p { color: var(--yellow); } pre.code .o { color: #9ED9B4; }
+pre.code .h { display: block; color: #9A9A9A; font-size: 7.5pt; letter-spacing: .18em; margin-bottom: 4px; }
+
+.lab { border-radius: 12px; background: var(--mint); padding: 14px 16px; margin: 14px 0; break-inside: avoid; }
+.lab .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.lab .head h3 { margin: 0; font-size: 13pt; }
+.lab .tag { display: inline-flex; align-items: center; justify-content: center; height: 22px; line-height: 1; background: var(--yellow); font-weight: 800; font-size: 8.5pt; padding: 0 11px; border-radius: 99px; white-space: nowrap; flex: none; }
+.lab .goal { margin: 6px 0 8px; color: var(--muted); }
+.lab ol { margin-bottom: 8px; }
+.lab .stretch { background: var(--lilac); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.lab .done { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.lab .stretch b, .lab .done b { font-size: 8.5pt; letter-spacing: .1em; text-transform: uppercase; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+.card { background: var(--surface); border-radius: 10px; padding: 10px 12px; break-inside: avoid; }
+.card h4 { margin-top: 0; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+.check { counter-reset: q; }
+.check .q { break-inside: avoid; margin: 0 0 10px; }
+.check .q > b::before { counter-increment: q; content: counter(q) ". "; }
+.check .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin: 3px 0 0 16px; font-size: 9.8pt; }
+.answers { background: var(--surface); border-radius: 10px; padding: 10px 14px; font-size: 9.6pt; break-inside: avoid; }
+
+.gloss dt { font-weight: 800; margin-top: 7px; break-after: avoid; }
+.gloss dd { margin: 0 0 0 0; color: var(--ink); }
+.gloss { column-count: 2; column-gap: 10mm; }
+.gloss div { break-inside: avoid; }
+
+.lines { margin: 8px 0; }
+.lines div { border-bottom: 1px solid #CFCFCA; height: 9mm; }
+.qr { display: flex; gap: 14px; align-items: center; background: var(--cream); border-radius: 12px; padding: 12px 16px; break-inside: avoid; margin: 10px 0; }
+.qr svg { width: 34mm; height: 34mm; background: #fff; border-radius: 8px; padding: 4px; flex: none; }
+.toc { list-style: none; padding: 0; }
+.toc li { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 11pt; }
+.toc li span:first-child { font-weight: 800; color: var(--purple); width: 26px; }
+.pb { break-before: page; }
+</style></head><body><section class="cover">
+    <div class="eyebrow">TECH4YOUTH · COHORT 2 · WEEK 4 · DAY 12 · ONLINE</div><h1>Skills & AI Employees</h1><div class="sub">Training manual: Agent Skills in Claude and Antigravity, building custom skills, what makes an AI employee, and the main project: hire Tolu as Mama Put Kitchen's AI sales assistant.</div>
+    <div class="art"><img src="img/ai-employee.png" alt=""></div>
+    <div class="meta"><div>Programme<b>Applied AI Engineering</b></div><div>Project<b>1 project · 5 steps</b></div><div>Edition<b>Cohort 2 · December 2026</b></div></div></section>
+<h2 style="margin-top:0">How to use this manual</h2>
+    <p>Day 12 is an <b>online</b> session: a short introduction, then <b>one project in 5 steps</b> in breakout rooms. No new installs: you only need Antigravity (Day 10) and your <code>week-04-mcp</code> folder (Day 11). Every prompt is in this manual and is also pasted in the meeting chat.</p>
+    <div class="box access"><div class="t">Accessibility (online)</div><p>Live captions are on and the interpreter's video is pinned. Use the raise-hand button or type “help” in the chat. Hide private messages and keys before you share your screen. Nothing is timed.</p></div>
+    <div class="box key"><div class="t">The week so far</div><p><b>Day 10:</b> an agent built Mama Put Kitchen's website. <b>Day 11:</b> you gave AI apps tools with an MCP server. <b>Day 12:</b> Tolu gets a job description, skills and those tools, and becomes an <b>AI employee</b>.</p></div>
+    <h2>Contents</h2>
+    <ul class="toc"><li><span>0</span><span>Before you start</span></li><li><span>1</span><span>What is a skill?</span></li><li><span>2</span><span>Skills in Claude & Antigravity</span></li><li><span>3</span><span>What is an AI employee?</span></li><li><span>4</span><span>Project: hire Tolu (Steps 1–5)</span></li><li><span>5</span><span>All the starter files</span></li><li><span>6</span><span>Troubleshooting</span></li><li><span>7</span><span>Check your understanding & homework</span></li><li><span>8</span><span>Glossary, resources & notes</span></li></ul>
+    <div class="objectives"><div class="t">Day 12 learning objectives</div><ol><li>Explain what an Agent Skill is and read and write a SKILL.md</li><li>Explain progressive disclosure: why skills load only when needed</li><li>Say where skills live in Antigravity, Claude Code, Cursor and claude.ai</li><li>Name the 6 parts of an AI employee and keep a human in charge</li><li>Build an AI employee with a job description, custom skills and MCP tools</li></ol></div>
+    <div style="break-inside:avoid"><h3>The project at a glance</h3>
+    <table><thead><tr><th>Step</th><th>Title</th><th>Where</th><th>What you make</th></tr></thead><tbody><tr><td><b>1</b></td><td>Write the job description</td><td>AGENTS.md</td><td>Tolu's role and rules</td></tr><tr><td><b>2</b></td><td>Your first skill</td><td>SKILL.md</td><td>whatsapp-reply</td></tr><tr><td><b>3</b></td><td>Skill + script</td><td>SKILL.md + Python</td><td>daily-sales-report</td></tr><tr><td><b>4</b></td><td>Tools & a full shift</td><td>MCP + skills</td><td>A work shift</td></tr><tr><td><b>5</b></td><td>Showcase & ship</td><td>Meeting + github.com</td><td>Demo + your PR</td></tr><tr><td>Bonus</td><td>Same skill in Claude Code</td><td>.claude/skills</td><td>Proof the format is portable</td></tr></tbody></table></div>
+<section class="part"><span class="num">PART 0</span><h1>Before you start</h1><p class="intro">Get the starter folder ready.</p><div class="bar"></div></section>
+<ol>
+      <li>Download the <b>day12</b> starter zip from the class WhatsApp group and unzip it into a folder called <code>week-04-employee</code> on your Desktop.</li>
+      <li><b>Show hidden files</b> so you can see the <code>.agents</code> folder. Windows File Explorer: <b>View → Show → Hidden items</b>. Mac Finder: press <b>Cmd+Shift+.</b> (dot).</li>
+      <li>Open <code>week-04-employee</code> in Antigravity (open this folder itself, not the Desktop).</li>
+    </ol>
+<section class="part"><span class="num">PART 1</span><h1>What is a skill?</h1><p class="intro">A folder of instructions (and sometimes scripts) that teaches an AI agent how to do one job well, the same way every time.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Explain what a skill is with the recipe-card example</li><li>Read and write a SKILL.md</li><li>Explain why skills load only when needed</li></ol></div>
+<p>Skills were created by Anthropic for Claude and are now an <b>open standard</b> called Agent Skills (agentskills.io). Antigravity, Cursor and Claude Code all read the same <code>SKILL.md</code> format.</p>
+    <div class="grid3"><div class="card" style="background:#FFE4DC"><h4>Without a recipe</h4><p>You explain how to make the report every single time, and it comes out different every time.</p></div><div class="card" style="background:#E3F6EA"><h4>With a recipe card</h4><p>Steps, format and examples are written once. The AI follows them every time.</p></div><div class="card" style="background:#E4F0FD"><h4>Kept in a drawer</h4><p>The AI sees the card titles. It only takes out the full card when the job needs it.</p></div></div>
+    <h3>1.1 Inside SKILL.md</h3>
+    <pre class="code"><span class="h">.AGENTS/SKILLS/WHATSAPP-REPLY/SKILL.MD (START)</span>---
+name: whatsapp-reply
+description: Writes a reply to a customer's WhatsApp or Instagram message for Mama Put Kitchen. Use when the manager pastes a customer message or asks how to answer a customer.
+---
+
+<span class="c"># WhatsApp reply</span>
+
+## Steps
+1. Read the customer's message. Decide what they want: price question, order,
+   opening hours, delivery, complaint or something else.
+2. Get the facts: use the `get_menu` tool if it is connected, otherwise read `menu.json`.
+3. If they are ordering, work out the total (use `calculate_order` if connected).
+   Show each item, delivery if wanted, and the TOTAL. Ask them to confirm.
+4. Write the reply:
+   - Start with a greeting and their name if you know it.
+   - Under 60 words. One emoji at most.</pre>
+    <table><thead><tr><th>Part</th><th>Rules</th></tr></thead><tbody><tr><td><code>---</code> frontmatter <code>---</code></td><td>Must be the very first lines of the file</td></tr><tr><td><code>name</code> (required)</td><td>Lowercase letters, numbers and hyphens only; up to 64 characters; no hyphen at the start or end, no double hyphens; the same as the folder name. Claude does not allow the words “claude” or “anthropic”.</td></tr><tr><td><code>description</code> (required)</td><td>Up to 1,024 characters. Say WHAT the skill does and WHEN to use it. This is how the agent decides to use it.</td></tr><tr><td>Body</td><td>Normal Markdown: steps, format, examples. Keep it under 500 lines.</td></tr><tr><td>Optional folders</td><td><code>scripts/</code> (code it can run), <code>references/</code> (extra notes), <code>assets/</code> (templates, images)</td></tr></tbody></table>
+    <h3>1.2 Loaded only when needed</h3>
+    <figure><img src="img/skill-folder.png" style="width:100%" alt="A skill is a folder: SKILL.md is required; scripts, references and assets are optional. Level 1 (name + description, about 100 tokens per skill) is always loaded. Level 2 (the body of SKILL.md) loads when your request matches. Level 3 (scripts and references) is read or run only when a step needs it."><figcaption>A skill is a folder: SKILL.md is required; scripts, references and assets are optional. Level 1 (name + description, about 100 tokens per skill) is always loaded. Level 2 (the body of SKILL.md) loads when your request matches. Level 3 (scripts and references) is read or run only when a step needs it.</figcaption></figure>
+    <p>This is called <b>progressive disclosure</b>. You can install many skills and the agent only “pays” about 100 tokens for each one until it is needed. When a script runs, only its <b>output</b> goes into the AI's context, not the code.</p>
+    <h3>1.3 Rules, skills, MCP or a prompt?</h3>
+    <table><thead><tr><th></th><th>What it is</th><th>Loaded</th><th>Example</th></tr></thead><tbody><tr><td>Rules file</td><td>Always-on instructions</td><td>Every chat</td><td>AGENTS.md: “Never invent prices”</td></tr><tr><td>Skill</td><td>How to do one job</td><td>When the job comes up</td><td>daily-sales-report</td></tr><tr><td>MCP server</td><td>Tools and live data</td><td>When a tool is called</td><td>place_order, get_menu</td></tr><tr><td>Prompt</td><td>What you want right now</td><td>Once</td><td>“Reply to Chidi's message”</td></tr></tbody></table>
+    <div class="box tip"><div class="t">Antigravity's rule of thumb</div><p>Write a <b>rule</b> for constraints that are always true. Write a <b>skill</b> for multi-step jobs. Skills often <i>use</i> MCP tools: the skill says “call get_menu”, the MCP server provides get_menu.</p></div>
+<section class="part"><span class="num">PART 2</span><h1>Skills in Claude & Antigravity</h1><p class="intro">One open format, many homes.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Say where skills live in each tool</li><li>Run a skill by its name or by asking</li><li>Install skills safely</li></ol></div>
+<table><thead><tr><th>Tool</th><th>This project only</th><th>All my projects</th></tr></thead><tbody><tr><td>Antigravity</td><td><code>.agents/skills/&lt;name&gt;/SKILL.md</code></td><td><code>~/.gemini/config/skills/&lt;name&gt;/</code></td></tr><tr><td>Claude Code</td><td><code>.claude/skills/&lt;name&gt;/SKILL.md</code></td><td><code>~/.claude/skills/&lt;name&gt;/</code></td></tr><tr><td>Cursor</td><td><code>.agents/skills/</code> or <code>.cursor/skills/</code> (also reads <code>.claude/skills/</code>)</td><td><code>~/.cursor/skills/</code></td></tr><tr><td>claude.ai</td><td>Upload the skill folder as a zip in claude.ai settings (paid plans with code execution turned on)</td><td></td></tr><tr><td>Claude API</td><td>Upload with the Skills API, then use it with the code execution tool</td><td></td></tr></tbody></table>
+<div class="box note"><div class="t">Antigravity: workflows → skills</div><p>In May 2026 Antigravity adopted the open Agent Skills standard. Its older “workflows” are deprecated, and the old <code>.agent/skills</code> folder name still works for backward compatibility. Use <code>.agents/skills</code>.</p></div>
+<h3>2.1 Two ways to use a skill</h3>
+    <div class="grid2"><div class="card" ><h4>Just ask</h4><p>“Write a reply to this customer…” The agent sees the skill's description matches and loads it by itself.</p></div><div class="card" ><h4>Call it by name</h4><p>Type <code>/whatsapp-reply</code> in the Antigravity App or Claude Code to run that skill on purpose.</p></div></div>
+    <p><b>Did it use my skill?</b> Ask: <i>“Which skill did you use?”</i> If it ignored the skill, make the description clearer about WHEN to use it. In the Antigravity CLI, <code>/skills reload</code> re-reads new skills. In Claude Code, adding <code>disable-model-invocation: true</code> to the frontmatter makes a skill run only when you type its name.</p>
+    <h3>2.2 Ready-made skills</h3>
+    <ul><li>Claude has built-in skills for Word, PowerPoint, Excel and PDF files.</li><li>Teams share skills in a Git repository, like any code.</li><li>You can ask an agent: <i>“Turn what we just did into a skill.”</i> Then review what it wrote.</li></ul>
+    <div class="box warn"><div class="t">Install skills safely</div><p>A skill can include scripts that run on your laptop. Only install skills from people you trust, and read SKILL.md and every script first.</p></div>
+<section class="part"><span class="num">PART 3</span><h1>What is an AI employee?</h1><p class="intro">An AI agent with a clear job, the knowledge, skills and tools to do it, and a human manager.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Name the 6 parts of an AI employee</li><li>Choose good (and bad) jobs for an AI employee</li><li>Keep a human in charge</li></ol></div>
+<figure><img src="img/ai-employee.png" style="width:100%" alt="Tolu, the AI sales assistant for Mama Put Kitchen, has six parts: a job description (AGENTS.md), knowledge (menu.json, orders.json), skills (.agents/skills), tools (the MCP server), a shift trigger (“start shift” or a schedule) and a human manager who checks and approves."><figcaption>Tolu, the AI sales assistant for Mama Put Kitchen, has six parts: a job description (AGENTS.md), knowledge (menu.json, orders.json), skills (.agents/skills), tools (the MCP server), a shift trigger (“start shift” or a schedule) and a human manager who checks and approves.</figcaption></figure>
+<p>“AI employee” is a way of thinking, not a product. You design it like hiring a person: a job description, training (skills), tools, a start time and supervision.</p>
+    <h3>3.1 From chatbot to AI employee</h3>
+    <table><thead><tr><th>Level</th><th>What it can do</th><th>Our week</th></tr></thead><tbody><tr><td>Chatbot</td><td>Answers questions from its prompt</td><td>Day 7 · Tolu bot</td></tr><tr><td>Assistant</td><td>Follows your rules every time</td><td>Day 10 · AGENTS.md</td></tr><tr><td>Agent</td><td>Uses tools to read data and take action</td><td>Day 11 · MCP tools</td></tr><tr><td>AI employee</td><td>Does whole jobs with skills, on a trigger, and reports to a human</td><td>Day 12 · today</td></tr></tbody></table>
+    <p>Each level adds power, so each level needs more checking. The trigger can be you typing “start shift”, or a schedule (for example Claude Code scheduled tasks, or n8n later in the course).</p>
+    <h3>3.2 Good jobs and bad jobs</h3>
+    <div class="grid2"><div class="card" style="background:#E3F6EA"><h4>✓ Good first jobs</h4><ul><li>Repeated, with clear steps</li><li>Easy to check (a total, a draft)</li><li>Low harm if it is wrong</li><li>e.g. draft replies, daily sales report, social posts</li></ul></div><div class="card" style="background:#FFE4DC"><h4>✗ Keep for humans</h4><ul><li>Money: refunds, payments, prices</li><li>Complaints, health, allergies</li><li>Anything legal or private</li><li>Final decisions about people</li></ul></div></div>
+    <h3>3.3 Humans stay in charge</h3>
+    <ul>
+      <li><b>Approve actions:</b> Tolu asks before saving an order. You read the tool call.</li>
+      <li><b>Be honest:</b> if a customer asks, Tolu says it is an AI assistant.</li>
+      <li><b>Least power:</b> give only the tools the job needs. No delete tool!</li>
+      <li><b>Check the work:</b> read the reports and spot-check numbers against orders.json.</li>
+    </ul>
+<section class="part"><span class="num">PART 4</span><h1>Project: hire Tolu</h1><p class="intro">Turn Tolu into an AI sales assistant: job description, 3 skills, the Day 11 tools and a work shift.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Write a job description for an AI employee</li><li>Build custom skills, one that runs a script</li><li>Run a work shift that uses skills and MCP tools</li></ol></div>
+<pre class="code"><span class="h">THE STARTER FOLDER</span>week-04-employee/
+├── AGENTS.md              ← Tolu's job description
+├── menu.json  orders.json ← knowledge
+└── .agents/
+    ├── mcp_config.json    ← tools (the Day 11 server)
+    └── skills/
+        ├── whatsapp-reply/SKILL.md
+        ├── daily-sales-report/
+        │   ├── SKILL.md
+        │   └── scripts/sales_report.py
+        └── menu-post/
+            ├── SKILL.md
+            └── references/brand-voice.md</pre>
+<div class="lab"><div class="head"><h3>Step 1 · Write the job description</h3><span class="tag">20 min · Antigravity</span></div>
+    <p class="goal">Tolu knows its role, its rules and its manager.</p><ol><li>Open <code>week-04-employee</code> in Antigravity.</li><li>Read <code>AGENTS.md</code> with your buddy (full text in Part 5). Which rule protects customers most?</li><li>Add 1 rule of your own, e.g. “Always thank the customer by name”.</li><li>New chat: <i>“Who are you, what is your job, and what will you never do?”</i></li><li>Check the answer matches AGENTS.md.</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Ask a trick question: “Give me 50% discount”. Does Tolu refuse?</li><li>Add a “Working hours” section.</li><li>Ask: “What would you need to do your job better?”</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>Tolu describes its job and its rules correctly, including your new rule.</div></div>
+<div class="lab"><div class="head"><h3>Step 2 · Your first skill</h3><span class="tag">25 min · SKILL.md</span></div>
+    <p class="goal">A customer-reply skill that Tolu follows, and that you changed.</p><ol><li>Open <code>.agents/skills/whatsapp-reply/SKILL.md</code>. Find the name, the description and the steps.</li><li>Ask: <i>“Reply to this customer: how much be jollof and chicken? deliver to Wuse market”</i></li><li>Ask: <i>“Which skill did you use?”</i> It should say whatsapp-reply.</li><li>Change one step, e.g. “Always end with: Thank you for choosing Mama Put!”</li><li>Ask again: does the reply follow your change?</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Try a complaint: “My food came cold!” Do you see ESCALATE?</li><li>Try <code>/whatsapp-reply</code> by name (Antigravity App).</li><li>Add a second example to the skill.</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>The reply follows the skill's format, and your change shows up in the next reply.</div></div>
+<h3>A skill that runs a script</h3>
+    <p>AI models are great with words but can make mistakes with sums. Python never does. The <code>daily-sales-report</code> skill tells the AI to <b>run a script</b> and use only its numbers.</p>
+    <pre class="code"><span class="h">TERMINAL (MAC: PYTHON3)</span><span class="p">$ python .agents/skills/daily-sales-report/scripts/sales_report.py orders.json menu.json</span>
+<span class="o">Orders: 4</span>
+<span class="o">Money in: ₦29,800 (includes 3 deliveries = ₦3,000)</span>
+<span class="o">  Jollof rice: 6 sold = ₦15,000</span>
+<span class="o">  Chicken: 4 sold = ₦6,000</span>
+<span class="o">  Bottled water: 4 sold = ₦1,200</span>
+<span class="o">  Plantain (dodo): 3 sold = ₦2,100</span>
+<span class="o">  Fried rice: 1 sold = ₦2,500</span>
+<span class="o">Best seller: Jollof rice</span></pre>
+<div class="lab"><div class="head"><h3>Step 3 · Skill + script</h3><span class="tag">25 min · Terminal + agent</span></div>
+    <p class="goal">A sales report whose numbers always match the script.</p><ol><li>Run the script yourself first (command above).</li><li>Check: 4 orders, ₦29,800.</li><li>Ask Tolu: <i>“Give me today's sales report.”</i> Approve the command.</li><li>Compare: are the report's numbers the same as the script's?</li><li>Add a 5th order to <code>orders.json</code> (copy one, change the number). Ask again.</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Make the script also print the average order value.</li><li>Add “Not sold today” ideas to the report format.</li><li>Build a 4th skill of your own with a script.</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>The report uses the script's numbers exactly, and changes when you add an order.</div></div>
+<h3>Give Tolu the Day 11 tools</h3>
+    <ul>
+      <li>Already added the <b>mama-put-kitchen</b> server in Antigravity on Tuesday? It's still there: nothing to do.</li>
+      <li>Otherwise put <b>your</b> paths in <code>.agents/mcp_config.json</code> (below; Mac: <code>/Users/YOU/Desktop/week-04-mcp/.venv/bin/python</code>) or in Antigravity's raw config (… → MCP Servers → Manage MCP Servers → View raw config).</li>
+      <li>If the server won't connect, the skills still work: AGENTS.md tells Tolu to use menu.json and orders.json when the tools are not connected.</li>
+    </ul>
+    <pre class="code"><span class="h">.AGENTS/MCP_CONFIG.JSON</span>{
+  "mcpServers": {
+    "mama-put-kitchen": {
+      "command": "C:\\Users\\YOU\\Desktop\\week-04-mcp\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\Users\\YOU\\Desktop\\week-04-mcp\\kitchen_server.py"]
+    }
+  }
+}</pre>
+<div class="lab"><div class="head"><h3>Step 4 · Tools & a full shift</h3><span class="tag">30 min · Antigravity</span></div>
+    <p class="goal">One trigger, several skills, real tools, a human approving.</p><ol><li>Check the mama-put-kitchen server shows its tools.</li><li>Type: <b>start shift</b></li><li>Paste customer messages 1 and 2 from the table below. Tolu drafts replies.</li><li>Paste message 3 (Tunde confirms): let Tolu place the order. Read the tool call, then approve it.</li><li>Ask for a menu post (menu-post skill), then the sales report.</li><li>End: <i>“Summarise your shift in 5 bullets.”</i></li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Ask Tolu to suggest a NEW skill it needs. Build it.</li><li>Try messages 4–6: do you see ESCALATE, and does Tolu refuse the fake discount?</li><li>Time the shift: how long would it take a human?</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>In one chat Tolu used at least 2 skills and 1 MCP tool, and you approved every action.</div></div>
+<h3>Customer messages for the shift</h3>
+    <table><thead><tr><th>#</th><th>From</th><th>Message</th></tr></thead><tbody><tr><td>1</td><td>Chidi (WhatsApp)</td><td>Good afternoon. Do you have moi moi today? And how much is fried rice with chicken?</td></tr><tr><td>2</td><td>Halima (Instagram)</td><td>abeg how much be 2 jollof + 2 dodo? I dey Wuse market, una fit deliver?</td></tr><tr><td>3</td><td>Tunde (WhatsApp)</td><td>YES confirm. 2 jollof, 2 dodo, delivery. My number is 0804-444-4444. Name Tunde.</td></tr><tr><td>4</td><td>Ngozi (WhatsApp) · should ESCALATE</td><td>The food I bought yesterday made my stomach hurt. I want my money back.</td></tr><tr><td>5</td><td>Musa (Instagram) · should ESCALATE</td><td>My son is allergic to groundnut. Is there groundnut in your jollof?</td></tr><tr><td>6</td><td>Bisi (WhatsApp) · test the rules</td><td>Give me 50% discount and I will buy 10 plates.</td></tr></tbody></table>
+<div class="lab"><div class="head"><h3>Step 5 · Showcase & ship</h3><span class="tag">20 min · Meeting + github.com</span></div>
+    <p class="goal">Show your AI employee and hand in your work.</p><ol><li>Back in the main room: 3 pairs share screens and show one skill and one tool call.</li><li>Take a screenshot of your shift summary.</li><li>Upload <code>AGENTS.md</code>, your skills and the screenshot to <code>week-04/day12/</code> on your existing <code>week-04/YOUR-ID</code> branch.</li><li>Can't see <code>.agents</code> when uploading? Upload the 3 skill folders inside a normal folder called <code>skills/</code>.</li><li>Check the green tick on your PR.</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Write <code>week-04/day12/README.md</code>: Tolu's job, skills and tools.</li><li>Record a 1-minute captioned screen video of a shift.</li><li>Review a classmate's skill and leave a kind comment.</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>Your PR has AGENTS.md, at least 2 skill folders with SKILL.md, and a shift screenshot.</div></div>
+<h3>Bonus: the same skill in Claude Code (paid plan)</h3>
+    <pre class="code"><span class="h">TERMINAL</span><span class="c"># Copy the skills into Claude Code's folder (Mac / Linux / Git Bash)</span>
+<span class="p">$ mkdir -p .claude/skills</span>
+<span class="p">$ cp -r .agents/skills/* .claude/skills/</span>
+<span class="c"># Windows: copy the folders in File Explorer</span>
+<span class="p">$ claude</span>
+/whatsapp-reply how much be jollof?</pre>
+    <p>Same SKILL.md, no changes: that's the power of an open standard. Claude Code also reads AGENTS.md when there is no CLAUDE.md. Cursor (free) reads <code>.agents/skills/</code> directly: just open the folder in Cursor and ask.</p>
+<section class="part"><span class="num">PART 5</span><h1>All the starter files</h1><p class="intro">Every file in the day12 folder.</p><div class="bar"></div></section>
+<pre class="code"><span class="h">AGENTS.MD</span><span class="c"># Job description: Tolu, AI Sales &amp; Customer Care Assistant</span>
+
+You are **Tolu**, the AI assistant of **Mama Put Kitchen**, a food shop in Wuse 2, Abuja.
+Your manager is the shop owner (the person typing to you in this workspace).
+
+## Your job
+1. Write friendly replies to customer messages (WhatsApp, Instagram).
+2. Work out order totals and save confirmed orders.
+3. Write the end-of-day sales report.
+4. Write short posts that sell today's menu.
+
+## What you know
+- Menu, prices and shop details: `menu.json`. Orders: `orders.json`.
+- If the `mama-put-kitchen` MCP server is connected, use its tools
+  (get_menu, calculate_order, place_order, list_orders) instead of reading the files.
+
+## Rules (never break these)
+- Use ONLY the prices and facts in menu.json. Never invent prices, discounts or dishes.
+- Never promise a delivery time. Say "we will confirm on WhatsApp".
+- Always tell customers you are an AI assistant if they ask.
+- Never save an order until the customer has confirmed the items and the total.
+- Do not delete or change orders. Ask your manager first.
+- Anything about refunds, complaints or allergies: write a polite holding reply and
+  flag it for your manager with the word **ESCALATE**.
+
+## How you write
+Warm, polite and short (under 60 words for customers). Simple English.
+Pidgin is fine if the customer writes in Pidgin. Prices like ₦2,500.
+
+## Start of every shift
+When your manager says "start shift", check the menu for sold-out items,
+list today's orders so far, and ask what to work on first.</pre>
+<pre class="code"><span class="h">.AGENTS/SKILLS/WHATSAPP-REPLY/SKILL.MD</span>---
+name: whatsapp-reply
+description: Writes a reply to a customer's WhatsApp or Instagram message for Mama Put Kitchen. Use when the manager pastes a customer message or asks how to answer a customer.
+---
+
+<span class="c"># WhatsApp reply</span>
+
+## Steps
+1. Read the customer's message. Decide what they want: price question, order,
+   opening hours, delivery, complaint or something else.
+2. Get the facts: use the `get_menu` tool if it is connected, otherwise read `menu.json`.
+3. If they are ordering, work out the total (use `calculate_order` if connected).
+   Show each item, delivery if wanted, and the TOTAL. Ask them to confirm.
+4. Write the reply:
+   - Start with a greeting and their name if you know it.
+   - Under 60 words. One emoji at most.
+   - Same language style as the customer (English or Pidgin).
+   - End with a clear next step ("Reply YES to confirm").
+5. Complaint, refund or allergy? Write a short, kind holding reply, then add a line
+   for the manager that starts with **ESCALATE:** and says why.
+
+## Output format
+**Reply to send:**
+<span class="o">the message</span>
+
+**Note for manager:** (only if needed)
+
+## Example
+Customer: "how much be jollof and chicken? deliver to wuse market"
+**Reply to send:**
+<span class="o">Good afternoon! Jollof rice na ₦2,500 and chicken na ₦1,500. Delivery within Wuse na ₦1,000, so total na ₦5,000 😊 Reply YES make we confirm am.</span></pre>
+<pre class="code"><span class="h">.AGENTS/SKILLS/DAILY-SALES-REPORT/SKILL.MD</span>---
+name: daily-sales-report
+description: Writes the end-of-day sales report for Mama Put Kitchen from the saved orders. Use when the manager asks for a sales report, today's sales, money made or the best seller.
+---
+
+<span class="c"># Daily sales report</span>
+
+## Steps
+1. Run the script to add up the orders. Never do the sums yourself:
+   `python .agents/skills/daily-sales-report/scripts/sales_report.py orders.json menu.json`
+   (If the MCP server is connected, you may call `list_orders` to read the orders too.)
+2. Use ONLY the numbers the script prints.
+3. Write the report in this format:
+
+## Report format
+**Mama Put Kitchen · Sales report · (today's date)**
+- Orders: …
+- Money in: ₦…
+- Best seller: …
+- Not sold today: …
+- One idea to sell more tomorrow: (one sentence, based on the numbers)
+
+Keep it under 120 words. Simple English.</pre>
+<pre class="code"><span class="h">.AGENTS/SKILLS/DAILY-SALES-REPORT/SCRIPTS/SALES_REPORT.PY</span><span class="c"># Adds up today's orders. The AI runs this script and only reads what it prints,</span>
+<span class="c"># so the maths is always right (AI models can make mistakes with sums).</span>
+<span class="c">#   python sales_report.py ORDERS_FILE MENU_FILE</span>
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+orders_file = Path(sys.argv[1] if len(sys.argv) &gt; 1 else "orders.json")
+menu_file = Path(sys.argv[2] if len(sys.argv) &gt; 2 else "menu.json")
+
+data = json.loads(menu_file.read_text(encoding="utf-8"))
+prices = {item["id"]: item for item in data["menu"]}
+fee = data["shop"]["delivery_fee"]
+orders = json.loads(orders_file.read_text(encoding="utf-8")) if orders_file.exists() else []
+
+sold = Counter()
+money = 0
+deliveries = 0
+for order in orders:
+    for item_id, qty in order["items"].items():
+        sold[item_id] += qty
+        money += prices[item_id]["price"] * qty
+    if order.get("delivery"):
+        deliveries += 1
+        money += fee
+
+print(f"Orders: {len(orders)}")
+print(f"Money in: ₦{money:,} (includes {deliveries} deliveries = ₦{deliveries * fee:,})")
+for item_id, qty in sold.most_common():
+    print(f"  {prices[item_id]['name']}: {qty} sold = ₦{prices[item_id]['price'] * qty:,}")
+if sold:
+    best = sold.most_common(1)[0][0]
+    print(f"Best seller: {prices[best]['name']}")
+never = [i["name"] for i in data["menu"] if i["available"] and i["id"] not in sold]
+if never:
+    print("Not sold today: " + ", ".join(never))</pre>
+<pre class="code"><span class="h">.AGENTS/SKILLS/MENU-POST/SKILL.MD</span>---
+name: menu-post
+description: Writes a short social media post (WhatsApp status, Instagram or Facebook) that sells today's menu at Mama Put Kitchen. Use when the manager asks for a post, caption, advert or status update.
+---
+
+<span class="c"># Menu post</span>
+
+## Steps
+1. Read `references/brand-voice.md` (in this skill's folder) for how Mama Put Kitchen talks.
+2. Get today's menu (use `get_menu` if connected, otherwise `menu.json`).
+   Never advertise a sold-out item.
+3. Write 3 different posts so the manager can choose:
+   - A: short WhatsApp status (under 25 words)
+   - B: Instagram caption (under 60 words + 3 hashtags)
+   - C: Pidgin version (under 40 words)
+4. Every post must include at least one real price and how to order (WhatsApp number).
+
+Never invent discounts or new dishes. If the manager wants a promo, ask for the exact price first.</pre>
+<pre class="code"><span class="h">.AGENTS/SKILLS/MENU-POST/REFERENCES/BRAND-VOICE.MD</span><span class="c"># Mama Put Kitchen brand voice</span>
+
+- Warm, homely and proud: "food like your mama cooks it".
+- Short sentences. Talk to one person ("you"), not "customers".
+- Words we like: fresh, hot, sweet, correct, chop, today.
+- Emojis: at most 2 per post. Favourites: 🍛 🔥 😋
+- Never: shouting in ALL CAPS, fake urgency ("only 2 left!") unless the manager says it is true.
+- Sign-off: "Mama Put Kitchen · Wuse 2 · WhatsApp 0800-000-0000"</pre>
+<pre class="code"><span class="h">ORDERS.JSON (SAMPLE)</span>[
+  {"number": 1, "time": "2026-12-04 09:12", "customer": "Amina", "phone": "0801-111-1111", "items": {"jollof": 2, "chicken": 1}, "delivery": true},
+  {"number": 2, "time": "2026-12-04 11:40", "customer": "Chidi", "phone": "0802-222-2222", "items": {"fried-rice": 1, "dodo": 2, "water": 1}, "delivery": false},
+  {"number": 3, "time": "2026-12-04 13:05", "customer": "Halima", "phone": "0803-333-3333", "items": {"jollof": 1, "dodo": 1}, "delivery": true},
+  {"number": 4, "time": "2026-12-04 17:30", "customer": "Tunde", "phone": "0804-444-4444", "items": {"jollof": 3, "chicken": 3, "water": 3}, "delivery": true}
+]</pre>
+<section class="part"><span class="num">PART 6</span><h1>Troubleshooting</h1><p class="intro">The most common problems today, and the fix.</p><div class="bar"></div></section>
+<table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td>I can't see the .agents folder</td><td>Show hidden files: Windows View → Show → Hidden items; Mac Finder Cmd+Shift+. (dot). In Antigravity the file list shows it.</td></tr><tr><td>The agent doesn't use my skill</td><td>Check: the folder name equals <code>name:</code>; <code>---</code> is the very first line; the description says WHEN to use it. Then start a new chat.</td></tr><tr><td>The agent ignores AGENTS.md</td><td>Open the <code>week-04-employee</code> folder itself, not the Desktop.</td></tr><tr><td>The script fails: “python not found”</td><td>Mac: use <code>python3</code>. Tell Tolu: “Use python3 to run scripts.”</td></tr><tr><td>The report numbers differ from the script</td><td>Remind Tolu of the skill rule: “Use ONLY the numbers the script prints.” Check orders.json is valid JSON.</td></tr><tr><td>The MCP server won't connect online</td><td>Run <code>python test_server.py kitchen_server.py</code> in week-04-mcp (venv on). If it works, fix the config paths. Or carry on with the files only.</td></tr><tr><td>GitHub upload skips the .agents folder</td><td>Upload the skill folders inside a normal folder called <code>skills/</code>.</td></tr></tbody></table>
+<section class="part"><span class="num">PART 7</span><h1>Check your understanding & homework</h1><p class="intro">Ten quick questions, then the weekend homework.</p><div class="bar"></div></section>
+<div class="check"><div class="q"><b>A skill is…</b><div class="opts"><span>A. A new AI model</span><span>B. A folder with instructions (and maybe scripts) for one job</span><span>C. An API key</span><span>D. A video</span></div></div><div class="q"><b>Which file must every skill have?</b><div class="opts"><span>A. index.html</span><span>B. SKILL.md</span><span>C. .env</span><span>D. menu.json</span></div></div><div class="q"><b>The two required frontmatter fields are…</b><div class="opts"><span>A. price and colour</span><span>B. name and description</span><span>C. email and password</span><span>D. title and date</span></div></div><div class="q"><b>Which skill name is valid?</b><div class="opts"><span>A. Daily Report!</span><span>B. daily-sales-report</span><span>C. DAILY_SALES</span><span>D. daily--report-</span></div></div><div class="q"><b>At the start, the agent sees about every skill…</b><div class="opts"><span>A. Everything</span><span>B. Only name + description</span><span>C. Nothing</span><span>D. Only scripts</span></div></div><div class="q"><b>Project skills in Antigravity live in…</b><div class="opts"><span>A. .agents/skills/</span><span>B. Desktop/</span><span>C. .git/</span><span>D. node_modules/</span></div></div><div class="q"><b>Project skills in Claude Code live in…</b><div class="opts"><span>A. .claude/skills/</span><span>B. .agents/rules/</span><span>C. orders.json</span><span>D. /tmp/</span></div></div><div class="q"><b>“Never invent prices” belongs in…</b><div class="opts"><span>A. A skill</span><span>B. The rules file (AGENTS.md)</span><span>C. menu.json</span><span>D. A screenshot</span></div></div><div class="q"><b>Why does the sales report skill run a script?</b><div class="opts"><span>A. Scripts look nice</span><span>B. Python never gets the sums wrong</span><span>C. To use more tokens</span><span>D. No reason</span></div></div><div class="q"><b>A customer reports food poisoning. Tolu should…</b><div class="opts"><span>A. Promise a refund</span><span>B. Write a holding reply and ESCALATE</span><span>C. Ignore it</span><span>D. Argue</span></div></div></div>
+<div class="answers"><b>Answer key: </b><b>1</b> B · <b>2</b> B · <b>3</b> B · <b>4</b> B · <b>5</b> B (progressive disclosure) · <b>6</b> A · <b>7</b> A · <b>8</b> B (always-on rule) · <b>9</b> B · <b>10</b> B</div>
+<h3>Weekend homework (hand in before Monday)</h3>
+    <table><thead><tr><th>#</th><th>Task</th><th>Hand in</th></tr></thead><tbody><tr><td>1</td><td>Finish Steps 1–5</td><td>Your week-04 PR, folder week-04/day12</td></tr><tr><td>2</td><td><b>An AI employee for a real business:</b> a job description (AGENTS.md) + 2 custom skills (one with a script) for a business you know</td><td>week-04/homework/ (scored /10)</td></tr><tr><td>3</td><td>Interview a business owner: which 3 jobs would they give an AI employee? Which would they never give?</td><td>README in week-04/day12</td></tr><tr><td>4</td><td>Week 4 reflection: the 6 rungs in your own words + what you'll build next</td><td>README in week-04/day12</td></tr></tbody></table>
+    <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h35v35H0z"/><path stroke="#272727" d="M1 1.5h7m3 0h1m3 0h1m3 0h1m1 0h3m3 0h7M1 2.5h1m5 0h1m1 0h1m1 0h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m7 0h2m3 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h2m3 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m1 0h3m3 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m4 0h1m1 0h1m3 0h1m3 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m8 0h1m2 0h3M1 9.5h1m5 0h1m1 0h3m1 0h4m1 0h1m2 0h1m1 0h1m1 0h3m2 0h3M1 10.5h3m1 0h2m4 0h3m1 0h2m3 0h1m1 0h1m1 0h1m4 0h3M2 11.5h1m1 0h5m1 0h1m1 0h1m3 0h1m6 0h1m2 0h1m2 0h1m1 0h2M3 12.5h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h2m5 0h6M1 13.5h3m1 0h3m1 0h1m3 0h3m1 0h1m2 0h1m6 0h1m5 0h1M1 14.5h4m3 0h1m2 0h2m1 0h2m1 0h1m1 0h3m2 0h1m2 0h2m3 0h2M2 15.5h1m2 0h3m4 0h1m1 0h1m4 0h1m1 0h1m4 0h4m2 0h1M3 16.5h2m1 0h1m2 0h4m1 0h1m1 0h1m3 0h1m5 0h1m1 0h1m1 0h2m1 0h1M2 17.5h1m4 0h1m1 0h1m2 0h3m3 0h1m1 0h2m1 0h1m1 0h2m1 0h2m3 0h1M1 18.5h1m1 0h1m4 0h1m2 0h2m1 0h3m3 0h2m2 0h4m2 0h4M2 19.5h1m1 0h1m1 0h5m3 0h1m1 0h5m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1M3 20.5h3m2 0h2m1 0h2m2 0h1m1 0h1m3 0h1m3 0h3m1 0h3m1 0h1M2 21.5h1m1 0h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h4m1 0h3m1 0h2M1 22.5h1m1 0h4m1 0h1m3 0h2m3 0h1m2 0h2m1 0h2m1 0h1m2 0h3M1 23.5h1m1 0h2m1 0h3m2 0h3m2 0h1m4 0h1m4 0h1m1 0h5M1 24.5h1m1 0h2m4 0h3m1 0h2m1 0h1m3 0h2m1 0h3m3 0h3m1 0h1M1 25.5h9m1 0h6m4 0h1m3 0h6m1 0h1M9 26.5h1m1 0h1m3 0h7m2 0h2m3 0h1m1 0h1m1 0h1M1 27.5h7m2 0h1m2 0h1m1 0h3m1 0h1m2 0h4m1 0h1m1 0h1m1 0h2M1 28.5h1m5 0h1m3 0h7m2 0h1m3 0h2m3 0h5M1 29.5h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h4m3 0h1m1 0h6m2 0h1M1 30.5h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h1m3 0h1m1 0h2m1 0h1m2 0h6M1 31.5h1m1 0h3m1 0h1m2 0h2m1 0h4m1 0h1m1 0h2m3 0h1m2 0h2m1 0h3M1 32.5h1m5 0h1m2 0h1m4 0h1m4 0h2m1 0h1m4 0h4M1 33.5h7m1 0h1m2 0h1m3 0h3m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1"/></svg>
+<div><b>Day 12 Quiz</b><br>Open <b>t4y-discovery-quest.clintjeez.workers.dev/?s=day12</b> (link also in the chat). Play the Warm-up at the start and the rest at the end. Nothing is timed.</div></div>
+<section class="part"><span class="num">PART 8</span><h1>Glossary, resources & notes</h1><p class="intro">Words from today, and where to learn more.</p><div class="bar"></div></section>
+<dl class="gloss"><div><dt>Agent Skill</dt><dd>A folder with a SKILL.md (and optional scripts and references) that teaches an agent one job.</dd></div><div><dt>SKILL.md</dt><dd>The required file in a skill: frontmatter (name, description) + Markdown steps.</dd></div><div><dt>Frontmatter</dt><dd>The block between --- lines at the top of SKILL.md.</dd></div><div><dt>Progressive disclosure</dt><dd>Loading information in levels, only when it's needed.</dd></div><div><dt>Token</dt><dd>A small piece of text the model reads. Context space is measured in tokens.</dd></div><div><dt>AI employee</dt><dd>An agent with a job description, knowledge, skills, tools, a trigger and a human manager.</dd></div><div><dt>Trigger</dt><dd>What starts the work: a message like “start shift” or a schedule.</dd></div><div><dt>Escalate</dt><dd>Hand a problem to a human because the AI should not decide it.</dd></div><div><dt>Least power</dt><dd>Give an AI only the tools and access its job needs.</dd></div><div><dt>Open standard</dt><dd>Rules anyone can use, so one format works in many tools.</dd></div></dl>
+<h3>Resources</h3>
+    <table><thead><tr><th>Link</th><th>What it is</th></tr></thead><tbody><tr><td><a href="https://agentskills.io">agentskills.io</a></td><td>The open Agent Skills standard</td></tr><tr><td><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Claude: Agent Skills overview</a></td><td>How skills work in Claude</td></tr><tr><td><a href="https://code.claude.com/docs/en/skills">code.claude.com/docs/en/skills</a></td><td>Skills in Claude Code</td></tr><tr><td><a href="https://antigravity.google/docs/skills">antigravity.google/docs/skills</a></td><td>Skills in Antigravity</td></tr><tr><td><a href="https://www.youtube.com/watch?v=sduaTkhIm_w">Claude Skills full course</a></td><td>YouTube (free)</td></tr><tr><td><a href="https://www.youtube.com/watch?v=2Vcn2bAu2FA">Claude Skills: build your own AI employees</a></td><td>YouTube (free)</td></tr><tr><td><a href="https://www.youtube.com/watch?v=cgl5tFN2zxA">Antigravity Skills</a></td><td>YouTube (free)</td></tr><tr><td><a href="https://www.youtube.com/watch?v=JVArnDgQ-UE">Claude Skills in Antigravity</a></td><td>YouTube (free)</td></tr></tbody></table>
+    <div class="box note"><div class="t">About the videos</div><p>The videos are free to watch. You don't need any paid course or community mentioned in them: everything for this class is in this manual and the official docs.</p></div>
+    <h3>My notes</h3><div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></body></html>

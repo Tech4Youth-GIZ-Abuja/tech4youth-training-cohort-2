@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mama Put Kitchen · Wuse 2, Abuja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Facilitator reference: one possible version 1 of the Day 10 project. Learners build their own with an AI agent. -->
+  <header class="hero">
+    <p class="eyebrow">Wuse 2 · Abuja</p>
+    <h1>Mama Put Kitchen</h1>
+    <p>Hot, tasty food, cooked fresh every day. Pick your food and send your order on WhatsApp.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="menu-title">
+      <h2 id="menu-title">Today's menu</h2>
+      <ul id="menu" class="menu"></ul>
+    </section>
+
+    <section class="basket" aria-labelledby="basket-title">
+      <h2 id="basket-title">Your order</h2>
+      <ul id="basket-items"></ul>
+      <label class="delivery"><input type="checkbox" id="delivery"><span>Delivery within Wuse (<span id="fee"></span>)</span></label>
+      <p class="total">Total: <strong id="total">₦0</strong></p>
+      <a id="order-btn" class="order-btn disabled" href="#" aria-disabled="true">Add some food first</a>
+    </section>
+
+    <section class="info" aria-labelledby="info-title">
+      <h2 id="info-title">Visit or call us</h2>
+      <p id="info"></p>
+    </section>
+  </main>
+
+  <footer>Made with an AI coding agent · Tech4Youth Cohort 2</footer>
+  <script src="script.js"></script>
+</body>
+</html>

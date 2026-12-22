@@ -1,0 +1,236 @@
+{
+  "name": "Step 5 · Tools for the voice agent",
+  "nodes": [
+    {
+      "id": "4d364391-9ae5-4c31-9915-93b19d0c7dbc",
+      "name": "Vapi asks for the menu",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "71b093c3-ec8b-48c3-899b-1e6fc1dfab7f",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "mama-put-menu",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "2136875a-f656-4a7a-8dcb-ac93f86660ed",
+      "name": "Build menu answer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// The same menu as menu.json. Change prices here.\nconst shop = {\n  \"name\": \"Mama Put Kitchen\",\n  \"area\": \"Wuse 2, Abuja\",\n  \"hours\": \"8am to 9pm, Monday to Saturday. Closed on Sunday.\",\n  \"whatsapp\": \"0800-000-0000\",\n  \"payment\": \"Transfer or cash on delivery\",\n  \"delivery_fee\": 1000,\n  \"delivery_area\": \"Within Wuse\"\n};\nconst menu = [\n  {\n    \"name\": \"Jollof rice\",\n    \"price\": 2500,\n    \"available\": true\n  },\n  {\n    \"name\": \"Fried rice\",\n    \"price\": 2500,\n    \"available\": true\n  },\n  {\n    \"name\": \"Chicken\",\n    \"price\": 1500,\n    \"available\": true\n  },\n  {\n    \"name\": \"Plantain (dodo)\",\n    \"price\": 700,\n    \"available\": true\n  },\n  {\n    \"name\": \"Moi moi\",\n    \"price\": 800,\n    \"available\": false\n  },\n  {\n    \"name\": \"Bottled water\",\n    \"price\": 300,\n    \"available\": true\n  }\n];\n\nconst available = menu.filter(i => i.available).map(i => `${i.name}: ${i.price} naira`);\nconst soldOut = menu.filter(i => !i.available).map(i => i.name);\n\nreturn [{ json: {\n  shop: shop.name,\n  hours: shop.hours,\n  delivery: `${shop.delivery_fee} naira, ${shop.delivery_area}`,\n  payment: shop.payment,\n  menu: available.join('; '),\n  sold_out_today: soldOut.length ? soldOut.join(', ') : 'nothing',\n} }];"
+      }
+    },
+    {
+      "id": "2c223a17-771e-465f-8da0-e40ea0cf5652",
+      "name": "Send menu to Vapi",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "0369499c-0718-4efa-a603-444c2601ead6",
+      "name": "Vapi sends an order",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        320
+      ],
+      "webhookId": "9c9b9b79-9efe-44e8-b716-055e93ab0634",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "mama-put-order",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "d9635866-5a56-41c7-acc0-ebd942b02555",
+      "name": "Save phone order",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        320
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "orders"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "customer": "={{ $json.body.customer }}",
+            "phone": "={{ $json.body.phone }}",
+            "items": "={{ $json.body.items }}",
+            "total": "={{ $json.body.total }}",
+            "delivery": "={{ $json.body.delivery }}",
+            "status": "phone"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "customer",
+              "displayName": "customer",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "items",
+              "displayName": "items",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "total",
+              "displayName": "total",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "delivery",
+              "displayName": "delivery",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7f8a9641-e102-4014-a445-2fc8f2603921",
+      "name": "Confirm to Vapi",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        480,
+        320
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ saved: true, message: 'Order saved. The shop will confirm on WhatsApp.' }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "11402568-234e-4645-9c6c-2ddb7c7aa666",
+      "name": "Note 1099",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -300
+      ],
+      "parameters": {
+        "content": "## Step 5 · Tools for Tolu's voice\n1. **Publish** this workflow.\n2. Open **Vapi asks for the menu** → Production URL → copy it.\n3. Paste it in your browser: you should see the menu as JSON.\n4. In Vapi, make an **API Request** tool (GET) with that URL.\nStretch: the order webhook (POST) saves phone orders in **orders**.",
+        "width": 640,
+        "height": 250,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "Vapi asks for the menu": {
+      "main": [
+        [
+          {
+            "node": "Build menu answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build menu answer": {
+      "main": [
+        [
+          {
+            "node": "Send menu to Vapi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Vapi sends an order": {
+      "main": [
+        [
+          {
+            "node": "Save phone order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save phone order": {
+      "main": [
+        [
+          {
+            "node": "Confirm to Vapi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

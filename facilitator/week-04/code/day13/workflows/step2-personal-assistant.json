@@ -1,0 +1,222 @@
+{
+  "name": "Step 2 · Ada, personal assistant",
+  "nodes": [
+    {
+      "id": "909518dc-dc23-416a-9829-98327b22b17e",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "f2326a96-a1f0-4742-9e9e-babbc28cf214",
+      "parameters": {
+        "options": {}
+      }
+    },
+    {
+      "id": "ad57c5e0-28ac-4e2a-aedb-054415395c10",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are Ada, the personal assistant of Mama, the owner of Mama Put Kitchen in Wuse 2, Abuja.\nToday is {{ $now.format('cccc d LLLL yyyy') }}.\n\nYour job: keep Mama's to-do list.\n- When Mama asks you to remember something, use the \"Add task\" tool. Save the task in a few words. Save the due date as YYYY-MM-DD if she gives one, otherwise leave it empty.\n- When Mama asks what she has to do, use the \"List tasks\" tool. Answer with a short numbered list, soonest first.\n- Never say a task is saved unless the tool worked.\n- Keep answers short, warm and simple. If something is not clear, ask ONE question."
+        }
+      }
+    },
+    {
+      "id": "ca3f0acc-dc2c-4470-9139-c36dd695dabb",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        120,
+        240
+      ],
+      "parameters": {
+        "modelName": "models/gemini-flash-latest",
+        "options": {
+          "temperature": 0.4
+        }
+      }
+    },
+    {
+      "id": "853f0b88-c07c-4a9b-934a-99af67d23447",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        300,
+        240
+      ],
+      "parameters": {
+        "contextWindowLength": 10
+      }
+    },
+    {
+      "id": "81ca0096-fdc3-40da-b18d-362e6be64dc2",
+      "name": "Add task",
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        240
+      ],
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Save a new task on Mama's to-do list.",
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "tasks"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "task": "={{ $fromAI('task', `The task in a few words, e.g. Buy 2 bags of rice`, 'string') }}",
+            "due": "={{ $fromAI('due', `Due date as YYYY-MM-DD, or empty if none`, 'string') }}",
+            "done": "={{ $fromAI('done', `Always false for a new task`, 'boolean') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "task",
+              "displayName": "task",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "due",
+              "displayName": "due",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "done",
+              "displayName": "done",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "cf51e0cb-dc2d-4b72-a75f-e2c3e26e7abf",
+      "name": "List tasks",
+      "type": "n8n-nodes-base.dataTableTool",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        240
+      ],
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Get every task on Mama's to-do list, with its due date and whether it is done.",
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "tasks"
+        },
+        "returnAll": true
+      }
+    },
+    {
+      "id": "237b5704-212b-4e71-8749-03db228ffa71",
+      "name": "Note 35fb",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -300
+      ],
+      "parameters": {
+        "content": "## Step 2 · Ada, the personal assistant\n## Before you run\nCreate the data table **tasks** first (Overview → Data tables). Column names must match day13/data-tables.md.\nThen connect your **Google Gemini** credential (your free key from Day 7).\nTry: *Remind me to buy rice on Friday* · *What do I need to do this week?*",
+        "width": 640,
+        "height": 250,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add task": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List tasks": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

@@ -1,0 +1,341 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=block" rel="stylesheet">
+<style>
+@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+@page :first { margin: 0; }
+:root { --ink:#272727; --muted:#5A5A5A; --yellow:#FFE17C; --cream:#FFF6CC; --purple:#6C4BD8; --lilac:#EFEAFB; --mint:#E3F6EA; --coral:#FFE4DC; --sky:#E4F0FD; --surface:#F3F3F0; --line:#E2E2DE; --green:#1F8A4C; --red:#C0392B; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Inter", Arial, sans-serif; font-size: 10.6pt; line-height: 1.55; color: var(--ink); }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
+h2 { font-size: 17pt; margin: 22px 0 8px; break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
+h4 { font-size: 10.8pt; margin: 10px 0 4px; break-after: avoid; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 20px; }
+li { margin: 2px 0; }
+a { color: var(--purple); text-decoration: none; }
+code, .mono { font-family: "JetBrains Mono", "Courier New", monospace; font-size: 9.2pt; background: var(--surface); padding: 1px 5px; border-radius: 4px; font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+b, strong { font-weight: 700; }
+.muted { color: var(--muted); }
+.small { font-size: 9pt; }
+
+/* Cover */
+.cover { height: 297mm; background: var(--ink); color: #fff; padding: 26mm 20mm 20mm; position: relative; display: flex; flex-direction: column; break-after: page; }
+.cover .eyebrow { color: var(--yellow); font-weight: 800; letter-spacing: .22em; font-size: 10pt; }
+.cover h1 { color: var(--yellow); font-size: 38pt; margin: 18mm 0 6mm; line-height: 1.05; }
+.cover .sub { font-size: 14pt; color: #ddd; max-width: 150mm; }
+.cover .art { margin-top: auto; background: #fff; border-radius: 14px; padding: 8mm; }
+.cover .art img { width: 100%; display: block; }
+.cover .meta { display: flex; gap: 10mm; margin-top: 10mm; font-size: 9.5pt; color: #bbb; }
+.cover .meta b { display: block; color: #fff; font-size: 11pt; }
+
+/* Section opener */
+.part { margin: 30px 0 14px; padding-top: 14px; border-top: 1px solid var(--line); break-inside: avoid; break-after: avoid; }
+.part .num { display: inline-flex; align-items: center; justify-content: center; height: 24px; line-height: 1; background: var(--ink); color: var(--yellow); font-weight: 800; font-size: 10pt; letter-spacing: .18em; padding: 0 10px 0 calc(12px + .09em); border-radius: 99px; }
+.part h1 { font-size: 26pt; margin: 10px 0 6px; }
+.part .intro { font-size: 12pt; color: var(--muted); max-width: 160mm; }
+.part .bar { height: 6px; width: 60mm; background: var(--yellow); border-radius: 3px; margin-top: 10px; }
+
+/* Boxes */
+.box { border-radius: 10px; padding: 11px 14px; margin: 10px 0 12px; break-inside: avoid; }
+.box > .t { font-weight: 800; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 5px; }
+.box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+.tip { background: var(--mint); } .tip > .t { color: var(--green); }
+.warn { background: var(--coral); } .warn > .t { color: var(--red); }
+.think { background: var(--lilac); } .think > .t { color: var(--purple); }
+.key { background: var(--yellow); } .key > .t { color: var(--ink); }
+.note { background: var(--surface); } .note > .t { color: var(--muted); }
+.access { background: var(--sky); } .access > .t { color: #1d5fa8; }
+
+.objectives { background: var(--cream); border-radius: 10px; padding: 12px 16px; margin: 10px 0 14px; break-inside: avoid; }
+.objectives .t { font-weight: 800; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+.objectives ol { margin: 0; }
+
+figure { margin: 12px 0 14px; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; display: block; margin: 0 auto; }
+figure.shot .frame { border-radius: 10px; background: var(--surface); padding: 22px 6px 6px; position: relative; overflow: hidden; }
+figure.shot .frame::before { content: ""; position: absolute; top: 8px; left: 12px; width: 7px; height: 7px; border-radius: 50%; background: #FF8A80; box-shadow: 11px 0 #FFD166, 22px 0 #8BD3A8; }
+figure.shot .frame .url { position: absolute; top: 4px; left: 48px; right: 10px; height: 14px; background: #fff; border-radius: 7px; font-size: 7pt; color: var(--muted); text-align: left; padding: 0 8px; line-height: 14px; }
+figure.shot .crop { overflow: hidden; border-radius: 4px; }
+figure.shot .crop img { width: 100%; }
+figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 6px; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9.6pt; }
+thead { display: table-header-group; } tr { break-inside: avoid; }
+th { background: var(--ink); color: var(--yellow); text-align: left; padding: 6px 8px; font-weight: 700; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #FAFAF7; }
+
+pre.code { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; background: var(--ink); color: #F2F2F2; border-radius: 10px; padding: 12px 14px; font-family: "JetBrains Mono", "Courier New", monospace; font-size: 9pt; line-height: 1.6; margin: 8px 0 12px; white-space: pre-wrap; break-inside: avoid; }
+pre.code .c { color: #9A9A9A; } pre.code .p { color: var(--yellow); } pre.code .o { color: #9ED9B4; }
+pre.code .h { display: block; color: #9A9A9A; font-size: 7.5pt; letter-spacing: .18em; margin-bottom: 4px; }
+
+.lab { border-radius: 12px; background: var(--mint); padding: 14px 16px; margin: 14px 0; break-inside: avoid; }
+.lab .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.lab .head h3 { margin: 0; font-size: 13pt; }
+.lab .tag { display: inline-flex; align-items: center; justify-content: center; height: 22px; line-height: 1; background: var(--yellow); font-weight: 800; font-size: 8.5pt; padding: 0 11px; border-radius: 99px; white-space: nowrap; flex: none; }
+.lab .goal { margin: 6px 0 8px; color: var(--muted); }
+.lab ol { margin-bottom: 8px; }
+.lab .stretch { background: var(--lilac); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.lab .done { background: #fff; border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.lab .stretch b, .lab .done b { font-size: 8.5pt; letter-spacing: .1em; text-transform: uppercase; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+.card { background: var(--surface); border-radius: 10px; padding: 10px 12px; break-inside: avoid; }
+.card h4 { margin-top: 0; }
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+.check { counter-reset: q; }
+.check .q { break-inside: avoid; margin: 0 0 10px; }
+.check .q > b::before { counter-increment: q; content: counter(q) ". "; }
+.check .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; margin: 3px 0 0 16px; font-size: 9.8pt; }
+.answers { background: var(--surface); border-radius: 10px; padding: 10px 14px; font-size: 9.6pt; break-inside: avoid; }
+
+.gloss dt { font-weight: 800; margin-top: 7px; break-after: avoid; }
+.gloss dd { margin: 0 0 0 0; color: var(--ink); }
+.gloss { column-count: 2; column-gap: 10mm; }
+.gloss div { break-inside: avoid; }
+
+.lines { margin: 8px 0; }
+.lines div { border-bottom: 1px solid #CFCFCA; height: 9mm; }
+.qr { display: flex; gap: 14px; align-items: center; background: var(--cream); border-radius: 12px; padding: 12px 16px; break-inside: avoid; margin: 10px 0; }
+.qr svg { width: 34mm; height: 34mm; background: #fff; border-radius: 8px; padding: 4px; flex: none; }
+.toc { list-style: none; padding: 0; }
+.toc li { display: flex; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 11pt; }
+.toc li span:first-child { font-weight: 800; color: var(--purple); width: 26px; }
+.pb { break-before: page; }
+</style></head><body><section class="cover">
+    <div class="eyebrow">TECH4YOUTH · COHORT 2 · WEEK 4 · DAY 10</div><h1>AI Coding Agents</h1><div class="sub">Training manual: Claude Code, Google Antigravity and Cursor, the agent loop, the beginner-to-advanced workflow, and the main project: build Mama Put Kitchen's website with an AI agent.</div>
+    <div class="art"><img src="img/agent-loop.png" alt=""></div>
+    <div class="meta"><div>Programme<b>Applied AI Engineering</b></div><div>Project<b>1 project · 5 steps</b></div><div>Edition<b>Cohort 2 · November 2026</b></div></div></section>
+<h2 style="margin-top:0">How to use this manual</h2>
+    <p>From Week 4 every class day has the same shape: <b>a short introduction</b>, then <b>one main project</b> split into 5 steps. Each step has an <b>Everyone track</b> (enough to pass) and a <b>Stretch challenge</b>. This manual has every step and every prompt, so you can follow along, catch up later or repeat the project at home.</p>
+    <div class="box access"><div class="t">Accessibility</div><p>Everything said in class is also written here and on the slides. Our sign interpreter is at the front. Stuck? Raise your hand and a helper comes to your desk. Nothing is timed.</p></div>
+    <div class="box key"><div class="t">This week's story: Mama Put Kitchen gets an AI team</div><p><b>Day 10 (Mon):</b> an AI agent builds the shop's website. <b>Day 11 (Tue):</b> we build an MCP server so any AI app can read the menu and save orders. <b>Day 12 (Fri, online):</b> we hire Tolu as an AI employee with custom skills. It's the same shop as your Day 7 Tolu bot, and the same <code>menu.json</code> all week.</p></div>
+    <h2>Contents</h2>
+    <ul class="toc"><li><span>0</span><span>Before you start</span></li><li><span>1</span><span>From chatbot to coding agent</span></li><li><span>2</span><span>The 3 tools: Claude Code, Antigravity & Cursor</span></li><li><span>3</span><span>The pro workflow (beginner → advanced)</span></li><li><span>4</span><span>Project: Mama Put Kitchen website (Steps 1–5)</span></li><li><span>5</span><span>Troubleshooting</span></li><li><span>6</span><span>Check your understanding & homework</span></li><li><span>7</span><span>Glossary, resources & notes</span></li></ul>
+    <div class="objectives"><div class="t">Day 10 learning objectives</div><ol><li>Tell autocomplete, chat and an AI agent apart, and explain the agent loop</li><li>Say what Claude Code, Antigravity and Cursor are good at, and which are free</li><li>Write a clear prompt and a rules file (AGENTS.md)</li><li>Plan first, build in small steps, review changes and commit with Git</li><li>Build and ship a real website with an AI agent from a client brief</li></ol></div>
+    <div style="break-inside:avoid"><h3>The project at a glance</h3>
+    <table><thead><tr><th>Step</th><th>Title</th><th>Where</th><th>What you make</th></tr></thead><tbody><tr><td><b>1</b></td><td>Set up the workspace</td><td>Antigravity</td><td>A project folder with AGENTS.md</td></tr><tr><td><b>2</b></td><td>Plan first</td><td>Agent (plan)</td><td>An approved plan</td></tr><tr><td><b>3</b></td><td>Build & preview</td><td>Agent + browser</td><td>Website version 1</td></tr><tr><td><b>4</b></td><td>Improve & fix</td><td>Agent + browser</td><td>2 upgrades and 1 bug fixed</td></tr><tr><td><b>5</b></td><td>Review & ship</td><td>github.com</td><td>Your site in your week-04 PR</td></tr><tr><td>Bonus</td><td>Same project, new tool</td><td>Cursor / Claude Code</td><td>A comparison of 2 agents</td></tr></tbody></table></div>
+<section class="part"><span class="num">PART 0</span><h1>Before you start</h1><p class="intro">What you need today.</p><div class="bar"></div></section>
+<table><thead><tr><th>You need</th><th>Check</th><th>If not</th></tr></thead><tbody><tr><td>A laptop with internet</td><td>You can open google.com</td><td>Pair with a buddy</td></tr><tr><td>A personal Google account</td><td>You can sign in to Gmail</td><td>Make one at accounts.google.com (school/work accounts may be blocked)</td></tr><tr><td>Google Antigravity</td><td>antigravity.google/download</td><td>Install it now (Part 2). Or use Cursor Free</td></tr><tr><td>Chrome or Edge</td><td>To preview your site</td><td>Any modern browser works</td></tr><tr><td>Your GitHub login</td><td>You can open the class repo</td><td>Ask a helper</td></tr><tr><td>The day10 starter files</td><td>AGENTS.md, PROJECT-BRIEF.md, menu.json, prompts.md</td><td>Download from the class WhatsApp group</td></tr></tbody></table>
+<section class="part"><span class="num">PART 1</span><h1>From chatbot to coding agent</h1><p class="intro">An AI that does not just answer: it reads your files, makes a plan, writes the code and checks it.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Tell autocomplete, chat and an agent apart</li><li>Explain the agent loop: read, plan, act, check</li><li>Say what YOU still do when an agent codes</li></ol></div>
+<h3>1.1 Three ways AI helps you code</h3>
+    <figure><img src="img/ai-help-levels.png" style="width:100%" alt="Autocomplete finishes the line you are typing. Chat answers questions and you copy and paste. An agent does the whole task while you plan and review. More power for the AI means more checking for you."><figcaption>Autocomplete finishes the line you are typing. Chat answers questions and you copy and paste. An agent does the whole task while you plan and review. More power for the AI means more checking for you.</figcaption></figure>
+    <p>On Day 2 we used <b>chat</b>: we asked Claude for code and pasted it. Today we use <b>agents</b>: the AI works inside our project folder.</p>
+    <h3>1.2 What makes it an agent?</h3>
+    <div class="grid2"><div class="card" ><h4>🧠 A model</h4><p>The brain (Gemini, Claude, GPT). It thinks and writes.</p></div><div class="card" ><h4>🛠️ Tools</h4><p>Hands: read files, edit files, run commands, open a browser.</p></div><div class="card" ><h4>🔁 A loop</h4><p>It keeps going: try, check the result, fix, until the task is done.</p></div><div class="card" ><h4>📄 Context</h4><p>What it knows right now: your files, your rules file, your messages.</p></div></div>
+    <h3>1.3 The agent loop</h3>
+    <figure><img src="img/agent-loop.png" style="width:88%" alt="The agent loop: 1 read files and rules, 2 plan the steps, 3 act by editing files and running commands, 4 check by testing and fixing, then repeat. You sit in the middle: you give the goal, approve and review, and you can stop it at any time."><figcaption>The agent loop: 1 read files and rules, 2 plan the steps, 3 act by editing files and running commands, 4 check by testing and fixing, then repeat. You sit in the middle: you give the goal, approve and review, and you can stop it at any time.</figcaption></figure>
+    <h3>1.4 You are still the engineer</h3>
+    <table><thead><tr><th>Your job</th><th>The agent's job</th></tr></thead><tbody><tr><td>Decide WHAT to build (the brief)</td><td>Type the code fast</td></tr><tr><td>Give context: files, rules, examples</td><td>Find files and read them</td></tr><tr><td>Read the plan before you approve it</td><td>Run commands and tests</td></tr><tr><td>Test in the browser: does it really work?</td><td>Explain code in simple words</td></tr><tr><td>Understand the code you hand in</td><td>Suggest ideas and fixes</td></tr><tr><td>Keep secrets out (keys, passwords)</td><td></td></tr></tbody></table>
+    <div class="box warn"><div class="t">Trust, but check</div><p>Agents make mistakes and sound very sure. Accepting everything without reading (sometimes called “vibe coding”) is fine for a toy. For real work you read, test and understand. Employers hire people who can check the AI's work.</p></div>
+<section class="part"><span class="num">PART 2</span><h1>The 3 tools: Claude Code, Antigravity & Cursor</h1><p class="intro">Same idea, different homes and prices. Learn the ideas, not the buttons: buttons change every month.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Name what each tool is good at</li><li>Know which ones are free and which are paid</li><li>Install Antigravity and open a project folder</li></ol></div>
+<table><thead><tr><th></th><th>Claude Code</th><th>Google Antigravity</th><th>Cursor</th></tr></thead><tbody><tr><td>Made by</td><td>Anthropic</td><td>Google</td><td>Anysphere</td></tr><tr><td>Looks like</td><td>Terminal, VS Code panel, desktop app, web</td><td>Desktop App and an IDE (editor) with an agent panel</td><td>A code editor built on VS Code</td></tr><tr><td>Free?</td><td><b>No.</b> Needs a paid Claude plan (Pro and up) or API credit</td><td><b>Yes.</b> Free plan with a weekly limit</td><td><b>Yes.</b> Free plan with limited agent requests</td></tr><tr><td>Plan first</td><td>Shift+Tab → plan mode, or <code>/plan</code></td><td>Planning → an Implementation Plan you can comment on</td><td>Shift+Tab in the chat box → Plan mode</td></tr><tr><td>Rules file</td><td>CLAUDE.md (or AGENTS.md)</td><td>AGENTS.md or GEMINI.md</td><td>AGENTS.md or .cursor/rules/*.mdc</td></tr><tr><td>Best for</td><td>Big, careful tasks</td><td>Free building and browser testing</td><td>Editing with AI beside you</td></tr></tbody></table>
+<div class="box note"><div class="t">Prices change often</div><p>Checked on 30 November 2026. Always check <b>antigravity.google/pricing</b>, <b>claude.com/pricing</b> and <b>cursor.com/pricing</b> before you pay for anything.</p></div>
+<h3>2.1 Set up Antigravity (our class tool)</h3>
+    <ol>
+      <li>Go to <b>antigravity.google/download</b> and download the version for Windows, Mac or Linux.</li>
+      <li>Install it and sign in with your <b>personal</b> Google account.</li>
+      <li>Make a folder called <code>week-04-site</code> on your Desktop and open it in Antigravity.</li>
+      <li>In the agent panel, ask: <i>“What can you do in this folder?”</i></li>
+    </ol>
+    <div class="grid2"><div class="card" ><h4>Antigravity IDE</h4><p>An editor like VS Code with an <b>agent panel</b> on the right (press <b>Ctrl+L</b>, or <b>Cmd+L</b> on Mac). Best for today.</p></div><div class="card" ><h4>Antigravity App</h4><p>A command centre to run and review many agents at once. Try it later.</p></div></div>
+    <h3>2.2 A quick tour of Antigravity</h3>
+    <table><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody><tr><td>Files</td><td>Your project's files on the left, like VS Code</td></tr><tr><td>Agent panel</td><td>Type tasks on the right. Pick the model under the message box</td></tr><tr><td>Artifacts</td><td>The agent shows its plan, the changes and a walkthrough. You can comment on them</td></tr><tr><td>Permissions</td><td>Request Review (always ask, safest), Default, Auto, Turbo (no limits: never on an important laptop)</td></tr><tr><td>Browser</td><td>It can open your site in a built-in browser to test it</td></tr><tr><td>Quota</td><td>The free plan has a weekly limit. Short, clear prompts save it</td></tr></tbody></table>
+    <h3>2.3 Option 2: Cursor (free plan)</h3>
+    <ol><li>Download from <b>cursor.com/download</b>, sign up (free) and open your folder.</li><li>Open the Agent: <b>Cmd+I</b> on Mac (Ctrl+I on Windows).</li><li>Press <b>Shift+Tab</b> in the chat box to switch to Plan mode.</li><li>Cursor reads AGENTS.md automatically.</li></ol>
+    <h3>2.4 Option 3: Claude Code (paid plan, facilitator demo)</h3>
+    <pre class="code"><span class="h">TERMINAL</span><span class="c"># Mac / Linux</span>
+<span class="p">$ curl -fsSL https://claude.ai/install.sh | bash</span>
+<span class="c"># Windows PowerShell</span>
+<span class="p">$ irm https://claude.ai/install.ps1 | iex</span>
+
+<span class="p">$ cd week-04-site</span>
+<span class="p">$ claude</span>
+<span class="c"># inside Claude Code:</span>
+/init      makes a CLAUDE.md about your project</pre>
+    <table><thead><tr><th>Type or press</th><th>What it does</th></tr></thead><tbody><tr><td><code>claude</code></td><td>Start Claude Code in the current folder</td></tr><tr><td><b>Shift+Tab</b></td><td>Switch mode: ask before edits → accept edits → plan mode</td></tr><tr><td><code>/init</code></td><td>Write a starter CLAUDE.md about your project</td></tr><tr><td><code>/plan add a basket</code></td><td>Plan only: reads files, changes nothing</td></tr><tr><td><b>Esc</b></td><td>Stop the agent right now</td></tr><tr><td><code>/clear</code> · <code>/compact</code></td><td>Start fresh · shrink a long chat to save context</td></tr><tr><td><code>/rewind</code></td><td>Go back to an earlier point (undo)</td></tr><tr><td><code>/mcp</code></td><td>See connected MCP servers (Day 11)</td></tr></tbody></table>
+    <div class="box tip"><div class="t">There's also a VS Code extension</div><p>In VS Code (or Cursor) open Extensions and search “Claude Code”. It still needs a paid Claude plan.</p></div>
+<section class="part"><span class="num">PART 3</span><h1>The pro workflow (beginner → advanced)</h1><p class="intro">Six habits that work in every tool. Today we climb rungs 1 to 4.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Write a clear prompt with a done-when</li><li>Write a rules file (AGENTS.md)</li><li>Plan first, build in small steps, review and commit</li></ol></div>
+<figure><img src="img/workflow-ladder.png" style="width:100%" alt="Six rungs from beginner to advanced: 1 clear prompt, 2 rules file, 3 plan first, 4 small steps with review and Git, 5 tools with MCP (Day 11), 6 skills, sub-agents and AI employees (Day 12)."><figcaption>Six rungs from beginner to advanced: 1 clear prompt, 2 rules file, 3 plan first, 4 small steps with review and Git, 5 tools with MCP (Day 11), 6 skills, sub-agents and AI employees (Day 12).</figcaption></figure>
+<h3>Rung 1 · A clear prompt</h3>
+    <div class="grid2"><div class="card" style="background:#FFE4DC"><h4>✗ Vague</h4><p><code>make me a website for a restaurant</code></p><p>The agent must guess: which food? which colours? which files? It guesses wrong.</p></div><div class="card" style="background:#E3F6EA"><h4>✓ Clear</h4><p><code>Build a one-page site for Mama Put Kitchen using menu.json. Show each dish and its price in ₦. Add + and − buttons and a total. Plain HTML, CSS, JS. Mobile first. Done when: I can double-click index.html and order 2 jollof.</code></p></div></div>
+    <div class="box key"><div class="t">The formula</div><p><b>Goal + context (files) + details + rules + “Done when…”</b>. The same prompting you learned on Day 2. “Done when” tells the agent when to stop and gives you a test.</p></div>
+    <h3>Rung 2 · A rules file the agent always reads</h3>
+    <p>A rules file holds instructions for every chat, so you never repeat yourself. Here is the starter <code>AGENTS.md</code>:</p>
+    <pre class="code"><span class="h">AGENTS.MD</span><span class="c"># Rules for any AI coding agent working in this folder</span>
+
+Antigravity, Cursor and Claude Code all read AGENTS.md (Claude Code reads it when there is no CLAUDE.md).
+
+## Project
+A one-page website for Mama Put Kitchen, a food shop in Wuse 2, Abuja.
+Read PROJECT-BRIEF.md before you start. The menu and shop details live in menu.json.
+
+## About me
+I am a beginner learning to code. Explain what you changed in short, simple English
+after every task, and tell me how to check it in the browser.
+
+## Tech rules
+- Plain HTML, CSS and JavaScript only. No frameworks, no npm, no build step.
+- Files: index.html, style.css, script.js. Keep the menu data in sync with menu.json.
+- The site must work when I double-click index.html (no server needed).
+- Mobile first. Buttons at least 44px tall. Text at least 16px. Good colour contrast.
+- Every image needs alt text. Use real &lt;button&gt; elements for buttons.
+- Prices are in naira and written like ₦2,500.
+
+## How to work
+- Make a short plan first and wait for me to approve it.
+- Change only what the task needs. Do not delete files without asking.
+- Never put passwords, API keys or phone numbers other than the shop's in the code.</pre>
+    <table><thead><tr><th>File</th><th>Read by</th></tr></thead><tbody><tr><td>AGENTS.md</td><td>Antigravity, Cursor, and Claude Code (when there is no CLAUDE.md)</td></tr><tr><td>CLAUDE.md</td><td>Claude Code</td></tr><tr><td>GEMINI.md</td><td>Antigravity</td></tr><tr><td>.cursor/rules/*.mdc</td><td>Cursor</td></tr></tbody></table>
+    <h3>Rung 3 · Plan first, then build</h3>
+    <ol><li>Ask for a PLAN only: <i>“Make a plan. Don't write code yet.”</i></li><li>Read it. Is anything missing or wrong? Comment on it.</li><li>Approve it, then let the agent build.</li><li>Compare the result with the plan.</li></ol>
+    <p>A mistake in the plan costs 10 seconds to fix. The same mistake in 300 lines of code costs an hour.</p>
+    <h3>Rung 4 · Small steps, review, commit</h3>
+    <div class="grid2"><div class="card" ><h4>One change at a time</h4><p>“Add the basket”, then “add delivery”. Not 10 features in one prompt.</p></div><div class="card" ><h4>Read every change</h4><p>Look at the diff (green = added, red = removed) before you click Accept.</p></div><div class="card" ><h4>Test it yourself</h4><p>Open the page. Click every button. Try a phone-size screen.</p></div><div class="card" ><h4>Commit when it works</h4><p>A Git commit is a save point. Broken later? Go back to it.</p></div></div>
+    <h3>Safety: the agent can run commands</h3>
+    <ul>
+      <li>Start in an <b>ask-first</b> mode (Antigravity: Request Review). Approve each command after reading it.</li>
+      <li>Open <b>only the project folder</b>, never your whole Desktop or Documents.</li>
+      <li><b>Never</b> paste API keys or passwords into the chat. Keys stay in <code>.env</code>.</li>
+      <li>Don't understand a command? Ask: <i>“What does this command do?”</i> before you click Run. Commands with <code>rm</code>, <code>del</code>, <code>format</code> or <code>sudo</code> deserve a second look.</li>
+    </ul>
+    <h3>Save your free quota (and your context)</h3>
+    <ul><li><b>New chat per task:</b> long chats get slow and confused, and use more quota.</li><li><b>Point to files:</b> “look at script.js” beats “look at everything”.</li><li><b>Pick the right model:</b> fast models for small edits, strong models for planning.</li><li><b>Know your limits:</b> Antigravity's free quota refreshes weekly; Cursor Free is “limited”.</li></ul>
+<section class="part"><span class="num">PART 4</span><h1>Project: Mama Put Kitchen website</h1><p class="intro">From a client brief to a working website: the agent does the typing, you do the engineering.</p><div class="bar"></div></section>
+<div class="objectives"><div class="t">By the end of this part you will be able to</div><ol><li>Build a real website with an AI agent from a client brief</li><li>Fix bugs by describing what you see</li><li>Review the work and hand it in on GitHub</li></ol></div>
+<h3>The client brief</h3>
+    <pre class="code"><span class="h">PROJECT-BRIEF.MD</span><span class="c"># Project brief: Mama Put Kitchen website</span>
+
+## The client
+Mama Put Kitchen is a small food shop in Wuse 2, Abuja. Customers order on WhatsApp today.
+The owner wants a simple website so customers can see the menu and send an order in one tap.
+
+## Who will use it
+Customers on cheap Android phones with slow data. Many read English as a second language.
+
+## Must have (version 1)
+1. A header with the shop name and a short welcome line.
+2. The menu from `menu.json`: name and price in naira (₦) for every item. Sold-out items are greyed out and say "Sold out".
+3. An order basket: a + and − button on every item, the running total, and a "Delivery within Wuse (₦1,000)" tick box.
+4. An "Order on WhatsApp" button that opens WhatsApp with the order already typed (items, total, delivery yes/no).
+5. Opening hours, area, payment options and the WhatsApp number from `menu.json`.
+
+## Rules
+- Plain HTML, CSS and JavaScript only. No frameworks, no build step: it must open by double-clicking `index.html`.
+- Works well on a phone screen first, then on a laptop.
+- Big buttons (at least 44 px tall), good colour contrast, text at least 16 px.
+- Brand colours: charcoal #272727 and yellow #FFE17C.
+
+## Nice to have (version 2, only after version 1 works)
+- A search box or food categories.
+- A "Today's special" banner.
+- Dark mode.</pre>
+    <h3>The data: menu.json</h3>
+    <pre class="code"><span class="h">MENU.JSON</span>{
+  "shop": {
+    "name": "Mama Put Kitchen",
+    "area": "Wuse 2, Abuja",
+    "hours": "8am to 9pm, Monday to Saturday. Closed on Sunday.",
+    "whatsapp": "0800-000-0000",
+    "payment": "Transfer or cash on delivery",
+    "delivery_fee": 1000,
+    "delivery_area": "Within Wuse"
+  },
+  "menu": [
+    {"id": "jollof", "name": "Jollof rice", "price": 2500, "available": true},
+    {"id": "fried-rice", "name": "Fried rice", "price": 2500, "available": true},
+    {"id": "chicken", "name": "Chicken", "price": 1500, "available": true},
+    {"id": "dodo", "name": "Plantain (dodo)", "price": 700, "available": true},
+    {"id": "moi-moi", "name": "Moi moi", "price": 800, "available": false},
+    {"id": "water", "name": "Bottled water", "price": 300, "available": true}
+  ]
+}</pre>
+    <div class="grid2"><div><figure><img src="img/site-phone-top.png" style="width:80%" alt="One possible version 1 on a phone: header, menu with prices, + and − buttons. Yours will look different, and that's fine."><figcaption>One possible version 1 on a phone: header, menu with prices, + and − buttons. Yours will look different, and that's fine.</figcaption></figure></div><div><figure><img src="img/site-phone-basket.png" style="width:80%" alt="The basket: 2 jollof + 1 chicken + delivery = ₦7,500, and the Order on WhatsApp button."><figcaption>The basket: 2 jollof + 1 chicken + delivery = ₦7,500, and the Order on WhatsApp button.</figcaption></figure></div></div>
+<div class="lab"><div class="head"><h3>Step 1 · Set up the workspace</h3><span class="tag">15 min · Antigravity</span></div>
+    <p class="goal">A project folder the agent understands.</p><ol><li>Make a folder <code>week-04-site</code> on your Desktop.</li><li>Copy in <code>AGENTS.md</code>, <code>PROJECT-BRIEF.md</code> and <code>menu.json</code> from the starter files.</li><li>Open Antigravity and open the <code>week-04-site</code> folder.</li><li>Open AGENTS.md and change the “About me” section to describe YOU.</li><li>Set permissions to <b>Request Review</b> (or Default).</li><li>Ask: <i>“Read AGENTS.md and tell me the rules in 3 bullets.”</i></li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Add a rule: “Explain every new word you use”.</li><li>Ask the agent which model it is using.</li><li>Open the same folder in Cursor: does it find AGENTS.md?</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>The agent repeats your rules back to you correctly.</div></div>
+<div class="lab"><div class="head"><h3>Step 2 · Plan first</h3><span class="tag">20 min · Agent · plan</span></div>
+    <p class="goal">An approved plan before any code is written.</p><ol><li>Start a new chat. Choose Planning (or plan mode).</li><li>Paste the Step 2 prompt (below).</li><li>Read the plan: which files? which features?</li><li>Compare it with the brief: is anything missing?</li><li>Ask for one change, e.g. <i>“Also add the WhatsApp number in the footer.”</i></li><li>Approve the plan when it is right.</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Ask: “What could go wrong with this plan?”</li><li>Ask the agent to draw the page layout in text.</li><li>Ask it to estimate how many lines of code.</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>Your plan lists index.html, style.css and script.js and covers all 5 must-haves.</div></div>
+<h3>All the prompts (prompts.md)</h3><pre class="code"><span class="h">PROMPTS.MD</span><span class="c"># Prompt cards for the Day 10 project</span>
+Copy one prompt at a time into your AI coding agent (Antigravity, Cursor or Claude Code).
+Read the agent's answer before you send the next one.
+
+## Step 2 · Plan (Plan mode ON)
+Read AGENTS.md, PROJECT-BRIEF.md and menu.json. Make a step-by-step plan to build
+version 1 of the website. List the files you will create and what each one does.
+Do not write any code yet.
+
+## Step 3 · Build
+The plan looks good. Build version 1 now, following the plan.
+When you finish, tell me how to open it and what to check.
+
+## Step 4 · Improve (one at a time)
+- Make the menu cards bigger on phones and show the price in bold yellow on charcoal.
+- When the basket is empty, grey out the "Order on WhatsApp" button and show "Add some food first".
+- Add a "Today's special: Jollof + Chicken for ₦3,500" banner at the top.
+
+## Step 4 · Fix a bug (describe what you SEE, not what you think the code is)
+When I tick "Delivery" and then remove all items, the total still shows ₦1,000.
+It should show ₦0 when the basket is empty. Find the cause and fix it.
+
+## Step 4 · Ask the agent to teach you
+Explain script.js to me like I am new to JavaScript. Go function by function,
+in 5 short bullet points.
+
+## Step 5 · Review before you ship
+Review the whole project against PROJECT-BRIEF.md. Make a checklist of what is done
+and what is missing. Do not change any code.</pre>
+<div class="lab"><div class="head"><h3>Step 3 · Build & preview</h3><span class="tag">30 min · Agent + browser</span></div>
+    <p class="goal">Website version 1, working in your browser.</p><ol><li>Send the Step 3 prompt.</li><li>Watch the agent work. Approve file changes after a quick look.</li><li>Double-click <code>index.html</code> to open it in Chrome.</li><li>Phone view: right-click → Inspect → phone icon (<b>Ctrl+Shift+M</b>).</li><li>Click + and −. Tick delivery. Is the total right?</li><li>Click “Order on WhatsApp”: is the message correct?</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Ask the agent to test the page in its own browser.</li><li>Check the total by hand: 2 × ₦2,500 + ₦1,500 + ₦1,000 = ₦7,500.</li><li>Make a Git commit: “Version 1 works”.</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>Your site opens and shows the menu, and 2 jollof + 1 chicken + delivery = ₦7,500.</div></div>
+<h3>When something breaks: talk like a tester</h3>
+    <div class="grid2"><div class="card" style="background:#FFE4DC"><h4>✗ “It's not working. Fix it.”</h4><p>The agent must guess what you saw, and may change the wrong thing.</p></div><div class="card" style="background:#E3F6EA"><h4>✓ Did · saw · expected</h4><p>“I ticked delivery, then removed all items. The total shows ₦1,000. It should be ₦0.”</p></div></div>
+    <ul><li><b>Paste the error:</b> press F12 → Console, copy the red text into the chat.</li><li><b>Add a screenshot:</b> most agents accept images: drag it into the chat.</li><li><b>Still broken?</b> Undo to your last commit and try a smaller step.</li></ul>
+<div class="lab"><div class="head"><h3>Step 4 · Improve & fix</h3><span class="tag">35 min · Agent + browser</span></div>
+    <p class="goal">Two upgrades, one bug fixed, and you can explain the code.</p><ol><li>Send ONE improvement prompt from prompts.md. Test it.</li><li>Send a second improvement. Test it.</li><li>Find a bug (or use the delivery bug) and describe it: did / saw / expected.</li><li>Ask: <i>“Explain script.js to me like I am new to JavaScript.”</i></li><li>Commit after each change that works.</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Add the “Today's special” banner.</li><li>Add dark mode or a search box.</li><li>Ask the agent to check colour contrast and button sizes.</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>Two upgrades and one bug fix work, and you can explain what one function in script.js does.</div></div>
+<h3>Version control while you build</h3>
+    <pre class="code"><span class="h">TERMINAL</span><span class="c"># In the Antigravity or Cursor terminal (or ask the agent to do it)</span>
+<span class="p">$ git init</span>
+<span class="p">$ git add .</span>
+<span class="p">$ git commit -m "Version 1: menu and basket work"</span>
+<span class="c"># ...more changes...</span>
+<span class="p">$ git commit -am "Add today's special banner"</span>
+<span class="c"># Made a mess? Go back to the last save point:</span>
+<span class="p">$ git restore .</span></pre>
+    <p>Or ask the agent: <i>“Commit everything with a short message that says what changed.”</i> Then check what it did with <code>git log</code>.</p>
+<div class="lab"><div class="head"><h3>Step 5 · Review & ship</h3><span class="tag">20 min · github.com</span></div>
+    <p class="goal">Your website in your week-04 pull request.</p><ol><li>Send the Step 5 review prompt. Fix anything missing.</li><li>Take a phone-size screenshot of your site.</li><li>Open the class repo → <code>students</code> → your folder → <b>Add file → Upload files</b>.</li><li>Upload <code>index.html</code>, <code>style.css</code>, <code>script.js</code>, <code>AGENTS.md</code> and the screenshot into <code>week-04/day10/</code> (type the folder path in the file name box).</li><li>Choose <b>Create a new branch</b>: <code>week-04/YOUR-ID</code> → Propose changes → Create pull request.</li><li>Check the green tick on your PR.</li></ol>
+    <div class="stretch"><b>Stretch challenge</b><ul><li>Write <code>week-04/day10/README.md</code>: what you built and 1 thing the agent got wrong.</li><li>Publish the site free with GitHub Pages.</li><li>Ask a classmate to test your site on their phone.</li></ul></div>
+    <div class="done"><b>✓ Done when</b><br>Your PR shows the 3 site files, AGENTS.md and a screenshot, with a green tick.</div></div>
+<h3>Bonus: same project, different agent</h3>
+    <p>Copy your <code>week-04-site</code> folder, open the copy in Cursor (free) or Claude Code, and send the same prompts. Fill in this table in your README:</p>
+    <table><thead><tr><th>Question</th><th>Agent 1: ________</th><th>Agent 2: ________</th></tr></thead><tbody><tr><td>Did it follow AGENTS.md?</td><td></td><td></td></tr><tr><td>How good was the plan? (1–5)</td><td></td><td></td></tr><tr><td>Did version 1 work first time?</td><td></td><td></td></tr><tr><td>How many bugs did you fix?</td><td></td><td></td></tr><tr><td>Which one explained code best?</td><td></td><td></td></tr></tbody></table>
+    <div class="box think"><div class="t">Facilitator reference</div><p>A finished version 1 is in the facilitator's <code>reference/</code> folder (index.html, style.css, script.js). It is shared after the class, so you can compare your agent's work with another solution.</p></div>
+<section class="part"><span class="num">PART 5</span><h1>Troubleshooting</h1><p class="intro">The most common problems today, and the fix.</p><div class="bar"></div></section>
+<table><thead><tr><th>Problem</th><th>Fix</th></tr></thead><tbody><tr><td>Antigravity won't sign in</td><td>Use a personal Gmail. School or work accounts may be blocked.</td></tr><tr><td>The agent ignores AGENTS.md</td><td>Check the file is in the folder you opened (not in a sub-folder) and is called exactly AGENTS.md.</td></tr><tr><td>“Quota reached” / limit message</td><td>Wait for the reset, switch to a smaller model, or use Cursor Free. Keep prompts short.</td></tr><tr><td>The page is blank</td><td>Press F12 → Console. Copy the red error into the chat (did / saw / expected).</td></tr><tr><td>The menu doesn't show</td><td>Browsers block reading menu.json from a double-clicked file. Ask: “Put the menu data inside script.js so it works without a server.”</td></tr><tr><td>The agent changed the wrong file</td><td>Reject the change, or <code>git restore .</code> to your last commit. Then give a smaller, clearer task.</td></tr><tr><td>Upload to GitHub: no folder option</td><td>Type <code>week-04/day10/</code> in front of the file name, or drag the files onto the page.</td></tr><tr><td>Red cross on the PR</td><td>Read the bot's comment: usually the files are outside your own student folder.</td></tr></tbody></table>
+<section class="part"><span class="num">PART 6</span><h1>Check your understanding & homework</h1><p class="intro">Ten quick questions, then the homework.</p><div class="bar"></div></section>
+<div class="check"><div class="q"><b>Which one can do a whole task by itself: read files, edit them, run commands and check?</b><div class="opts"><span>A. Autocomplete</span><span>B. Chat</span><span>C. An agent</span><span>D. A spell checker</span></div></div><div class="q"><b>The agent loop is…</b><div class="opts"><span>A. Read → Plan → Act → Check</span><span>B. Plan → Delete → Run</span><span>C. Act → Sleep → Act</span><span>D. Check → Buy → Sell</span></div></div><div class="q"><b>Which tool needs a PAID plan?</b><div class="opts"><span>A. Google Antigravity</span><span>B. Cursor Free</span><span>C. Claude Code</span><span>D. None</span></div></div><div class="q"><b>Which rules file do Antigravity, Cursor and Claude Code all read?</b><div class="opts"><span>A. README.md</span><span>B. AGENTS.md</span><span>C. menu.json</span><span>D. .env</span></div></div><div class="q"><b>Why plan before code?</b><div class="opts"><span>A. Plans use less paper</span><span>B. A wrong plan is cheap to fix; wrong code is expensive</span><span>C. Agents need rest</span><span>D. It's the law</span></div></div><div class="q"><b>Which prompt is best?</b><div class="opts"><span>A. make a website</span><span>B. fix it</span><span>C. Build a one-page site from menu.json… Done when I can order 2 jollof</span><span>D. do the thing</span></div></div><div class="q"><b>The best bug report says…</b><div class="opts"><span>A. It's broken</span><span>B. What I did, what I saw, what I expected</span><span>C. Nothing</span><span>D. Use capital letters</span></div></div><div class="q"><b>Safest Antigravity permission setting for beginners?</b><div class="opts"><span>A. Turbo</span><span>B. Request Review</span><span>C. Delete all</span><span>D. None</span></div></div><div class="q"><b>When should you commit with Git?</b><div class="opts"><span>A. Every time something works</span><span>B. Never</span><span>C. Once a year</span><span>D. Only when it's broken</span></div></div><div class="q"><b>Paste your API key into the agent chat?</b><div class="opts"><span>A. Yes</span><span>B. Only short keys</span><span>C. No: keys stay in .env</span><span>D. Only in Cursor</span></div></div></div>
+<div class="answers"><b>Answer key: </b><b>1</b> C · <b>2</b> A · <b>3</b> C · <b>4</b> B · <b>5</b> B · <b>6</b> C · <b>7</b> B · <b>8</b> B · <b>9</b> A · <b>10</b> C</div>
+<h3>Homework (hand in before Tuesday's class)</h3>
+    <table><thead><tr><th>#</th><th>Task</th><th>Hand in</th></tr></thead><tbody><tr><td>1</td><td>Finish Steps 1–5</td><td>Your week-04 PR, folder week-04/day10</td></tr><tr><td>2</td><td><b>A site for a real business:</b> change PROJECT-BRIEF.md and menu.json for a real shop near you, and build it with the agent</td><td>week-04/homework/ (scored /10)</td></tr><tr><td>3</td><td>Agent taste test: do the Bonus table with 2 agents</td><td>README in week-04/day10</td></tr><tr><td>4</td><td>Write your own AGENTS.md with the rules YOU want every agent to follow</td><td>Keep it for all your projects</td></tr></tbody></table>
+    <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges"><path fill="#FFFFFF" d="M0 0h35v35H0z"/><path stroke="#272727" d="M1 1.5h7m1 0h2m1 0h1m2 0h5m1 0h1m2 0h1m2 0h7M1 2.5h1m5 0h1m5 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h3m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h5m1 0h2m2 0h3m1 0h3m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m3 0h1m2 0h1m2 0h1m4 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m2 0h1m3 0h5m1 0h1M1 9.5h1m3 0h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h1m1 0h2m1 0h6m2 0h1M3 10.5h1m2 0h1m1 0h1m3 0h6m4 0h3m1 0h1m3 0h3M1 11.5h2m1 0h1m2 0h2m4 0h1m2 0h4m4 0h3m3 0h1m1 0h1M1 12.5h1m1 0h2m3 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h6M1 13.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h3m2 0h4m2 0h1M1 14.5h1m4 0h1m2 0h1m1 0h3m3 0h1m1 0h1m4 0h1m1 0h1m1 0h1M1 15.5h4m2 0h3m1 0h1m1 0h2m2 0h2m2 0h1m1 0h6m1 0h3M1 16.5h1m2 0h1m3 0h2m1 0h5m2 0h5m1 0h4M4 17.5h1m2 0h1m2 0h1m2 0h1m1 0h2m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m2 0h1M2 18.5h1m2 0h1m3 0h4m1 0h1m1 0h1m7 0h2m4 0h2M3 19.5h5m5 0h2m1 0h3m2 0h2m1 0h5m1 0h1m1 0h1M3 20.5h1m2 0h1m1 0h4m1 0h2m1 0h1m1 0h2m1 0h4m1 0h3m4 0h1M3 21.5h1m3 0h1m1 0h1m2 0h1m5 0h1m1 0h1m1 0h4m1 0h1m1 0h2M1 22.5h3m2 0h1m1 0h1m4 0h2m6 0h1m2 0h1m5 0h3M5 23.5h1m1 0h2m3 0h1m3 0h4m1 0h1m1 0h4m1 0h1m3 0h1M3 24.5h4m1 0h1m4 0h2m1 0h7m5 0h1m4 0h1M1 25.5h2m4 0h1m1 0h2m1 0h4m1 0h2m2 0h9m2 0h1M9 26.5h1m1 0h1m4 0h4m4 0h2m3 0h1m1 0h2M1 27.5h7m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m1 0h2m1 0h1M1 28.5h1m5 0h1m2 0h2m2 0h2m1 0h6m2 0h1m3 0h1m2 0h1M1 29.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h7m1 0h6m1 0h1M1 30.5h1m1 0h3m1 0h1m2 0h1m1 0h5m4 0h3m1 0h7M1 31.5h1m1 0h3m1 0h1m2 0h2m4 0h1m1 0h2m6 0h4M1 32.5h1m5 0h1m3 0h3m1 0h8m1 0h2M1 33.5h7m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h5m3 0h1m2 0h1"/></svg>
+<div><b>Day 10 Quiz</b><br>Scan or open <b>t4y-discovery-quest.clintjeez.workers.dev/?s=day10</b>. Play the Warm-up at the start of class and the rest at the end. Nothing is timed.</div></div>
+<section class="part"><span class="num">PART 7</span><h1>Glossary, resources & notes</h1><p class="intro">Words from today, and where to learn more.</p><div class="bar"></div></section>
+<dl class="gloss"><div><dt>AI coding agent</dt><dd>An AI that reads your files, plans, edits code, runs commands and checks the result.</dd></div><div><dt>Agent loop</dt><dd>Read → plan → act → check, repeated until the task is done.</dd></div><div><dt>Autocomplete</dt><dd>The AI finishes the line you are typing.</dd></div><div><dt>Context</dt><dd>Everything the model can see right now: files, rules, messages.</dd></div><div><dt>Rules file</dt><dd>A file the agent reads at the start of every chat (AGENTS.md, CLAUDE.md, GEMINI.md).</dd></div><div><dt>Plan mode</dt><dd>The agent looks around and makes a plan, but changes nothing.</dd></div><div><dt>Diff</dt><dd>The list of changes: green lines added, red lines removed.</dd></div><div><dt>Commit</dt><dd>A save point in Git.</dd></div><div><dt>Artifact</dt><dd>In Antigravity: something the agent shows you, like a plan or a walkthrough.</dd></div><div><dt>Quota</dt><dd>How much you can use a free or paid plan in a time period.</dd></div><div><dt>Permission mode</dt><dd>How much the agent may do without asking you.</dd></div><div><dt>Mobile first</dt><dd>Design for a phone screen first, then a laptop.</dd></div></dl>
+<h3>Resources</h3>
+    <table><thead><tr><th>Link</th><th>What it is</th></tr></thead><tbody><tr><td><a href="https://antigravity.google/docs">antigravity.google/docs</a></td><td>Official Antigravity docs</td></tr><tr><td><a href="https://code.claude.com/docs/en/overview">code.claude.com/docs</a></td><td>Official Claude Code docs</td></tr><tr><td><a href="https://cursor.com/docs">cursor.com/docs</a></td><td>Official Cursor docs</td></tr><tr><td><a href="https://www.youtube.com/watch?v=3TwbE7gv6qo">Learn Claude Code in one video</a></td><td>YouTube (free)</td></tr><tr><td><a href="https://www.youtube.com/watch?v=sGzMloTFPyU">Antigravity 2-hour masterclass</a></td><td>YouTube (free)</td></tr></tbody></table>
+    <div class="box note"><div class="t">About the videos</div><p>The videos are free to watch. You don't need any paid course or community mentioned in them: everything for this class is in this manual and the official docs.</p></div>
+    <h3>My notes</h3><div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></body></html>
