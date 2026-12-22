@@ -1,5 +1,0 @@
-# Secrets: never commit these
-.env
-# Virtual environment and Python cache
-.venv/
-__pycache__/
