@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mama Put Kitchen — Wuse 2, Abuja</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="special-banner" role="region" aria-label="Today's special">
+    <div class="container">
+      <p class="special-banner-text">Today's special: Jollof + Chicken for ₦3,500</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top-row">
+        <p class="shop-badge" id="shop-area">Wuse 2, Abuja</p>
+        <button type="button" id="dark-mode-btn" class="theme-toggle-btn" aria-pressed="false">
+          🌙 Dark mode
+        </button>
+      </div>
+      <h1 id="shop-name">Mama Put Kitchen</h1>
+      <p class="welcome-line">Fresh Nigerian meals made daily. Pick your food below and send your order on WhatsApp in one tap.</p>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <section class="card menu-section" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">Our Menu</h2>
+      <p class="section-hint">Tap + to add a dish to your basket.</p>
+      <form id="menu-search-form" class="search-form" role="search">
+        <label class="visually-hidden" for="menu-search-input">Search menu</label>
+        <input
+          type="search"
+          id="menu-search-input"
+          class="search-input"
+          placeholder="Search food (e.g. rice, chicken)"
+          autocomplete="off"
+        >
+        <button type="submit" id="search-btn" class="search-btn">Search</button>
+        <button type="button" id="clear-search-btn" class="clear-search-btn" hidden>Clear</button>
+      </form>
+      <ul class="menu-list" id="menu-list"></ul>
+      <p id="menu-empty" class="empty-search" hidden></p>
+    </section>
+
+    <div class="side-column">
+      <section class="card basket-section" aria-labelledby="basket-heading">
+        <h2 id="basket-heading">Your Order Basket</h2>
+
+        <div id="basket-items" class="basket-items" aria-live="polite">
+          <p class="empty-basket">No items selected yet.</p>
+        </div>
+
+        <div class="delivery-box">
+          <label class="checkbox-label" for="delivery-checkbox">
+            <input type="checkbox" id="delivery-checkbox">
+            <span id="delivery-label-text">Delivery within Wuse (₦1,000)</span>
+          </label>
+        </div>
+
+        <div class="totals-box">
+          <div class="total-row">
+            <span>Food subtotal</span>
+            <span id="subtotal-amount">₦0</span>
+          </div>
+          <div class="total-row">
+            <span>Delivery</span>
+            <span id="delivery-amount">₦0</span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Total</span>
+            <span id="total-amount">₦0</span>
+          </div>
+        </div>
+
+        <p id="order-hint" class="order-hint" aria-live="polite">Add some food first</p>
+
+        <button type="button" id="whatsapp-order-btn" class="btn-primary" disabled>
+          Order on WhatsApp
+        </button>
+      </section>
+
+      <section class="card rating-section" aria-labelledby="rating-heading">
+        <h2 id="rating-heading">Rate Your Delivered Order</h2>
+        <p class="section-hint">Already got your food? Tap an emoji to tell us how it was.</p>
+        <div class="rating-buttons" id="rating-buttons" role="group" aria-label="Order satisfaction rating">
+          <button type="button" class="emoji-btn" data-rating="not-happy" data-emoji="😞" data-label="Not happy" aria-pressed="false">
+            <span class="emoji-icon" aria-hidden="true">😞</span>
+            <span>Not happy</span>
+          </button>
+          <button type="button" class="emoji-btn" data-rating="okay" data-emoji="😐" data-label="Okay" aria-pressed="false">
+            <span class="emoji-icon" aria-hidden="true">😐</span>
+            <span>Okay</span>
+          </button>
+          <button type="button" class="emoji-btn" data-rating="good" data-emoji="😊" data-label="Good" aria-pressed="false">
+            <span class="emoji-icon" aria-hidden="true">😊</span>
+            <span>Good</span>
+          </button>
+          <button type="button" class="emoji-btn" data-rating="loved-it" data-emoji="😋" data-label="Loved it" aria-pressed="false">
+            <span class="emoji-icon" aria-hidden="true">😋</span>
+            <span>Loved it</span>
+          </button>
+        </div>
+        <p id="rating-feedback" class="rating-feedback" aria-live="polite" hidden></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h2>Visit &amp; Contact</h2>
+        <p><strong>Area:</strong> <span id="footer-area">Wuse 2, Abuja</span></p>
+        <p><strong>Opening hours:</strong> <span id="footer-hours">8am to 9pm, Monday to Saturday. Closed on Sunday.</span></p>
+      </div>
+      <div>
+        <h2>Payment &amp; WhatsApp</h2>
+        <p><strong>Payment:</strong> <span id="footer-payment">Transfer or cash on delivery</span></p>
+        <p><strong>WhatsApp:</strong> <span id="footer-whatsapp">0800-000-0000</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
