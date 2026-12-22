@@ -3,7 +3,7 @@
 👋 Hi, I'm Susan.
 
 **Why I joined Tech4Youth:**
- I joined Tech4Youth because I want to expand my knowledge of technology, develop practical AI skills and explore new opportunities in the tech industry.
+I joined Tech4Youth to expand my knowledge of technology, build practical AI skills, and explore new opportunities in the tech industry. 
 
 **What I want to build with AI:**
 I want to build intelligent solutions and applications that solve real-life problems, simplify everyday tasks and create meaningful impact through AI.
