@@ -1,10 +1,5 @@
 # Week 7 · Day 19 — PyTorch Tensors & `DigitReader`
 
-- **Student:** Cynthia (`Cyhara`) · ID: `T4Y-C2-006`
-- **Environment:** Google Colab · PyTorch `2.14.1+cpu`
-- **Model:** `DigitReader` (`784 -> 128 -> 10`, ReLU, Dropout `0.2`, `101,770` parameters)
-- **Saved weights:** `digits_pytorch.pth` (reloaded and verified at `97.0%` test accuracy)
-
 ## Framework Comparison
 
 | Framework | Model | Test Accuracy | Seconds | You Write | Lines of Code |
