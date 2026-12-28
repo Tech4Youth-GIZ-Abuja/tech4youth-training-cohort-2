@@ -1,19 +1,46 @@
-# Jessica O. — T4Y-C2-012
+# Personal AI Task Assistant (Telegram + Gemini + SQLite)
 
-👋 Hi, I'm Jessica.
+An Applied AI Engineering capstone project that converts unstructured **text messages and voice notes** into structured tasks with automated, interactive **Telegram reminders**.
 
-**Why I joined Tech4Youth:** I joined Tech 4 youth because i want to know more about information technology and how it application can solve administrative problems
+## System Architecture
 
-**What I want to build with AI:** I would like to build a personal assistant
+```text
+┌────────────────────┐      ┌──────────────────────────┐      ┌───────────────┐
+│   Telegram User    │ ───▶ │   bot.py (Python Bot)    │ ───▶ │ ai_extractor  │
+│ (Text / Voice .ogg)│      │  • Input guardrails      │      │ (Gemini 3.5   │
+└────────────────────┘      │  • Async reminder loop   │      │  Flash-Lite)  │
+         ▲                  │  • Done / Snooze buttons │      │ • JSON schema │
+         │                  └──────────────────────────┘      │ • Retry logic │
+         │                               │                    └───────────────┘
+         │                               ▼
+         │                  ┌──────────────────────────┐
+         └──────────────────│     tasks.db (SQLite)    │
+          Reminder every    │  id, chat_id, title,     │
+             30 seconds     │  remind_at (UTC), sent   │
+                            └──────────────────────────┘
+```
 
-## My work
-| Week | Lab | Homework |
-|------|-----|----------|
-| 01 | [lab](week-01/lab) | [homework](week-01/homework) |
-| 02 | [lab](week-02/lab) | [homework](week-02/homework) |
-| 03 | [lab](week-03/lab) | [homework](week-03/homework) |
-| 04 | [lab](week-04/lab) | [homework](week-04/homework) |
-| 05 | [lab](week-05/lab) | [homework](week-05/homework) |
-| 06 | [lab](week-06/lab) | [homework](week-06/homework) |
-| 07 | [lab](week-07/lab) | [homework](week-07/homework) |
-| 08 | [lab](week-08/lab) | [homework](week-08/homework) |
+## Key Features
+- **Multimodal input:** Handles both typed text and Telegram `.ogg` voice notes directly using Gemini (no separate transcription service required).
+- **Structured extraction:** Uses Pydantic schemas (`TaskList`) to guarantee predictable JSON outputs, including multiple tasks per message and relative date/time resolution.
+- **UTC-safe scheduling:** Converts extracted local times to UTC before saving to SQLite.
+- **Interactive reminders:** Polls SQLite every 30 seconds and sends Telegram reminders with **Done** and **Snooze 1h** inline buttons, plus `/tasks` to view upcoming items.
+- **Guardrails & reliability:** Filters casual chat, blocks past-time alarms, enforces text/voice size limits, validates button callbacks, and retries transient `503`/`429` API errors with exponential backoff.
+
+## Evaluation Results (`eval.py` — 15 test cases)
+Tests cover single tasks, relative dates, multiple tasks in one message, messy slang, missing times, casual chatter, mixed times, and past-time guardrails.
+
+| Run | Engineering Change | Accuracy | Avg Latency | Root Cause of Failures |
+|---|---|---|---|---|
+| Baseline | Initial prompt + guardrails | 13/15 (86.7%) | 2.87s | 2 × temporary `503 UNAVAILABLE` API spikes (13/13 completed calls passed) |
+| Improved | Added exponential-backoff retry (up to 3 attempts) | **15/15 (100.0%)** | **2.21s** | None |
+
+## Setup & Run
+1. Install dependencies: `pip install -r requirements.txt`
+2. Copy `.env.example` to `.env` and add `TELEGRAM_BOT_TOKEN` and `GEMINI_API_KEY`.
+3. Run the bot: `python bot.py`
+4. Run evaluations: `python eval.py`
+
+## Limitations & Future Work
+- Local SQLite storage runs while the worker process is active; cloud deployment should use a persistent volume or hosted database (e.g., PostgreSQL).
+- Planned upgrades: daily morning summary digest, clarification prompts for vague times, and personalized time preferences (e.g., "morning" = 8:00 AM).

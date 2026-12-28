@@ -1,0 +1,266 @@
+{
+  "total_tests": 15,
+  "passed": 15,
+  "failed": 0,
+  "accuracy_percent": 100.0,
+  "avg_latency_sec": 2.21,
+  "results": [
+    {
+      "id": 1,
+      "category": "Single + time",
+      "input": "Remind me to call Sarah tomorrow at 9am",
+      "passed": true,
+      "latency_sec": 1.76,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tasks": [
+        {
+          "title": "Call Sarah",
+          "remind_at_utc": "2026-12-25 08:00:00",
+          "remind_display": "Dec 25 at 09:00 AM"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 2,
+      "category": "Relative time",
+      "input": "Remind me to drink water in 30 minutes",
+      "passed": true,
+      "latency_sec": 4.84,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tasks": [
+        {
+          "title": "Drink water",
+          "remind_at_utc": "2026-12-24 17:48:41",
+          "remind_display": "Dec 24 at 06:48 PM"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 3,
+      "category": "Future day",
+      "input": "Pay rent next Monday at 10am",
+      "passed": true,
+      "latency_sec": 0.83,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tasks": [
+        {
+          "title": "Pay rent",
+          "remind_at_utc": "2026-12-28 09:00:00",
+          "remind_display": "Dec 28 at 10:00 AM"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 4,
+      "category": "Multiple (2)",
+      "input": "Email the slides in 2 hours and pick up groceries tomorrow at 6pm",
+      "passed": true,
+      "latency_sec": 1.01,
+      "expected_count": 2,
+      "actual_count": 2,
+      "tasks": [
+        {
+          "title": "Email the slides",
+          "remind_at_utc": "2026-12-24 19:18:49",
+          "remind_display": "Dec 24 at 08:18 PM"
+        },
+        {
+          "title": "Pick up groceries",
+          "remind_at_utc": "2026-12-25 17:00:00",
+          "remind_display": "Dec 25 at 06:00 PM"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 5,
+      "category": "Multiple (3)",
+      "input": "Book flight tomorrow morning, call David tomorrow afternoon, and stretch in 15 minutes",
+      "passed": true,
+      "latency_sec": 1.37,
+      "expected_count": 3,
+      "actual_count": 3,
+      "tasks": [
+        {
+          "title": "Book flight",
+          "remind_at_utc": "2026-12-25 08:00:00",
+          "remind_display": "Dec 25 at 09:00 AM"
+        },
+        {
+          "title": "Call David",
+          "remind_at_utc": "2026-12-25 13:00:00",
+          "remind_display": "Dec 25 at 02:00 PM"
+        },
+        {
+          "title": "Stretch",
+          "remind_at_utc": "2026-12-24 17:33:52",
+          "remind_display": "Dec 24 at 06:33 PM"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 6,
+      "category": "Missing time",
+      "input": "Buy milk",
+      "passed": true,
+      "latency_sec": 0.63,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tasks": [
+        {
+          "title": "Buy milk",
+          "remind_at_utc": null,
+          "remind_display": "No reminder time set \u2014 include a time to set an alarm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 7,
+      "category": "Missing time",
+      "input": "Finish reading chapter 4",
+      "passed": true,
+      "latency_sec": 0.72,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tasks": [
+        {
+          "title": "Finish reading chapter 4",
+          "remind_at_utc": null,
+          "remind_display": "No reminder time set \u2014 include a time to set an alarm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 8,
+      "category": "Missing time",
+      "input": "Remember to clean my desk",
+      "passed": true,
+      "latency_sec": 2.65,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tasks": [
+        {
+          "title": "Clean my desk",
+          "remind_at_utc": null,
+          "remind_display": "No reminder time set \u2014 include a time to set an alarm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 9,
+      "category": "Casual chat",
+      "input": "Thanks, have a great day!",
+      "passed": true,
+      "latency_sec": 3.07,
+      "expected_count": 0,
+      "actual_count": 0,
+      "tasks": [],
+      "error": null
+    },
+    {
+      "id": 10,
+      "category": "Casual chat",
+      "input": "Hello, how are you?",
+      "passed": true,
+      "latency_sec": 2.56,
+      "expected_count": 0,
+      "actual_count": 0,
+      "tasks": [],
+      "error": null
+    },
+    {
+      "id": 11,
+      "category": "Casual chat",
+      "input": "Okay, got it.",
+      "passed": true,
+      "latency_sec": 4.54,
+      "expected_count": 0,
+      "actual_count": 0,
+      "tasks": [],
+      "error": null
+    },
+    {
+      "id": 12,
+      "category": "Past-time guardrail",
+      "input": "Remind me to submit my homework yesterday at 5pm",
+      "passed": true,
+      "latency_sec": 0.77,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tasks": [
+        {
+          "title": "Submit my homework",
+          "remind_at_utc": null,
+          "remind_display": "\u26a0\ufe0f Time already passed \u2014 saved without alarm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 13,
+      "category": "Past-time guardrail",
+      "input": "Remind me to send the invoice 2 days ago at 9am",
+      "passed": true,
+      "latency_sec": 4.18,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tasks": [
+        {
+          "title": "Send the invoice",
+          "remind_at_utc": null,
+          "remind_display": "\u26a0\ufe0f Time already passed \u2014 saved without alarm"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 14,
+      "category": "Messy slang",
+      "input": "pls remind me 2 txt mom tmrw at 8pm",
+      "passed": true,
+      "latency_sec": 1.46,
+      "expected_count": 1,
+      "actual_count": 1,
+      "tasks": [
+        {
+          "title": "Text mom",
+          "remind_at_utc": "2026-12-25 19:00:00",
+          "remind_display": "Dec 25 at 08:00 PM"
+        }
+      ],
+      "error": null
+    },
+    {
+      "id": 15,
+      "category": "Mixed time",
+      "input": "Prepare for the demo tomorrow at 3pm and buy batteries",
+      "passed": true,
+      "latency_sec": 2.7,
+      "expected_count": 2,
+      "actual_count": 2,
+      "tasks": [
+        {
+          "title": "Prepare for the demo",
+          "remind_at_utc": "2026-12-25 14:00:00",
+          "remind_display": "Dec 25 at 03:00 PM"
+        },
+        {
+          "title": "Buy batteries",
+          "remind_at_utc": null,
+          "remind_display": "No reminder time set \u2014 include a time to set an alarm"
+        }
+      ],
+      "error": null
+    }
+  ]
+}
