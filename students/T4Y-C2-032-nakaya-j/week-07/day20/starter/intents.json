@@ -1,0 +1,227 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hello",
+        "hi",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "hey there",
+        "how far",
+        "how you dey",
+        "morning o",
+        "hello Tolu",
+        "hi Mama Put",
+        "good day"
+      ],
+      "responses": [
+        "Hello! Welcome to Mama Put Kitchen 😊 How can I help you today?",
+        "Hi! I'm Tolu. What would you like to eat today?"
+      ]
+    },
+    {
+      "tag": "menu",
+      "patterns": [
+        "what do you sell",
+        "show me the menu",
+        "what food do you have",
+        "wetin dey for menu",
+        "what can I eat",
+        "menu please",
+        "which food una get",
+        "what is on the menu today",
+        "do you have rice",
+        "list your dishes",
+        "what meals do you cook",
+        "food options"
+      ],
+      "responses": [
+        "Today we have jollof rice, fried rice, white rice and stew, chicken, beef, dodo, moi moi, coleslaw, water and zobo."
+      ]
+    },
+    {
+      "tag": "price",
+      "patterns": [
+        "how much is jollof",
+        "price of chicken",
+        "how much be fried rice",
+        "what does a plate cost",
+        "how much for dodo",
+        "is the food expensive",
+        "prices please",
+        "how much una dey sell rice",
+        "cost of moi moi",
+        "how much is mama combo",
+        "what is the price",
+        "how much"
+      ],
+      "responses": [
+        "Jollof or fried rice is ₦2,500, chicken ₦1,500, dodo ₦700, moi moi ₦800. Mama's Combo (jollof + chicken + dodo) is ₦4,200."
+      ]
+    },
+    {
+      "tag": "hours",
+      "patterns": [
+        "what time do you open",
+        "are you open now",
+        "when do you close",
+        "opening hours",
+        "una dey open for sunday",
+        "are you open on sunday",
+        "what time una close",
+        "closing time",
+        "are you open today",
+        "when can I come",
+        "your working hours",
+        "do you open on saturday"
+      ],
+      "responses": [
+        "We're open Monday to Saturday, 8am to 9pm. Closed on Sundays."
+      ]
+    },
+    {
+      "tag": "delivery",
+      "patterns": [
+        "do you deliver",
+        "can you bring food to garki",
+        "delivery fee",
+        "how much to deliver to maitama",
+        "una fit deliver",
+        "do you deliver to gwarinpa",
+        "how long does delivery take",
+        "send food to my office",
+        "delivery to wuse",
+        "can a rider bring it",
+        "home delivery",
+        "how much is delivery"
+      ],
+      "responses": [
+        "Yes! Wuse ₦1,000, Maitama ₦1,500, Garki ₦2,000, Gwarinpa ₦3,000. Minimum order ₦3,000."
+      ]
+    },
+    {
+      "tag": "order",
+      "patterns": [
+        "I want to order",
+        "I want two jollof",
+        "give me fried rice and chicken",
+        "I go take one plate",
+        "let me order food",
+        "can I place an order",
+        "book one jollof for me",
+        "I want food",
+        "add dodo to my order",
+        "I need 3 plates",
+        "make I order",
+        "I'd like to buy rice"
+      ],
+      "responses": [
+        "Great choice! Please send your order and name on WhatsApp 0800-000-0000 and we'll confirm the total."
+      ]
+    },
+    {
+      "tag": "allergy",
+      "patterns": [
+        "is there groundnut in the jollof",
+        "I am allergic to peanuts",
+        "does the food have nuts",
+        "is the fried rice safe for shellfish allergy",
+        "do you use groundnut oil",
+        "my child get allergy",
+        "any egg in moi moi",
+        "is it vegetarian",
+        "does jollof have fish",
+        "gluten free food",
+        "allergy information",
+        "is there prawn in fried rice"
+      ],
+      "responses": [
+        "We don't cook with groundnut. Fried rice has egg and prawns; moi moi has egg and crayfish; jollof has fish stock. For a serious allergy, please speak to our manager, Chidi."
+      ]
+    },
+    {
+      "tag": "complaint",
+      "patterns": [
+        "my food was cold",
+        "the rice was not nice",
+        "you brought the wrong order",
+        "I am not happy",
+        "the delivery was late",
+        "food no sweet",
+        "I want to complain",
+        "my order is missing something",
+        "the chicken was too small",
+        "bad service",
+        "una spoil my order",
+        "I want my money back"
+      ],
+      "responses": [
+        "I'm so sorry about that 🙏🏾 I've passed this to our manager, Chidi, who will contact you today."
+      ]
+    },
+    {
+      "tag": "payment",
+      "patterns": [
+        "can I pay with transfer",
+        "do you accept card",
+        "how do I pay",
+        "cash on delivery",
+        "una dey collect transfer",
+        "can I pay with POS",
+        "payment options",
+        "account number",
+        "can I pay later",
+        "do you take cash",
+        "how can I send money",
+        "pay on delivery"
+      ],
+      "responses": [
+        "You can pay by bank transfer, cash on delivery (Wuse only) or POS in the shop. We never ask for card details or OTPs on WhatsApp."
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thank you",
+        "thanks",
+        "thanks a lot",
+        "e se",
+        "nagode",
+        "daalu",
+        "thank you so much",
+        "appreciate it",
+        "thanks Tolu",
+        "you too much",
+        "God bless you",
+        "ok thanks"
+      ],
+      "responses": [
+        "You're welcome! 💛",
+        "Anytime! Enjoy your meal."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "later",
+        "I'm going",
+        "take care",
+        "bye bye",
+        "see you tomorrow",
+        "na so",
+        "good night",
+        "talk later",
+        "I dey go"
+      ],
+      "responses": [
+        "Bye! Thank you for choosing Mama Put Kitchen 👋🏾",
+        "See you soon!"
+      ]
+    }
+  ]
+}

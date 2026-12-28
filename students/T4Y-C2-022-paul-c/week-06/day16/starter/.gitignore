@@ -1,0 +1,6 @@
+# Secrets: never commit these
+.env
+# Virtual environment, Python cache and the saved index
+.venv/
+__pycache__/
+mama_index.json

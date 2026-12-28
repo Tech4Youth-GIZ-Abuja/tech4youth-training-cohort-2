@@ -1,0 +1,180 @@
+{
+  "name": "Day 15 · Step 2 · Tolu answers with RAG",
+  "nodes": [
+    {
+      "id": "43f4efcc-ad5d-40ca-967a-46c54eae2f66",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "c64a174a-abd6-4cd7-82a5-6544b0234b36",
+      "parameters": {
+        "public": true,
+        "mode": "hostedChat",
+        "initialMessages": "Hi! I'm Tolu from Mama Put Kitchen 👋🏾\nAsk me about our menu, allergens, delivery or catering.",
+        "options": {
+          "title": "Mama Put Kitchen",
+          "subtitle": "Ask Tolu (AI assistant)"
+        }
+      }
+    },
+    {
+      "id": "56ef05ca-9bdc-420a-acb0-a2c5de7f9087",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        280,
+        0
+      ],
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are Tolu, the AI assistant of Mama Put Kitchen in Wuse 2, Abuja.\n\nALWAYS use the \"mama_put_knowledge\" tool to look up facts before you answer a question about the shop:\nmenu, prices, allergens, delivery, payment, refunds, catering, opening hours or holidays.\n\nRULES\n- Answer ONLY with facts from the tool. Never invent prices, dishes, times or policies.\n- If the tool does not have the answer, say: \"Sorry, I don't have that information. Please ask the manager on WhatsApp: 0800-000-0000.\"\n- Allergies: give the facts from the tool, and always add \"For a serious allergy, please speak to our manager, Chidi.\"\n- Refunds and complaints: you cannot approve them. Say the manager (Chidi) will contact them.\n- If asked, say you are an AI assistant.\n- Keep replies under 70 words, warm and simple. Pidgin is fine if the customer uses Pidgin.\n- End every factual answer with the source in brackets, e.g. (from: delivery and payment)."
+        }
+      }
+    },
+    {
+      "id": "4c116009-22cd-4e9c-8580-7434cd132b9e",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        120,
+        240
+      ],
+      "parameters": {
+        "modelName": "models/gemini-flash-latest",
+        "options": {
+          "temperature": 0.2
+        }
+      }
+    },
+    {
+      "id": "3ccfe560-9b4d-4e66-a007-89fa72f41fdc",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        300,
+        240
+      ],
+      "parameters": {
+        "contextWindowLength": 10
+      }
+    },
+    {
+      "id": "534daa18-9cb5-4eb7-8a22-c000f8beebf2",
+      "name": "mama_put_knowledge",
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
+      "typeVersion": 1.3,
+      "position": [
+        480,
+        240
+      ],
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search Mama Put Kitchen's documents: menu and prices, allergens and ingredients, delivery areas and fees, payment, refunds, catering packages, opening hours, holiday notices and FAQ. Use it for every question about the shop.",
+        "memoryKey": {
+          "__rl": true,
+          "mode": "list",
+          "value": "mama_put_kitchen",
+          "cachedResultName": "mama_put_kitchen"
+        },
+        "topK": 4
+      }
+    },
+    {
+      "id": "40212544-ec9a-40f1-80e5-fba10e738d4f",
+      "name": "Embeddings Google Gemini",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        560,
+        440
+      ],
+      "parameters": {
+        "modelName": "models/gemini-embedding-001"
+      }
+    },
+    {
+      "id": "23de0011-a2ac-49c6-aa07-99526cc6306b",
+      "name": "Note a6e2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -340
+      ],
+      "parameters": {
+        "content": "## Step 2 · Tolu answers with RAG\n1. Pick your Gemini credential in **Google Gemini Chat Model** AND in **Embeddings Google Gemini** (the same embedding model as Step 1).\n2. Check the tool **mama_put_knowledge** uses memory key **mama_put_kitchen**.\n3. Click **Open chat** and ask: *Is there groundnut in your jollof?*\n4. Open the **Logs**: did the agent call the tool? Which chunks came back?\n\nThe chat is public: after you **Publish**, share the Chat URL with your buddy.",
+        "width": 700,
+        "height": 300,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mama_put_knowledge": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "mama_put_knowledge",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
