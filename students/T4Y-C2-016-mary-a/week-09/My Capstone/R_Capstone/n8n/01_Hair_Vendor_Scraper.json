@@ -1,0 +1,334 @@
+{
+  "name": "01_Hair_Vendor_Scraper",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "30a36454-cf07-49e1-871c-7ad87d24b1e9",
+      "name": "Every Monday 8:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=<__PLACEHOLDER_VALUE__Public search / scraper endpoint URL for health & wellness vendor profiles__>",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 15000
+        }
+      },
+      "id": "5d8105e9-0029-40d2-90ad-d586d0c2f966",
+      "name": "Fetch Public Vendor Profiles",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Uses live results when the HTTP step returned a usable list.\n// Falls back to clean demo vendors when scraping hit a rate limit, login wall or error.\nconst pick = (o, keys) => { for (const k of keys) { if (o && o[k] !== undefined && o[k] !== null && o[k] !== '') return String(o[k]); } return ''; };\nconst vendors = [];\nfor (const item of $input.all()) {\n  const body = item.json || {};\n  let list = [];\n  if (Array.isArray(body.results)) list = body.results;\n  else if (Array.isArray(body.data)) list = body.data;\n  else if (Array.isArray(body.items)) list = body.items;\n  else if (body.name || body.handle || body.username) list = [body];\n  for (const v of list) {\n    const handle = pick(v, ['handle', 'username', 'page', 'url', 'Handle_or_Page']);\n    if (!handle) continue;\n    vendors.push({\n      Name: pick(v, ['name', 'full_name', 'title', 'Name']),\n      Handle_or_Page: handle,\n      Platform: pick(v, ['platform', 'Platform']) || 'Instagram',\n      Email: pick(v, ['email', 'business_email', 'Email']),\n      Phone: pick(v, ['phone', 'business_phone', 'Phone']),\n      Niche_Match: pick(v, ['niche', 'category', 'Niche_Match']) || 'Health & Wellness',\n      Notes: pick(v, ['bio', 'description', 'Notes']),\n      Source: 'live',\n    });\n  }\n}\nconst fallback = [\n  { Name: 'GreenRoot Supplements', Handle_or_Page: '@greenrootsupps', Platform: 'Instagram', Email: 'hello@greenroot.example', Phone: '+234 800 000 0001', Niche_Match: 'Supplements', Notes: 'Plant-based protein and vitamins, 12k followers' },\n  { Name: 'Vital Glow Wellness', Handle_or_Page: 'facebook.com/vitalglowwellness', Platform: 'Facebook', Email: 'info@vitalglow.example', Phone: '+234 800 000 0002', Niche_Match: 'Wellness', Notes: 'Skin and gut health products, active page' },\n  { Name: 'PureFit Nutrition', Handle_or_Page: '@purefit.nutrition', Platform: 'Instagram', Email: 'team@purefit.example', Phone: '+234 800 000 0003', Niche_Match: 'Fitness Nutrition', Notes: 'Pre-workout and meal plans, posts daily' },\n  { Name: 'Herbal Haven Naturals', Handle_or_Page: 'facebook.com/herbalhavennaturals', Platform: 'Facebook', Email: 'contact@herbalhaven.example', Phone: '+234 800 000 0004', Niche_Match: 'Herbal Remedies', Notes: 'Herbal teas and natural remedies' },\n  { Name: 'MindBody Balance Co', Handle_or_Page: '@mindbodybalance.co', Platform: 'Instagram', Email: 'hi@mindbodybalance.example', Phone: '+234 800 000 0005', Niche_Match: 'Wellness Coaching', Notes: 'Wellness coaching and supplements bundle' },\n].map(v => ({ ...v, Source: 'demo_fallback' }));\nconst out = vendors.length ? vendors : fallback;\nreturn out.map(v => ({ json: v }));"
+      },
+      "id": "bc9a17e1-28e0-4f43-9b9c-99ba516d20b8",
+      "name": "Extract or Fallback Vendors",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "Lead_ID",
+              "type": "string",
+              "value": "={{ 'HV-' + $json.Handle_or_Page.toLowerCase().replace(/^(https?:\\/\\/)?(www\\.)?(facebook|instagram)\\.com\\//, '').replace(/[^a-z0-9]/g, '').slice(0, 30) }}"
+            },
+            {
+              "id": "a2",
+              "name": "Name",
+              "type": "string",
+              "value": "={{ $json.Name }}"
+            },
+            {
+              "id": "a3",
+              "name": "Handle_or_Page",
+              "type": "string",
+              "value": "={{ $json.Handle_or_Page }}"
+            },
+            {
+              "id": "a4",
+              "name": "Platform",
+              "type": "string",
+              "value": "={{ $json.Platform }}"
+            },
+            {
+              "id": "a5",
+              "name": "Email",
+              "type": "string",
+              "value": "={{ $json.Email }}"
+            },
+            {
+              "id": "a6",
+              "name": "Phone",
+              "type": "string",
+              "value": "={{ $json.Phone }}"
+            },
+            {
+              "id": "a7",
+              "name": "Niche_Match",
+              "type": "string",
+              "value": "={{ $json.Niche_Match }}"
+            },
+            {
+              "id": "a8",
+              "name": "Notes",
+              "type": "string",
+              "value": "={{ $json.Notes }}"
+            },
+            {
+              "id": "a9",
+              "name": "Demo_Flag",
+              "type": "string",
+              "value": "DEMO_SIMULATE"
+            },
+            {
+              "id": "a10",
+              "name": "Outreach_Status",
+              "type": "string",
+              "value": "Pending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "59631b0a-d5d4-48b9-8bac-7f268e6fa66e",
+      "name": "Map to Leads Columns",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1eypd7iJO7Fil8tu8Dvf5Y9ElTLvIHRAMljcWRcGiN_4",
+          "cachedResultName": "Health_Vendor_Outreach_Demo"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "Handle_or_Page"
+          ],
+          "schema": [
+            {
+              "id": "Lead_ID",
+              "displayName": "Lead_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Handle_or_Page",
+              "displayName": "Handle_or_Page",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Platform",
+              "displayName": "Platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone",
+              "displayName": "Phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Niche_Match",
+              "displayName": "Niche_Match",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Demo_Flag",
+              "displayName": "Demo_Flag",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Outreach_Status",
+              "displayName": "Outreach_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "id": "b80957ee-b5c7-4163-984a-bef1e9daa282",
+      "name": "Save to Leads Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kHgXxAGN8xAti3pl",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Every Monday 8:00": {
+      "main": [
+        [
+          {
+            "node": "Fetch Public Vendor Profiles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Public Vendor Profiles": {
+      "main": [
+        [
+          {
+            "node": "Extract or Fallback Vendors",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract or Fallback Vendors": {
+      "main": [
+        [
+          {
+            "node": "Map to Leads Columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Map to Leads Columns": {
+      "main": [
+        [
+          {
+            "node": "Save to Leads Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "fdcd683b-8511-413a-a011-5f23f0b13e9c",
+  "meta": {
+    "instanceId": "c5fad325848a8d07555f7259bd6b067234e78cdbae3de904a536e22b3b842e44"
+  },
+  "nodeGroups": [],
+  "id": "GL24hcrNCT7KELWe",
+  "tags": []
+}
