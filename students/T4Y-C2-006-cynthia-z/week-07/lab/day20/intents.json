@@ -1,0 +1,235 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": [
+        "hi",
+        "hello",
+        "hey there",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "how far",
+        "how you dey",
+        "hello tolu",
+        "is anyone available",
+        "hey cyhara fashion",
+        "abeg good morning"
+      ],
+      "responses": [
+        "Hello! Welcome to Cyhara Fashion. How can I help you today?",
+        "How far! Welcome to Cyhara Fashion. Wetin you wan order or ask about?"
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "bye",
+        "goodbye",
+        "see you later",
+        "talk to you later",
+        "thanks bye",
+        "i dey go",
+        "later na",
+        "we go talk",
+        "have a nice day",
+        "catch you later",
+        "bye tolu",
+        "okay thank you bye"
+      ],
+      "responses": [
+        "Goodbye! Thank you for reaching out to Cyhara Fashion.",
+        "Later na! Feel free to message Cyhara Fashion anytime."
+      ]
+    },
+    {
+      "tag": "catalog",
+      "patterns": [
+        "show me your catalog",
+        "what do you sell",
+        "menu please",
+        "what outfits are available",
+        "wetin una dey sew",
+        "show me your dresses",
+        "do you have agbada",
+        "what styles do you have",
+        "let me see your designs",
+        "wetin dey available today",
+        "can i see your collection",
+        "what clothes can i order"
+      ],
+      "responses": [
+        "We offer bespoke tailoring, ready-to-wear dresses, ankara styles, senators, and custom outfits at Cyhara Fashion.",
+        "We get ready-to-wear dresses, ankara, agbada, and custom sewing. Which style you dey look for?"
+      ]
+    },
+    {
+      "tag": "price",
+      "patterns": [
+        "how much",
+        "what is the price",
+        "how much for a dress",
+        "how much be ankara gown",
+        "what are your prices in naira",
+        "price list please",
+        "how much to sew a senator",
+        "wetin be the price",
+        "is it expensive",
+        "how much is custom tailoring",
+        "how much for two piece",
+        "abeg send price list"
+      ],
+      "responses": [
+        "Our prices are in Nigerian Naira (₦) and depend on the style and fabric. Ready-to-wear starts from ₦15,000 and bespoke tailoring from ₦25,000.",
+        "Price dey depend on the style wey you want, starting from ₦15,000. Which outfit you wan price?"
+      ]
+    },
+    {
+      "tag": "hours",
+      "patterns": [
+        "what time do you open",
+        "when do you close",
+        "are you open today",
+        "business hours please",
+        "what time una dey close",
+        "are you open on saturdays",
+        "when can i visit the shop",
+        "what are your working hours",
+        "una don open",
+        "are you open now",
+        "closing time please",
+        "wetin be una opening hours"
+      ],
+      "responses": [
+        "Cyhara Fashion is open from 7:00 AM to 5:00 PM.",
+        "We dey open from 7:00 AM reach 5:00 PM!"
+      ]
+    },
+    {
+      "tag": "delivery",
+      "patterns": [
+        "do you deliver",
+        "how much to deliver to maitama",
+        "how long does delivery take",
+        "can you deliver to lekki",
+        "do you ship outside lagos",
+        "how much is delivery fee",
+        "una dey do waybill",
+        "when will my order arrive",
+        "delivery to abuja",
+        "can i send a dispatch rider",
+        "how far about delivery",
+        "do you do home delivery"
+      ],
+      "responses": [
+        "Yes, we offer dispatch delivery and waybill nationwide. Fees and timelines depend on your location.",
+        "Yes, we dey deliver and do waybill! Where you dey so I fit tell you the fee?"
+      ]
+    },
+    {
+      "tag": "sizing",
+      "patterns": [
+        "what sizes do you have",
+        "do you do custom measurements",
+        "can you adjust my dress",
+        "how do i send my measurements",
+        "do you sew plus size",
+        "my cloth is too tight",
+        "need sizing adjustment",
+        "wetin be your size chart",
+        "how i go take my measurement",
+        "do you alter clothes",
+        "will size 12 fit me",
+        "abeg can you amend this gown"
+      ],
+      "responses": [
+        "We handle custom measurements, alterations, and sizing adjustments from UK 6 to 22+. Send your bust, waist, and hip measurements to get started.",
+        "No wahala, we dey sew custom size and adjust clothes too. Just send your measurements!"
+      ]
+    },
+    {
+      "tag": "order_status",
+      "patterns": [
+        "where is my order",
+        "is my dress ready",
+        "check my order status",
+        "when will my clothes be done",
+        "my cloth don ready",
+        "any update on my tailoring",
+        "how long till my order finishes",
+        "track my order",
+        "wetin happen to my order",
+        "can i pick up today",
+        "is my outfit done yet",
+        "abeg check my order"
+      ],
+      "responses": [
+        "Please share your order number or name so I can check your tailoring status for you.",
+        "Abeg drop your name or order number make I check if your cloth don ready."
+      ]
+    },
+    {
+      "tag": "payment",
+      "patterns": [
+        "how do i pay",
+        "do you accept bank transfer",
+        "can i pay on delivery",
+        "send account details",
+        "do you require a deposit",
+        "how much is the upfront payment",
+        "abeg send aza",
+        "can i pay with card",
+        "do you take part payment",
+        "where should i transfer the money",
+        "is payment before sewing",
+        "what payment methods do you accept"
+      ],
+      "responses": [
+        "We accept bank transfers in Nigerian Naira (₦). Bespoke orders require a deposit before sewing begins.",
+        "You fit pay via bank transfer (₦). Custom orders need deposit before we start to sew."
+      ]
+    },
+    {
+      "tag": "fabric_care",
+      "patterns": [
+        "how do i wash this fabric",
+        "can i iron ankara",
+        "does the color fade",
+        "is this fabric safe for sensitive skin",
+        "how should i care for lace",
+        "will it shrink after washing",
+        "can i dry clean this outfit",
+        "how to take care of my gown",
+        "the material dey fade",
+        "is it cotton or silk",
+        "can i bleach it",
+        "best way to store my dress"
+      ],
+      "responses": [
+        "We recommend gentle cold hand-wash or dry cleaning for ankara, lace, and delicate fabrics. Avoid harsh bleach and iron inside out.",
+        "Hand-wash with cold water or dry clean am so the color go last long. No use bleach!"
+      ]
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thank you",
+        "thanks a lot",
+        "appreciate it",
+        "eshe",
+        "nagode",
+        "thank you tolu",
+        "thanks so much",
+        "you helped me a lot",
+        "god bless you",
+        "thanks for the info",
+        "well done",
+        "thank you very much"
+      ],
+      "responses": [
+        "You're very welcome! Let me know if you need anything else from Cyhara Fashion.",
+        "No wahala at all! Anytime you need us, just holla."
+      ]
+    }
+  ]
+}
