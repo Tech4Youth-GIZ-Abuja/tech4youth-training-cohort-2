@@ -1,0 +1,9 @@
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-google-genai>=2.0.0
+firecrawl-py>=1.0.0
+gspread>=6.0.0
+google-auth>=2.29.0
+pydantic>=2.7.0
+python-dotenv>=1.0.1
+pytest>=8.0.0

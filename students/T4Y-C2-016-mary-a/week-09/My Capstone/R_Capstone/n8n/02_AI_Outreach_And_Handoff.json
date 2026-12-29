@@ -1,0 +1,511 @@
+{
+  "name": "02_AI_Outreach_And_Handoff",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e8853db7-e001-4dfd-8aaf-0b76d1965981",
+      "name": "Run Outreach",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1eypd7iJO7Fil8tu8Dvf5Y9ElTLvIHRAMljcWRcGiN_4",
+          "cachedResultName": "Health_Vendor_Outreach_Demo"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Outreach_Status",
+              "lookupValue": "Pending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f201980f-9bc2-466b-8bb4-0ed0a308d5c8",
+      "name": "Get Row(s)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        112
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kHgXxAGN8xAti3pl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Process this health vendor lead:\nLead_ID: {{ $json.Lead_ID }}\nName: {{ $json.Name }}\nHandle_or_Page: {{ $json.Handle_or_Page }}\nPlatform: {{ $json.Platform }}\nEmail: {{ $json.Email }}\nNiche_Match: {{ $json.Niche_Match }}\nNotes: {{ $json.Notes }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an outreach and lead-qualification specialist working for an international health-sales and marketing team.\n\nYour job for each vendor record is:\n1. Write a concise, helpful, non-spammy outreach message introducing how our team helps international health/wellness vendors reach buyers, streamline marketing/sales follow-up, and scale conversions. Tailor it briefly to their niche and platform.\n2. Classify the lead's readiness into one of three exact values:\n   - \"Hot_Conversion\": Strong fit with clear interest/buying signals or high engagement indicators in their notes/niche (target roughly 10% of leads in a batch).\n   - \"Warm\": Relevant health/wellness niche with moderate potential that needs follow-up.\n   - \"Cold\": Weak fit, missing/unclear details, or low immediate conversion signal.\n3. Write a 2-sentence handoff summary for the human sales closer explaining why they are or aren't ready for human outreach.\n\nRules:\n- Be polite, clear, and honest—never invent facts or fake prior conversations.\n- Keep the outreach message under 120 words with a clear call to action.\n- Output strictly valid JSON with keys: \"outreach_email\", \"lead_stage\", \"handoff_summary\"."
+        }
+      },
+      "id": "0c7483f1-557f-4b22-862d-6ded9bf76478",
+      "name": "AI Outreach Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        480,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "temperature": 0.5
+        }
+      },
+      "id": "1a736cb7-75ff-42e5-b897-c36dadf618d5",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        496,
+        352
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "Gateway credits",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"outreach_subject\": \"Partnership idea for GreenRoot Supplements\",\n  \"outreach_email\": \"Hi GreenRoot team, ...\",\n  \"lead_stage\": \"Warm\",\n  \"handoff_summary\": \"Supplement brand with active Instagram; good fit for ...\"\n}"
+      },
+      "id": "23104806-7f45-48b1-a2a3-a46d84e5b550",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        640,
+        368
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p1",
+              "name": "outreach_subject",
+              "type": "string",
+              "value": "={{ $json.output.outreach_subject || ('Helping ' + $('Get Row(s)').item.json.Name + ' reach more buyers') }}"
+            },
+            {
+              "id": "p2",
+              "name": "outreach_email",
+              "type": "string",
+              "value": "={{ $json.output.outreach_email }}"
+            },
+            {
+              "id": "p3",
+              "name": "lead_stage",
+              "type": "string",
+              "value": "={{ ['Cold','Warm','Hot_Conversion'].includes($json.output.lead_stage) ? $json.output.lead_stage : 'Cold' }}"
+            },
+            {
+              "id": "p4",
+              "name": "handoff_summary",
+              "type": "string",
+              "value": "={{ $json.output.handoff_summary }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2f7c38a0-470c-4175-8e3c-7d348b686a28",
+      "name": "Parse Agent Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        832,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Get Row(s)').item.json.Demo_Flag }}",
+              "rightValue": "DEMO_SEND",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              },
+              "id": "c98842fc-c6c3-4cbe-aa0e-670d998782fc"
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0ed0fd93-9f30-4b80-aba6-a62379d5302a",
+      "name": "Safe Send Gate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1168,
+        256
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get Row(s)').item.json.Email }}",
+        "subject": "={{ $json.outreach_subject }}",
+        "emailType": "text",
+        "message": "={{ $json.outreach_email }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "9c6beedd-9968-45f4-b307-5a5c668db340",
+      "name": "Send Outreach Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1392,
+        176
+      ],
+      "webhookId": "54962244-a102-4079-8dc8-2fbf7111f463",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "nfYRtZIDcC4541Xh",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1eypd7iJO7Fil8tu8Dvf5Y9ElTLvIHRAMljcWRcGiN_4",
+          "cachedResultName": "Health_Vendor_Outreach_Demo"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Leads"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "Lead_ID"
+          ],
+          "value": {
+            "Lead_ID": "={{ $('Get Row(s)').item.json.Lead_ID }}",
+            "Outreach_Status": "Contacted",
+            "Lead_Stage": "={{ $('Parse Agent Output').item.json.lead_stage }}",
+            "Draft_Message": "={{ $('Parse Agent Output').item.json.outreach_email }}"
+          },
+          "schema": [
+            {
+              "id": "Lead_ID",
+              "displayName": "Lead_ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Outreach_Status",
+              "displayName": "Outreach_Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Lead_Stage",
+              "displayName": "Lead_Stage",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Draft_Message",
+              "displayName": "Draft_Message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "bd424338-cf76-4dfa-ae53-3e8377989647",
+      "name": "Update Lead Row",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1616,
+        256
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "kHgXxAGN8xAti3pl",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Parse Agent Output').item.json.lead_stage }}",
+              "rightValue": "Hot_Conversion",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f749e6ce-0697-438e-acbb-dab9adae0cfd",
+      "name": "Is Hot Conversion?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1952,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "annisaatondo@gmail.com",
+        "subject": "={{ 'Hot lead to close: ' + $('Get Row(s)').item.json.Name }}",
+        "emailType": "text",
+        "message": "=A lead is ready for a human closer.\n\nName: {{ $('Get Row(s)').item.json.Name }}\nHandle/Page: {{ $('Get Row(s)').item.json.Handle_or_Page }} ({{ $('Get Row(s)').item.json.Platform }})\nEmail: {{ $('Get Row(s)').item.json.Email }}\nPhone: {{ $('Get Row(s)').item.json.Phone }}\nLead_Stage: {{ $('Parse Agent Output').item.json.lead_stage }}\n\nSummary: {{ $('Parse Agent Output').item.json.handoff_summary }}\n\nDraft sent/prepared:\n{{ $('Parse Agent Output').item.json.outreach_email }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e4703af3-69f4-4ee5-b7bc-161aba534f4f",
+      "name": "Alert Human Closer",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2176,
+        224
+      ],
+      "webhookId": "ca0ac228-0cca-4737-8803-9891b351003f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "nfYRtZIDcC4541Xh",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Run Outreach": {
+      "main": [
+        [
+          {
+            "node": "Get Row(s)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Row(s)": {
+      "main": [
+        [
+          {
+            "node": "AI Outreach Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Outreach Agent": {
+      "main": [
+        [
+          {
+            "node": "Parse Agent Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Outreach Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Outreach Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Agent Output": {
+      "main": [
+        [
+          {
+            "node": "Safe Send Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Safe Send Gate": {
+      "main": [
+        [
+          {
+            "node": "Send Outreach Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update Lead Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Outreach Email": {
+      "main": [
+        [
+          {
+            "node": "Update Lead Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Lead Row": {
+      "main": [
+        [
+          {
+            "node": "Is Hot Conversion?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Hot Conversion?": {
+      "main": [
+        [
+          {
+            "node": "Alert Human Closer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "50254eaf-3426-4b18-9f94-31879afafc71",
+  "meta": {
+    "instanceId": "c5fad325848a8d07555f7259bd6b067234e78cdbae3de904a536e22b3b842e44"
+  },
+  "nodeGroups": [
+    {
+      "id": "dae13f6a-bfe2-4e8a-87fc-df47c3ff6c49",
+      "name": "Draft outreach per lead",
+      "nodeIds": [
+        "f201980f-9bc2-466b-8bb4-0ed0a308d5c8",
+        "0c7483f1-557f-4b22-862d-6ded9bf76478",
+        "1a736cb7-75ff-42e5-b897-c36dadf618d5",
+        "23104806-7f45-48b1-a2a3-a46d84e5b550",
+        "2f7c38a0-470c-4175-8e3c-7d348b686a28"
+      ],
+      "description": "Reads Pending leads and has AI write a personal email, pick Cold/Warm/Hot stage and a closer summary"
+    },
+    {
+      "id": "787a1c1c-b9ee-4a48-aac5-be74162f7566",
+      "name": "Send safely and log",
+      "nodeIds": [
+        "0ed0fd93-9f30-4b80-aba6-a62379d5302a",
+        "9c6beedd-9968-45f4-b307-5a5c668db340",
+        "bd424338-cf76-4dfa-ae53-3e8377989647"
+      ],
+      "description": "Emails only rows flagged DEMO_SEND, then marks every lead Contacted with its stage and draft"
+    },
+    {
+      "id": "6fae7bfb-c115-4bdd-b7fb-eaecfc8eb4c6",
+      "name": "Hand off hot leads",
+      "nodeIds": [
+        "f749e6ce-0697-438e-acbb-dab9adae0cfd",
+        "e4703af3-69f4-4ee5-b7bc-161aba534f4f"
+      ],
+      "description": "Hot_Conversion leads trigger an alert to a human closer with contact details and summary"
+    }
+  ],
+  "id": "2RaR1d3L3k79NA9L",
+  "tags": []
+}

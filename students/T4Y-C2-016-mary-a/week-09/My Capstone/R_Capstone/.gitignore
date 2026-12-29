@@ -1,0 +1,19 @@
+# Secrets & credentials (never commit)
+.env
+.env.*
+!.env.example
+service_account.json
+*service_account*.json
+*credentials*.json
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
